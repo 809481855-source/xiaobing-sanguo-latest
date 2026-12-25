@@ -1,0 +1,3 @@
+interface:
+  display_name: "小兵三国 · 角色八方向攻击动作"
+  short_description: "按本项目规范设计、审图、打包和验证武将与小兵的八方向四帧攻击动作"

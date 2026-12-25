@@ -1,0 +1,244 @@
+{
+  "bodyHeight": 120,
+  "atlas": {
+    "w": 272,
+    "h": 180,
+    "footX": 136,
+    "footY": 148,
+    "columns": 4
+  },
+  "portraitHeadY": {
+    "hero-cao-cao": 9,
+    "hero-diao-chan": 5,
+    "hero-guan-yu": 28,
+    "hero-liu-bei": 10,
+    "hero-lu-bu": 17,
+    "hero-sima-yi": 20,
+    "hero-zhang-fei": 25,
+    "hero-zhou-yu": 39,
+    "hero-zhuge-liang": 6
+  },
+  "guanYuHeadY": {
+    "hero-guan-yu-north": 60,
+    "hero-guan-yu-north-east": 60,
+    "hero-guan-yu-east": 60,
+    "hero-guan-yu-south-east": 60,
+    "hero-guan-yu-south": 60,
+    "hero-guan-yu-south-west": 60,
+    "hero-guan-yu-west": 60,
+    "hero-guan-yu-north-west": 60
+  },
+  "frontCardBodyY": {
+    "hero-cao-cao": [
+      23,
+      149
+    ],
+    "hero-diao-chan": [
+      21,
+      150
+    ],
+    "hero-guan-yu": [
+      52,
+      149
+    ],
+    "hero-liu-bei": [
+      23,
+      149
+    ],
+    "hero-lu-bu": [
+      25,
+      148
+    ],
+    "hero-sima-yi": [
+      47,
+      149
+    ],
+    "hero-zhang-fei": [
+      48,
+      149
+    ],
+    "hero-zhou-yu": [
+      27,
+      149
+    ],
+    "hero-zhuge-liang": [
+      48,
+      150
+    ]
+  },
+  "atlasScale": 1.25,
+  "headWidths": {
+    "cao-cao": 56,
+    "diao-chan": 61,
+    "guan-yu": 48,
+    "liu-bei": 54,
+    "lu-bu": 52,
+    "sima-yi": 58,
+    "zhang-fei": 64,
+    "zhou-yu": 54,
+    "zhuge-liang": 54
+  },
+  "sourceBodyCalibration": {
+    "sourcePixelScale": 0.431,
+    "heroes": {
+      "hero-cao-cao": {
+        "referenceFile": "曹操.png",
+        "referenceSha256": "826f6005509f18d67f1b46d6c86c698a68f0cdd535187b7dd8a71a9b833a7aee",
+        "referenceFrontBox": [
+          261,
+          33,
+          551,
+          399
+        ],
+        "referenceEyesY": 197,
+        "referenceSoleY": 398,
+        "attackEyeY": 74,
+        "fallbackEyeY": 60,
+        "attackSha256": "fd387979715e4f5e4750c24c624bf446670e68ad5b379b6755601ee1ee7a4cab",
+        "fallbackSha256": "31e901d8e8a00bdb932239e4d9b07c886225984e13becffe8e31c6d1d678bf0f",
+        "referenceFootX": 403
+      },
+      "hero-diao-chan": {
+        "referenceFile": "貂蝉.png",
+        "referenceSha256": "c601ea7a86e0e586152ab456dcfd34d56d599e821119b10ac8990d485495f403",
+        "referenceFrontBox": [
+          462,
+          30,
+          717,
+          400
+        ],
+        "referenceEyesY": 222,
+        "referenceSoleY": 399,
+        "attackEyeY": 87,
+        "fallbackEyeY": 73,
+        "attackSha256": "eee238f79730bdb49c7e34e258c0801db6ccd39028d7e1f818587314930f2c6d",
+        "fallbackSha256": "5f5ebc434b80b9ade0d1b28d4365e8d2c4a77c288669a3b9e20649feb5c1fe19",
+        "referenceFootX": 592
+      },
+      "hero-guan-yu": {
+        "referenceFile": "关羽.png",
+        "referenceSha256": "5fbd3880fe1b6402dc23826789fe9b44adab01990f8161b0030bc4a1fe1be5ec",
+        "referenceFrontBox": [
+          251,
+          24,
+          563,
+          399
+        ],
+        "referenceEyesY": 211,
+        "referenceSoleY": 398,
+        "attackEyeY": 89,
+        "fallbackEyeY": 77,
+        "attackSha256": "c4c46b4ffde898371ed93644311329f594c1f56f2099c5df6cc4f533974bb2ee",
+        "fallbackSha256": "858a1e1d8f17f45dbda2129f0d1dfb8e2c1bdd35d51263c9ead68668d48101fd",
+        "referenceFootX": 410
+      },
+      "hero-liu-bei": {
+        "referenceFile": "刘备.png",
+        "referenceSha256": "1b5a2538e5d684134e8859e9241885936fcf2c36261277d02f0898b0732f91f5",
+        "referenceFrontBox": [
+          156,
+          41,
+          418,
+          400
+        ],
+        "referenceEyesY": 200,
+        "referenceSoleY": 399,
+        "attackEyeY": 77,
+        "fallbackEyeY": 63,
+        "attackSha256": "0a5e39e254b2f1bdc6e348fc2c249852cfda6ce2a0123ec47bd7f1f3123d8e6f",
+        "fallbackSha256": "bbdfaaeb2a65002313f4b94ba0764d1fba3c8446f2ebb78041b260bef37bd518",
+        "referenceFootX": 282
+      },
+      "hero-lu-bu": {
+        "referenceFile": "吕布.png",
+        "referenceSha256": "f983b07764f94a0b541c9f86eb2f20165adcbf8ccd2319572e91670e0676bde3",
+        "referenceFrontBox": [
+          238,
+          45,
+          564,
+          406
+        ],
+        "referenceEyesY": 215,
+        "referenceSoleY": 404,
+        "attackEyeY": 78,
+        "fallbackEyeY": 79,
+        "attackSha256": "d8d9515c9546b4b185633c95ed520b82dd14cc713d9b64b0251cc83c0a1e535b",
+        "fallbackSha256": "4ccbc7c0f530e48d09abc56b9ea5e7bcbded0651a33537c649178a65933ba162",
+        "referenceFootX": 416
+      },
+      "hero-sima-yi": {
+        "referenceFile": "司马懿.png",
+        "referenceSha256": "c7dfb9866b1b6fc02a45b444f673d8f0e36c2e10861ead42c1f4a506284efb20",
+        "referenceFrontBox": [
+          286,
+          55,
+          536,
+          402
+        ],
+        "referenceEyesY": 206,
+        "referenceSoleY": 401,
+        "attackEyeY": 92,
+        "fallbackEyeY": 59,
+        "attackSha256": "5ebf1604157de3116c5de1e0c5d0385106903a10c95289918b01cce6d3b62252",
+        "fallbackSha256": "2a2c21e2e03d5501b9f8aa2341a920e92f6f6c8dad8cc0579b4d8c455dd87748",
+        "referenceFootX": 414
+      },
+      "hero-zhang-fei": {
+        "referenceFile": "张飞.png",
+        "referenceSha256": "634aa95bddcf9d7e2df3d9291a204d32047fa63bb0350a44aab8eb85728b549c",
+        "referenceFrontBox": [
+          247,
+          10,
+          563,
+          401
+        ],
+        "referenceEyesY": 184,
+        "referenceSoleY": 398,
+        "attackEyeY": 84,
+        "fallbackEyeY": 64,
+        "attackSha256": "29c61f3481a4df8d3a05b426b5a7f545d9f80f5d805172903a209f4f16fbc1e5",
+        "fallbackSha256": "b6bc9c62ca26b886e579f41107e4e121ac56f3e48545993113a7b88ea7f4aa8a",
+        "referenceFootX": 405
+      },
+      "hero-zhou-yu": {
+        "referenceFile": "周瑜.png",
+        "referenceSha256": "91579062d133da7dd085e4224a0654cd7d6a56c92206db6bf974984c4f2734c7",
+        "referenceFrontBox": [
+          200,
+          51,
+          464,
+          401
+        ],
+        "referenceEyesY": 216,
+        "referenceSoleY": 400,
+        "attackEyeY": 82,
+        "fallbackEyeY": 73,
+        "attackSha256": "d5f8f01d2916b709e72ceb06198004e5d6c9982ee7d5f9f614ce57d03392db18",
+        "fallbackSha256": "09b7e83891b11086af40b40d97dd41228add3cf0f6f3e3ff9f3b7308b568f4fc",
+        "referenceFootX": 338
+      },
+      "hero-zhuge-liang": {
+        "referenceFile": "诸葛亮.png",
+        "referenceSha256": "8912cc8a5d8d8bcd92334a04f2973593ed76243f7b37e71557448850d4ea8b6b",
+        "referenceFrontBox": [
+          279,
+          35,
+          555,
+          400
+        ],
+        "referenceEyesY": 210,
+        "referenceSoleY": 399,
+        "attackEyeY": 93,
+        "fallbackEyeY": 64,
+        "attackSha256": "ce1a3789136412ec5c6db805d71759d3bd3c0ce3a5a2c9c2e58b87f5e15982a1",
+        "fallbackSha256": "0ca7a21a68d891b7657081ea5918de83daa9fae67e75dab546a2a3312ff2df4b",
+        "referenceFootX": 406
+      }
+    },
+    "visualSizeMultipliers": {
+      "hero-zhou-yu": 1.1,
+      "hero-lu-bu": 1.1,
+      "hero-guan-yu": 0.95
+    }
+  }
+}

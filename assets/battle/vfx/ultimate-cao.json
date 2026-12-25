@@ -1,0 +1,85 @@
+{
+  "atlas": "ultimate-cao.webp",
+  "cell": [
+    212,
+    150
+  ],
+  "artAnchor": [
+    0.9391634980988594,
+    0.5053191489361702
+  ],
+  "clips": {
+    "blade": [
+      [
+        2,
+        2,
+        212,
+        150
+      ]
+    ],
+    "electric": [
+      [
+        218,
+        2,
+        191,
+        135
+      ],
+      [
+        434,
+        2,
+        191,
+        135
+      ],
+      [
+        2,
+        156,
+        191,
+        135
+      ],
+      [
+        218,
+        156,
+        191,
+        135
+      ]
+    ],
+    "muzzle": [
+      [
+        434,
+        156,
+        112,
+        108
+      ]
+    ],
+    "charge": [
+      [
+        2,
+        310,
+        101,
+        146
+      ]
+    ],
+    "impact": [
+      [
+        218,
+        310,
+        78,
+        72
+      ]
+    ]
+  },
+  "studio": {
+    "waveImage": "f9608d24b54f48908509189ea1fb7f12",
+    "video": "be3ac4e82b484ac18ce5e7440e31f30b",
+    "sequence": "eb172ef5e83d433093dc4403de7eab69",
+    "muzzleImage": "1535a3e1388148b6928de18ca78b3a42"
+  },
+  "sourceSha256": {
+    "wave-revised.png": "d58729e5840770f14756ea8bddf4d5d84e9a22ae662ad607d86beb9add98267f",
+    "sequence/frames/frame_0000.png": "8921f7dab2b12acdb2d434ac09135f44e3265873423ce228d841de2734c21fd7",
+    "sequence/frames/frame_0002.png": "1fa2c76221eba281cb629d09b8b07adb626c08a002b9f62a2ce289c388aa6b9d",
+    "sequence/frames/frame_0004.png": "c2fcc261bfc678280ec8cdb1efffc1a825538709a197e9cc798a80f45d47cca4",
+    "sequence/frames/frame_0006.png": "fe65f68bd301d119caeba059ff43968b39baed593086bcb8464ab6a8d684d38e",
+    "muzzle-candidate.png": "51dd63e87d25383b3f1e8b87d49b21e9e1a2bd97212b8116b72caf51b53ff87e"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "file": "guan-yu-normal-slashes.webp",
+  "cell": 192,
+  "columns": 4,
+  "pivot": [
+    96,
+    63
+  ],
+  "hitPivot": [
+    81,
+    114
+  ],
+  "muzzlePivot": [
+    90,
+    99
+  ],
+  "basisDegrees": -90,
+  "phases": {
+    "big": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "small": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "fadeBig": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "fadeSmall": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "hitBig": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "hitSmall": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "muzzleBig": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "muzzleSmall": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "trailMotes": [
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "sourceJobs": {
+    "slash": "c743339af94b406dbb1f5ccce8bcaa9b",
+    "contact-v3": "5b6ed6b087094d2d90b5a9c19715a633",
+    "v2-launch": "018942f3fe714c0fbf0c1e6fdd8ea528",
+    "trail-motes": "fac262b481cf45e6978589a7a34d28af"
+  },
+  "accentBasisDegrees": -37,
+  "variant": "03-convergent-core"
+}

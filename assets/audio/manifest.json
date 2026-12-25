@@ -1,0 +1,97 @@
+{
+  "camp": {
+    "file": "camp-wind-over-gate.wav",
+    "durationMs": 24828,
+    "samples": 547448
+  },
+  "battle": {
+    "file": "battle-flags-on-the-pass.wav",
+    "durationMs": 29091,
+    "samples": 641455
+  },
+  "skill-twin": {
+    "file": "new-release-twin.wav",
+    "durationMs": 210,
+    "samples": 4630
+  },
+  "skill-iron": {
+    "file": "new-release-iron.wav",
+    "durationMs": 190,
+    "samples": 4190
+  },
+  "skill-jade": {
+    "file": "new-release-jade.wav",
+    "durationMs": 180,
+    "samples": 3969
+  },
+  "skill-thunder": {
+    "file": "new-release-thunder.wav",
+    "durationMs": 200,
+    "samples": 4410
+  },
+  "skill-halberd": {
+    "file": "new-release-halberd.wav",
+    "durationMs": 230,
+    "samples": 5072
+  },
+  "skill-wind": {
+    "file": "new-release-wind.wav",
+    "durationMs": 240,
+    "samples": 5292
+  },
+  "skill-shadow": {
+    "file": "new-release-shadow.wav",
+    "durationMs": 220,
+    "samples": 4851
+  },
+  "skill-petal": {
+    "file": "new-release-petal.wav",
+    "durationMs": 220,
+    "samples": 4851
+  },
+  "skill-flame": {
+    "file": "new-release-flame.wav",
+    "durationMs": 200,
+    "samples": 4410
+  },
+  "ui-click": {
+    "file": "ui-click.wav",
+    "durationMs": 52,
+    "samples": 1147
+  },
+  "ui-open": {
+    "file": "ui-open.wav",
+    "durationMs": 95,
+    "samples": 2095
+  },
+  "ui-close": {
+    "file": "ui-close.wav",
+    "durationMs": 88,
+    "samples": 1940
+  },
+  "ui-refresh": {
+    "file": "ui-refresh.wav",
+    "durationMs": 125,
+    "samples": 2756
+  },
+  "ui-upgrade": {
+    "file": "ui-upgrade.wav",
+    "durationMs": 160,
+    "samples": 3528
+  },
+  "hero-hit": {
+    "file": "combat-hero-contact.wav",
+    "durationMs": 42,
+    "samples": 926
+  },
+  "cannon-fire": {
+    "file": "combat-cannon-fire.wav",
+    "durationMs": 107,
+    "samples": 2359
+  },
+  "cannon-blast": {
+    "file": "combat-cannon-blast.wav",
+    "durationMs": 167,
+    "samples": 3682
+  }
+}

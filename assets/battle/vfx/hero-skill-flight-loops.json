@@ -1,0 +1,298 @@
+{
+  "file": "hero-skill-flight-loops.png",
+  "cell": 128,
+  "columns": 8,
+  "styles": {
+    "shadow": {
+      "imageJob": "c01630fa4d324f28a517a29052e28721",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 0,
+          "frames": 24,
+          "visible": [
+            0.77344,
+            0.48438
+          ],
+          "sourceFrames": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "tail": {
+          "row": 3,
+          "frames": 4,
+          "visible": [
+            0.76953,
+            0.44922
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "halberd": {
+      "imageJob": "f89604734d85456c901a310cb8ec60ce",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 4,
+          "frames": 12,
+          "visible": [
+            0.71875,
+            0.60156
+          ],
+          "sourceFrames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 6,
+          "frames": 4,
+          "visible": [
+            0.55078,
+            0.53125
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "flame": {
+      "imageJob": "58ef4755681f4e53942760819c609ba1",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 7,
+          "frames": 12,
+          "visible": [
+            0.73047,
+            0.49219
+          ],
+          "sourceFrames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 9,
+          "frames": 4,
+          "visible": [
+            0.66016,
+            0.60547
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "twin": {
+      "imageJob": "18153c2fad254ebe8c8f8c7dbc199e30",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 10,
+          "frames": 12,
+          "visible": [
+            0.75,
+            0.65625
+          ],
+          "sourceFrames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 12,
+          "frames": 4,
+          "visible": [
+            0.74609,
+            0.71094
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "iron": {
+      "imageJob": "8c39d33bcb8b4cc9bc74af2eeb37764a",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 13,
+          "frames": 12,
+          "visible": [
+            0.70312,
+            0.65625
+          ],
+          "sourceFrames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 15,
+          "frames": 4,
+          "visible": [
+            0.53906,
+            0.26172
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "jade": {
+      "imageJob": "3b67d5376b174404b5db1c94eb087fdf",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 16,
+          "frames": 12,
+          "visible": [
+            0.71875,
+            0.75391
+          ],
+          "sourceFrames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 18,
+          "frames": 4,
+          "visible": [
+            0.60938,
+            0.5
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    "petal": {
+      "imageJob": "a909f5c83e004712ab1530dc2c563e9b",
+      "model": "doubao-seedream-5-5-261028",
+      "phases": {
+        "flight": {
+          "row": 19,
+          "frames": 9,
+          "visible": [
+            0.74219,
+            0.74219
+          ],
+          "sourceFrames": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tail": {
+          "row": 21,
+          "frames": 4,
+          "visible": [
+            0.65625,
+            0.53516
+          ],
+          "sourceFrames": [
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    }
+  }
+}

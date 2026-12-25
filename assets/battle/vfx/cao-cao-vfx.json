@@ -1,0 +1,4 @@
+{
+  "caoFlight": { "file": "cao-cao-flight.png", "cell": 128, "columns": 4, "frames": 16, "imageJob": "96aa82ab8a22446e8c5af09340043ded", "model": "doubao-seedream-5-5-261028" },
+  "caoImpact": { "file": "cao-cao-impact.png", "cell": 128, "columns": 4, "frames": 15, "imageJob": "e4ca40132285479b9823e41de62daf8e", "model": "doubao-seedream-5-5-261028" }
+}

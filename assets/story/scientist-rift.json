@@ -1,0 +1,28 @@
+{
+  "approvedImageJob": "f5b68a7b11db4d93a7c54b1284738a60",
+  "explosionImageJob": "d311fe9e91034241b6ab1e388c34136e",
+  "loop": {
+    "width": 168,
+    "height": 52,
+    "columns": 10,
+    "frames": 60,
+    "fps": 60,
+    "sourceSize": [
+      512,
+      256
+    ],
+    "crop": [
+      12,
+      48,
+      500,
+      208
+    ],
+    "alphaSha256": "aeb51ebbbdf577bc4dd290b0a8391d75e4f0c3de0ec8dae65a46d7a58cb509f3"
+  },
+  "cast": {
+    "width": 224,
+    "height": 112,
+    "columns": 4,
+    "frames": 15
+  }
+}

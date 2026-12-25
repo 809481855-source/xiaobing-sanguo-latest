@@ -1,0 +1,85 @@
+{
+  "renderScale": 0.625,
+  "frames": {
+    "hero-guan-yu-north": {
+      "file": "hero-directions/guan-yu/north.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 7
+    },
+    "hero-guan-yu-north-east": {
+      "file": "hero-directions/guan-yu/north-east.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 7
+    },
+    "hero-guan-yu-east": {
+      "file": "hero-directions/guan-yu/east.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 10
+    },
+    "hero-guan-yu-south-east": {
+      "file": "hero-directions/guan-yu/south-east.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 13
+    },
+    "hero-guan-yu-south": {
+      "file": "hero-directions/guan-yu/south.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 11
+    },
+    "hero-guan-yu-south-west": {
+      "file": "hero-directions/guan-yu/south-west.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 10
+    },
+    "hero-guan-yu-west": {
+      "file": "hero-directions/guan-yu/west.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 10
+    },
+    "hero-guan-yu-north-west": {
+      "file": "hero-directions/guan-yu/north-west.png",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "footX": 128,
+      "footY": 248,
+      "topY": 7
+    }
+  }
+}

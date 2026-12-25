@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>小兵三国 · 战斗界面</title>
+  <link rel="license" href="audio-credits.txt">
+  <link rel="icon" href="data:,">
+  <style>
+    #startup-loading { position:fixed; inset:0; z-index:9999; background:#211713; color:#555; font:14px system-ui,sans-serif; }
+    #startup-loading[hidden] { display:none; }
+    #startup-stage { position:absolute; width:min(100vw, 45vh); height:min(100vh, 222.222222vw); left:50%; top:50%; transform:translate(-50%, -50%); background:#fff; }
+    #startup-progress { position:absolute; left:10%; right:10%; bottom:9%; text-align:center; font-size:min(3.889vw, 1.75vh); }
+    #startup-track { height:min(2.222vw, 1vh); background:#e7e7e7; border-radius:999px; overflow:hidden; margin-top:min(1.389vw, .625vh); }
+    #startup-fill { height:100%; width:0; background:#e6a756; transition:width .15s; }
+  </style>
+  <script>
+    // Keep this independent of the game module and the external stylesheet.
+    window.addEventListener('error', function (event) {
+      if (event.target && event.target.tagName === 'SCRIPT' && event.target.getAttribute('src') === 'game.js') {
+        document.getElementById('startup-label').textContent = '启动资源加载失败，正在自动重新加载';
+        setTimeout(function () { location.reload(); }, 5000);
+      }
+    }, true);
+    var startupTime = Date.now();
+    var startupWatchdog = setInterval(function () {
+      var overlay = document.getElementById('startup-loading');
+      if (!overlay) return;
+      if (overlay.hidden) { clearInterval(startupWatchdog); return; }
+      if (!overlay.dataset.booted && Date.now() - startupTime >= 60000) {
+        document.getElementById('startup-label').textContent = '启动资源响应缓慢，正在自动重新加载';
+        clearInterval(startupWatchdog);
+        location.reload();
+        return;
+      }
+      if (Date.now() - (Number(overlay.dataset.progressAt) || startupTime) >= 25000) {
+        document.getElementById('startup-label').textContent = '网络较慢，正在加载，请保持页面打开';
+      }
+    }, 1000);
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="startup-loading" role="status" aria-live="polite">
+    <div id="startup-stage"><div id="startup-progress"><span id="startup-label">正在加载游戏资源 0%</span>
+      <div id="startup-track" role="progressbar" aria-label="资源加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="startup-fill"></div></div>
+    </div></div>
+  </div>
+  <div id="preview-viewport" role="region" aria-label="游戏预览" tabindex="0">
+    <div id="preview-stage">
+      <div id="preview-frame">
+        <main id="battle" aria-label="小兵三国战斗界面">
+          <canvas id="battle-canvas" aria-hidden="true"></canvas>
+          <div id="battle-controls" aria-label="战斗操作"></div>
+          <p id="battle-status" role="status">正在打开游戏…</p>
+          <noscript>请启用 JavaScript 后继续。</noscript>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,2495 @@
+{
+  "guan-yu": {
+    "north": {
+      "file": "guan-yu-north-strip-v5.png",
+      "job": "18a726f1a1c84baa84dca3ce03974563",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47,
+      "anchors": [
+        [
+          198,
+          550
+        ],
+        [
+          203,
+          657
+        ],
+        [
+          205,
+          517
+        ],
+        [
+          205,
+          470
+        ]
+      ],
+      "headY": [
+        87,
+        192,
+        51,
+        9
+      ],
+      "scaleSpans": [
+        475,
+        478,
+        479,
+        471
+      ],
+      "readyFromStrip": true,
+      "idleHeadWidth": 45,
+      "stripOverride": {
+        "file": "guan-yu-north-turnaround-v1.png",
+        "job": "1097c1fc576d462fb7e90c911508cad2",
+        "anchors": [
+          [
+            170,
+            502
+          ],
+          [
+            174,
+            523
+          ],
+          [
+            179,
+            418
+          ],
+          [
+            178,
+            418
+          ]
+        ],
+        "headY": [
+          87,
+          111,
+          4,
+          4
+        ],
+        "scaleSpans": [
+          415,
+          415,
+          419,
+          415
+        ],
+        "readySource": {
+          "file": "guan-yu-north-turnaround-author-ready.png",
+          "foot": [
+            185,
+            547
+          ],
+          "headY": 72,
+          "scaleSpan": 475
+        },
+        "paletteAnchors": {
+          "30593A": "305F3B",
+          "356742": "356E45",
+          "32613D": "336941",
+          "355E40": "32643E",
+          "27482F": "294B30",
+          "283928": "273A26",
+          "F9C844": "F7C642",
+          "FED248": "FDD34D",
+          "EABA3C": "E9B737",
+          "EABC41": "ECBA3A",
+          "CC3935": "D03C36",
+          "D8413A": "DB4039",
+          "F57465": "F46D5C",
+          "ED6D61": "EC6657",
+          "020201": "000000",
+          "0F160E": "0C1009",
+          "6F5935": "8E7146",
+          "796140": "997B4C",
+          "483929": "4B3927",
+          "DAD6D5": "DEDAD8",
+          "E9E5E4": "EAE6E4"
+        }
+      }
+    },
+    "north-east": {
+      "file": "guan-yu-north-east-strip-v4.png",
+      "job": "c1d5213fb49843b8873fab5d5f31ce20",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 44,
+      "anchors": [
+        [
+          182,
+          563
+        ],
+        [
+          271,
+          663
+        ],
+        [
+          193,
+          471
+        ],
+        [
+          196,
+          465
+        ]
+      ],
+      "headY": [
+        88,
+        193,
+        7,
+        10
+      ],
+      "idleHeadWidth": 46
+    },
+    "east": {
+      "file": "guan-yu-east-strip-v4.png",
+      "job": "c15e3583cb4b405f97940207d8631a3f",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47,
+      "anchors": [
+        [
+          193,
+          526
+        ],
+        [
+          198,
+          655
+        ],
+        [
+          205,
+          456
+        ],
+        [
+          180,
+          456
+        ]
+      ],
+      "headY": [
+        92,
+        194,
+        8,
+        6
+      ],
+      "idleHeadWidth": 45
+    },
+    "south-east": {
+      "file": "guan-yu-south-east-strip-v4.png",
+      "job": "d30d322927f546ea88027e3f0e830c6c",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 46,
+      "anchors": [
+        [
+          260,
+          535
+        ],
+        [
+          274,
+          624
+        ],
+        [
+          174,
+          453
+        ],
+        [
+          216,
+          477
+        ]
+      ],
+      "headY": [
+        74,
+        166,
+        19,
+        13
+      ],
+      "idleHeadWidth": 47
+    },
+    "south": {
+      "file": "guan-yu-south-strip-v5.png",
+      "job": "22bb7dbb206b452d90d34b88bab06ef3",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 48,
+      "anchors": [
+        [
+          170,
+          394
+        ],
+        [
+          190,
+          417
+        ],
+        [
+          142,
+          340
+        ],
+        [
+          198,
+          343
+        ]
+      ],
+      "headY": [
+        67,
+        89,
+        6,
+        7
+      ],
+      "scaleSpans": [
+        null,
+        null,
+        355,
+        343
+      ],
+      "idleHeadWidth": 47
+    },
+    "south-west": {
+      "file": "guan-yu-south-west-strip-v4.png",
+      "job": "2cb9e4f84c9a424d826219192a6285bc",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47,
+      "anchors": [
+        [
+          204,
+          567
+        ],
+        [
+          193,
+          647
+        ],
+        [
+          358,
+          480
+        ],
+        [
+          303,
+          494
+        ]
+      ],
+      "headY": [
+        90,
+        179,
+        15,
+        10
+      ],
+      "idleHeadWidth": 47
+    },
+    "west": {
+      "file": "guan-yu-west-strip-v4.png",
+      "job": "b7563784f73e48aaad88bc0a3f8457bc",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 45,
+      "anchors": [
+        [
+          201,
+          575
+        ],
+        [
+          219,
+          647
+        ],
+        [
+          417,
+          510
+        ],
+        [
+          342,
+          516
+        ]
+      ],
+      "headY": [
+        76,
+        150,
+        12,
+        11
+      ],
+      "idleHeadWidth": 44
+    },
+    "north-west": {
+      "file": "guan-yu-north-west-strip-v4.png",
+      "job": "1ff5427daade45aa8f37944519222c81",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 44,
+      "anchors": [
+        [
+          230,
+          576
+        ],
+        [
+          197,
+          648
+        ],
+        [
+          418,
+          498
+        ],
+        [
+          305,
+          498
+        ]
+      ],
+      "headY": [
+        91,
+        149,
+        12,
+        14
+      ],
+      "idleHeadWidth": 46
+    }
+  },
+  "liu-bei": {
+    "north": {
+      "file": "liu-bei-north-strip-v1.png",
+      "job": "002c3106e0864af89dda9380e07e6447",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          192,
+          612
+        ],
+        [
+          257,
+          612
+        ],
+        [
+          204,
+          630
+        ],
+        [
+          238,
+          612
+        ]
+      ],
+      "headY": [
+        149,
+        149,
+        193,
+        148
+      ]
+    },
+    "north-east": {
+      "file": "liu-bei-north-east-strip-v1.png",
+      "job": "fb33d4a5e9b74e66b6687b3f0154fa71",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          166,
+          657
+        ],
+        [
+          236,
+          657
+        ],
+        [
+          205,
+          656
+        ],
+        [
+          209,
+          655
+        ]
+      ],
+      "headY": [
+        165,
+        166,
+        160,
+        164
+      ]
+    },
+    "east": {
+      "file": "liu-bei-east-strip-v3.png",
+      "job": "901938e3ddfc4388b776c6f38249dc98",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          178,
+          640
+        ],
+        [
+          217,
+          640
+        ],
+        [
+          201,
+          639
+        ],
+        [
+          172,
+          640
+        ]
+      ],
+      "headY": [
+        149,
+        150,
+        149,
+        152
+      ]
+    },
+    "south-east": {
+      "file": "liu-bei-south-east-strip-v1.png",
+      "job": "ea59819cc0824e71976dd9fb41b57994",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          195,
+          654
+        ],
+        [
+          234,
+          643
+        ],
+        [
+          184,
+          639
+        ],
+        [
+          192,
+          644
+        ]
+      ],
+      "headY": [
+        160,
+        160,
+        165,
+        161
+      ]
+    },
+    "south": {
+      "file": "liu-bei-south-strip-v1.png",
+      "job": "cee6f67855524900aecf9feebf9d1000",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          203,
+          639
+        ],
+        [
+          261,
+          639
+        ],
+        [
+          197,
+          639
+        ],
+        [
+          242,
+          639
+        ]
+      ],
+      "headY": [
+        150,
+        149,
+        150,
+        150
+      ]
+    },
+    "south-west": {
+      "file": "liu-bei-south-west-strip-v1.png",
+      "job": "07b1b5354a0647e898ec0e166c85477a",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          168,
+          651
+        ],
+        [
+          236,
+          648
+        ],
+        [
+          215,
+          643
+        ],
+        [
+          205,
+          645
+        ]
+      ],
+      "headY": [
+        151,
+        155,
+        160,
+        155
+      ]
+    },
+    "west": {
+      "file": "liu-bei-west-strip-v3.png",
+      "job": "c8e85f8485324883a5584ddb457d64ae",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          175,
+          679
+        ],
+        [
+          216,
+          679
+        ],
+        [
+          346,
+          678
+        ],
+        [
+          271,
+          679
+        ]
+      ],
+      "headY": [
+        156,
+        156,
+        156,
+        157
+      ]
+    },
+    "north-west": {
+      "file": "liu-bei-north-west-strip-v1.png",
+      "job": "a673df51736a4d4da7bc366f3d76bbe8",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54,
+      "anchors": [
+        [
+          169,
+          644
+        ],
+        [
+          211,
+          644
+        ],
+        [
+          283,
+          643
+        ],
+        [
+          247,
+          643
+        ]
+      ],
+      "headY": [
+        152,
+        152,
+        153,
+        152
+      ]
+    }
+  },
+  "cao-cao": {
+    "north": {
+      "file": "cao-cao-north-strip-v1.png",
+      "job": "a64c12e6a4924f0ebe31ac0ca278fdea",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 59.1,
+      "anchors": [
+        [
+          170,
+          495
+        ],
+        [
+          170,
+          484
+        ],
+        [
+          177,
+          501
+        ],
+        [
+          170,
+          495
+        ]
+      ],
+      "headY": [
+        116,
+        113,
+        117,
+        116
+      ]
+    },
+    "north-east": {
+      "file": "cao-cao-north-east-strip-v1.png",
+      "job": "51fd9c69c5d147408e353b354aaa443b",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52.5,
+      "anchors": [
+        [
+          158,
+          552
+        ],
+        [
+          185,
+          546
+        ],
+        [
+          172,
+          552
+        ],
+        [
+          170,
+          555
+        ]
+      ],
+      "headY": [
+        129,
+        125,
+        129,
+        129
+      ]
+    },
+    "east": {
+      "file": "cao-cao-east-strip-v1.png",
+      "job": "3e18189679e244969bc9bfd282eb2114",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 53.0,
+      "anchors": [
+        [
+          180,
+          561
+        ],
+        [
+          218,
+          518
+        ],
+        [
+          197,
+          558
+        ],
+        [
+          182,
+          559
+        ]
+      ],
+      "headY": [
+        131,
+        121,
+        131,
+        131
+      ],
+      "windupOverride": {
+        "file": "cao-cao-east-windup-v1.png",
+        "job": "2d440771adf248219db34754a6beffaf",
+        "foot": [
+          477,
+          1192
+        ],
+        "headY": 127,
+        "scaleSpan": 928.0,
+        "paletteAnchors": {
+          "0C0B0E": "0A0A0B",
+          "151215": "151315",
+          "241C28": "221D26",
+          "1D1822": "1D1A21",
+          "342939": "2D2832",
+          "3A2C41": "373238",
+          "723C89": "72438D",
+          "794193": "743A91",
+          "472854": "452A53",
+          "5B336C": "59386F",
+          "643578": "633C7A",
+          "542D65": "552B6A",
+          "F7CBB4": "F9C9AF",
+          "FCD1BA": "F9C9AF",
+          "FEDAC3": "FCD3B7",
+          "F7B496": "F1B598",
+          "ECBBA4": "EBBCA4",
+          "FFE3CA": "FDDAC3",
+          "FDC539": "FDC535",
+          "F5B934": "F0B837",
+          "E8A92E": "E4AA32",
+          "D5A532": "D7A535",
+          "CC992D": "CB9930",
+          "F8F8FA": "F7F7F8",
+          "E9E9EE": "E8E8EA",
+          "C6C7D0": "C7C7C9",
+          "D3D4DC": "D8D7D8",
+          "B6B8C4": "BABBC3",
+          "6B3939": "6B3636"
+        }
+      }
+    },
+    "south-east": {
+      "file": "cao-cao-south-east-strip-v2.png",
+      "job": "7bd05755125449dda72c6e069596dc95",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 51.8,
+      "anchors": [
+        [
+          226,
+          539
+        ],
+        [
+          220,
+          539
+        ],
+        [
+          223,
+          540
+        ],
+        [
+          212,
+          539
+        ]
+      ],
+      "headY": [
+        125,
+        126,
+        126,
+        126
+      ]
+    },
+    "south": {
+      "file": "cao-cao-south-strip-v1.png",
+      "job": "60c802e5abdc49f4b2f42ffcc451554c",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 56.4,
+      "anchors": [
+        [
+          232,
+          577
+        ],
+        [
+          252,
+          530
+        ],
+        [
+          240,
+          577
+        ],
+        [
+          214,
+          574
+        ]
+      ],
+      "headY": [
+        135,
+        123,
+        135,
+        134
+      ],
+      "windupOverride": {
+        "file": "cao-cao-south-windup-v1.png",
+        "job": "142907131a2744d9bc120955ab8b3498",
+        "foot": [
+          550,
+          1144
+        ],
+        "headY": 98,
+        "scaleSpan": 897.84,
+        "paletteAnchors": {
+          "0D0A0D": "0A0A0B",
+          "181317": "151315",
+          "261B29": "221D26",
+          "1C1622": "1D1A21",
+          "332736": "2D2832",
+          "77368E": "72438D",
+          "823A99": "72438D",
+          "472553": "452A53",
+          "582B68": "59386F",
+          "66307A": "633C7A",
+          "622E77": "633C7A",
+          "893CA1": "804B9B",
+          "FBC7AF": "F9C9AF",
+          "FED3B9": "FCD3B7",
+          "EDBBA4": "D8B8A5",
+          "EE9876": "F1A98A",
+          "F3B59A": "F1B598",
+          "F9C84F": "F9C74F",
+          "FED354": "FED356",
+          "EAB949": "ECB949",
+          "AB8536": "AC8733",
+          "CFA746": "D1A747",
+          "FBFAFB": "F7F7F8",
+          "E8E7EA": "E8E8EA",
+          "CDC8D5": "C7C7C9",
+          "B0AAB7": "A8A7AA",
+          "894247": "864448",
+          "753B42": "6B3636"
+        }
+      }
+    },
+    "south-west": {
+      "file": "cao-cao-south-west-strip-v1.png",
+      "job": "9366b742f6564422b35d4bfa0d692905",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 65.7,
+      "anchors": [
+        [
+          180,
+          534
+        ],
+        [
+          262,
+          504
+        ],
+        [
+          272,
+          524
+        ],
+        [
+          197,
+          534
+        ]
+      ],
+      "headY": [
+        126,
+        119,
+        123,
+        125
+      ],
+      "windupOverride": {
+        "file": "cao-cao-south-west-windup-v1.png",
+        "job": "38f0130e19e34efdae8a5cbb1fa914ee",
+        "foot": [
+          580,
+          1169
+        ],
+        "headY": 73,
+        "scaleSpan": 910.05,
+        "paletteAnchors": {
+          "0B0A0C": "0A0A0B",
+          "161315": "151315",
+          "251B28": "221D26",
+          "1C1722": "1D1A21",
+          "322936": "2D2832",
+          "763C90": "72438D",
+          "572D68": "59386F",
+          "492757": "452A53",
+          "7D4099": "743A91",
+          "633478": "633C7A",
+          "81419C": "804B9B",
+          "FACAB4": "F9C9AF",
+          "FED2BC": "FCD3B7",
+          "FFD9C1": "FDDAC3",
+          "E9BAA5": "EBBCA4",
+          "F4B295": "F1B598",
+          "F0AC8F": "F1A98A",
+          "FDC744": "F9C74F",
+          "F2B73B": "F0B837",
+          "CE9932": "CB9930",
+          "E6A936": "E4AA32",
+          "FED349": "FED356",
+          "D6A437": "D7A535",
+          "E9E7EA": "E8E8EA",
+          "FAF8FA": "F7F7F8",
+          "A8A5AB": "A8A7AA",
+          "CAC8CC": "C7C7C9",
+          "DAD8DB": "D8D7D8",
+          "B8B5BA": "B6B5B8",
+          "763A3B": "6B3636",
+          "8F3535": "8E3636"
+        }
+      }
+    },
+    "west": {
+      "file": "cao-cao-west-strip-v2.png",
+      "job": "baece4c2180341388faa0a5763bd2a5e",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54.6,
+      "anchors": [
+        [
+          236,
+          599
+        ],
+        [
+          297,
+          599
+        ],
+        [
+          317,
+          600
+        ],
+        [
+          298,
+          599
+        ]
+      ],
+      "headY": [
+        140,
+        140,
+        140,
+        140
+      ],
+      "windupOverride": {
+        "file": "cao-cao-west-windup-v4.png",
+        "job": "181cd740fdd5412f830d9aad9ef16428",
+        "foot": [
+          507,
+          1511
+        ],
+        "headY": 207,
+        "scaleSpan": 1186.62,
+        "paletteAnchors": {
+          "0C0A0B": "0A0A0B",
+          "191318": "151315",
+          "261A28": "221D26",
+          "1D1621": "1D1A21",
+          "36293A": "2D2832",
+          "3B2D40": "373238",
+          "772D8F": "743A91",
+          "7C3097": "7E3CA0",
+          "81319B": "813DA2",
+          "57236A": "552B6A",
+          "451D52": "452A53",
+          "652779": "633C7A",
+          "FACBB4": "FCD3B7",
+          "FED3BC": "FDDAC3",
+          "FFD9C2": "FEE3C8",
+          "F4A177": "F3A77A",
+          "FCC62C": "FDC535",
+          "F6B926": "F0B837",
+          "FED830": "FED633",
+          "D1971B": "D39713",
+          "FFE44C": "FED356",
+          "F9F8F8": "F7F7F8",
+          "ECECEE": "E8E8EA",
+          "A6A4B1": "9996A7",
+          "983639": "8E3636"
+        }
+      }
+    },
+    "north-west": {
+      "file": "cao-cao-north-west-strip-v2.png",
+      "job": "2b3b5b84e7a2433b8d4d087be97c1662",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 54.2,
+      "anchors": [
+        [
+          218,
+          555
+        ],
+        [
+          272,
+          556
+        ],
+        [
+          272,
+          554
+        ],
+        [
+          281,
+          554
+        ]
+      ],
+      "headY": [
+        130,
+        130,
+        129,
+        129
+      ]
+    }
+  },
+  "zhuge-liang": {
+    "north": {
+      "file": "zhuge-liang-north-strip-v1.png",
+      "job": "01550f1487e74c31834df8bbfd2d0d19",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          183.0,
+          628.0
+        ],
+        [
+          183.0,
+          628.0
+        ],
+        [
+          185.0,
+          628.0
+        ],
+        [
+          199.0,
+          628.0
+        ]
+      ],
+      "headY": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "north-east": {
+      "job": "c4b555c1522e4cebba1652c2f411eec2",
+      "file": "zhuge-liang-north-east-strip-v1.png",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          202.0,
+          628.0
+        ],
+        [
+          196.0,
+          629.0
+        ],
+        [
+          197.0,
+          628.0
+        ],
+        [
+          196.0,
+          629.0
+        ]
+      ],
+      "headY": [
+        17,
+        17,
+        18,
+        17
+      ]
+    },
+    "east": {
+      "file": "zhuge-liang-east-strip-v1.png",
+      "job": "3f9365f562c84e20b8b744a7d8a66c46",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          197.0,
+          633.0
+        ],
+        [
+          209.0,
+          633.0
+        ],
+        [
+          168.0,
+          633.0
+        ],
+        [
+          220.0,
+          632.0
+        ]
+      ],
+      "headY": [
+        18,
+        19,
+        19,
+        19
+      ]
+    },
+    "south-east": {
+      "file": "zhuge-liang-south-east-strip-v1.png",
+      "job": "96967b55672343b1bf8a730673384ff1",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          212.0,
+          661.0
+        ],
+        [
+          246.0,
+          660.0
+        ],
+        [
+          183.0,
+          651.0
+        ],
+        [
+          187.0,
+          666.0
+        ]
+      ],
+      "headY": [
+        32,
+        33,
+        26,
+        30
+      ]
+    },
+    "south": {
+      "job": "a202ecdbba964ff69a44113b17118737",
+      "file": "zhuge-liang-b-v1.png",
+      "row": 0,
+      "anchors": [
+        [
+          95.0,
+          281.0
+        ],
+        [
+          144.0,
+          281.0
+        ],
+        [
+          111.0,
+          281.0
+        ],
+        [
+          94,
+          283
+        ]
+      ],
+      "headY": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "south-west": {
+      "job": "b8dc9fd3289948bcaed707e9154527a0",
+      "file": "zhuge-liang-south-west-strip-v1.png",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          206.0,
+          615.0
+        ],
+        [
+          178.0,
+          617.0
+        ],
+        [
+          324.0,
+          602.0
+        ],
+        [
+          192.0,
+          617.0
+        ]
+      ],
+      "headY": [
+        28,
+        29,
+        20,
+        28
+      ]
+    },
+    "west": {
+      "job": "a202ecdbba964ff69a44113b17118737",
+      "file": "zhuge-liang-b-v1.png",
+      "row": 2,
+      "anchors": [
+        [
+          83.0,
+          288.0
+        ],
+        [
+          127.0,
+          288.0
+        ],
+        [
+          171.0,
+          288.0
+        ],
+        [
+          127,
+          289
+        ]
+      ],
+      "headY": [
+        13,
+        14,
+        14,
+        21
+      ]
+    },
+    "north-west": {
+      "job": "4a319102878b402f8a8b7bca24990ac1",
+      "file": "zhuge-liang-north-west-strip-v1.png",
+      "row": 0,
+      "sourceRows": 1,
+      "anchors": [
+        [
+          199.0,
+          607.0
+        ],
+        [
+          231.0,
+          607.0
+        ],
+        [
+          306.0,
+          606.0
+        ],
+        [
+          264.0,
+          606.0
+        ]
+      ],
+      "headY": [
+        33,
+        33,
+        34,
+        34
+      ]
+    }
+  },
+  "zhang-fei": {
+    "north": {
+      "file": "zhang-fei-north-strip-v1.png",
+      "job": "4e1738db996a446ca5f07752ebfa5c71",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          162,
+          492
+        ],
+        [
+          157,
+          494
+        ],
+        [
+          145,
+          652
+        ],
+        [
+          182,
+          490
+        ]
+      ],
+      "headY": [
+        5,
+        9,
+        161,
+        10
+      ]
+    },
+    "north-east": {
+      "file": "zhang-fei-north-east-strip-v1.png",
+      "job": "1b078c13075b441e93a3b22815305337",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          184,
+          504
+        ],
+        [
+          204,
+          503
+        ],
+        [
+          191,
+          589
+        ],
+        [
+          209,
+          503
+        ]
+      ],
+      "headY": [
+        3,
+        3,
+        86,
+        0
+      ]
+    },
+    "east": {
+      "file": "zhang-fei-east-strip-v1.png",
+      "job": "6f11688daf7e4078b9e898a15d349593",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          217,
+          597
+        ],
+        [
+          194,
+          534
+        ],
+        [
+          183,
+          671
+        ],
+        [
+          246,
+          534
+        ]
+      ],
+      "headY": [
+        54,
+        13,
+        146,
+        6
+      ]
+    },
+    "south-east": {
+      "file": "zhang-fei-south-east-strip-v1.png",
+      "job": "6e4c0a2d3680441b8abd08ba934e975b",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          244,
+          580
+        ],
+        [
+          213,
+          548
+        ],
+        [
+          272,
+          648
+        ],
+        [
+          306,
+          547
+        ]
+      ],
+      "headY": [
+        36,
+        6,
+        98,
+        3
+      ]
+    },
+    "south": {
+      "file": "zhang-fei-south-strip-v1.png",
+      "job": "0c85654857ab44d78b57d15fc2a7af86",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          216,
+          548
+        ],
+        [
+          319,
+          512
+        ],
+        [
+          236,
+          666
+        ],
+        [
+          270,
+          510
+        ]
+      ],
+      "headY": [
+        42,
+        6,
+        155,
+        3
+      ]
+    },
+    "south-west": {
+      "file": "zhang-fei-south-west-strip-v2.png",
+      "job": "7f21239ccbf040c98769b614358a517c",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          176,
+          611
+        ],
+        [
+          237,
+          527
+        ],
+        [
+          233,
+          660
+        ],
+        [
+          259,
+          527
+        ]
+      ],
+      "headY": [
+        86,
+        5,
+        137,
+        6
+      ]
+    },
+    "west": {
+      "file": "zhang-fei-west-strip-v1.png",
+      "job": "3f2c5859f81a4f55b7ee925fbf9cbcd9",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          171,
+          554
+        ],
+        [
+          266,
+          503
+        ],
+        [
+          208,
+          644
+        ],
+        [
+          298,
+          505
+        ]
+      ],
+      "headY": [
+        56,
+        3,
+        137,
+        3
+      ]
+    },
+    "north-west": {
+      "file": "zhang-fei-north-west-strip-v2.png",
+      "job": "42b44a6d09314d028f5526782ca7b642",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64,
+      "anchors": [
+        [
+          208,
+          589
+        ],
+        [
+          295,
+          535
+        ],
+        [
+          265,
+          663
+        ],
+        [
+          324,
+          500
+        ]
+      ],
+      "headY": [
+        95,
+        42,
+        168,
+        3
+      ]
+    }
+  },
+  "lu-bu": {
+    "north": {
+      "file": "lu-bu-north-strip-v3.png",
+      "job": "03b0096a2ebd4e1c9064410408cea234",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          175,
+          526
+        ],
+        [
+          181,
+          526
+        ],
+        [
+          210,
+          540
+        ],
+        [
+          210,
+          525
+        ]
+      ],
+      "headY": [
+        157,
+        160,
+        172,
+        155
+      ]
+    },
+    "north-east": {
+      "file": "lu-bu-north-east-strip-v3.png",
+      "job": "dfe4ec2dab12465aad817c04ceb119fd",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          175,
+          559
+        ],
+        [
+          186,
+          624
+        ],
+        [
+          225,
+          537
+        ],
+        [
+          186,
+          536
+        ]
+      ],
+      "headY": [
+        167,
+        205,
+        138,
+        143
+      ]
+    },
+    "east": {
+      "file": "lu-bu-east-strip-v2-spaced.png",
+      "job": "f1ab76548eff4d0fa7ffbf21ea9398b7",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          240,
+          558
+        ],
+        [
+          347,
+          554
+        ],
+        [
+          216,
+          545
+        ],
+        [
+          209,
+          545
+        ]
+      ],
+      "headY": [
+        144,
+        126,
+        178,
+        150
+      ],
+      "studioSource": "lu-bu-east-strip-v2.png"
+    },
+    "south-east": {
+      "file": "lu-bu-south-east-strip-v1.png",
+      "job": "3940d3155b514f9e9c6b976858546fbc",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          210,
+          540
+        ],
+        [
+          252,
+          539
+        ],
+        [
+          212,
+          537
+        ],
+        [
+          229,
+          534
+        ]
+      ],
+      "headY": [
+        161,
+        163,
+        156,
+        164
+      ]
+    },
+    "south": {
+      "file": "lu-bu-south-strip-v1.png",
+      "job": "2ad8969150504b87a1c1fad9a5ff5d84",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          250,
+          549
+        ],
+        [
+          279,
+          547
+        ],
+        [
+          207,
+          540
+        ],
+        [
+          212,
+          553
+        ]
+      ],
+      "headY": [
+        128,
+        130,
+        120,
+        126
+      ]
+    },
+    "south-west": {
+      "file": "lu-bu-south-west-strip-v2-spaced.png",
+      "job": "44f2155a51404164940fdee30bdafdb8",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          236,
+          497
+        ],
+        [
+          226,
+          501
+        ],
+        [
+          386,
+          492
+        ],
+        [
+          324,
+          494
+        ]
+      ],
+      "headY": [
+        146,
+        153,
+        150,
+        151
+      ],
+      "studioSource": "lu-bu-south-west-strip-v2.png"
+    },
+    "west": {
+      "file": "lu-bu-west-strip-v2-spaced.png",
+      "job": "fe2c5d0ab32445f489a92f13258bbe3b",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          192,
+          622
+        ],
+        [
+          125,
+          591
+        ],
+        [
+          378,
+          590
+        ],
+        [
+          339,
+          575
+        ]
+      ],
+      "headY": [
+        192,
+        174,
+        170,
+        169
+      ],
+      "studioSource": "lu-bu-west-strip-v2.png"
+    },
+    "north-west": {
+      "file": "lu-bu-north-west-strip-v3-spaced.png",
+      "job": "0e5ceaab98bb49b995a9621a4a59b973",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52,
+      "anchors": [
+        [
+          159,
+          521
+        ],
+        [
+          167,
+          536
+        ],
+        [
+          471,
+          521
+        ],
+        [
+          147,
+          521
+        ]
+      ],
+      "headY": [
+        135,
+        151,
+        124,
+        136
+      ],
+      "studioSource": "lu-bu-north-west-strip-v3.png"
+    }
+  },
+  "diao-chan": {
+    "north": {
+      "file": "diao-chan-north-strip-v4.png",
+      "job": "a36b08bd87f041b998dfeece02ca3404",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 61.2,
+      "anchors": [
+        [
+          247,
+          650
+        ],
+        [
+          237,
+          651
+        ],
+        [
+          189,
+          650
+        ],
+        [
+          192,
+          651
+        ]
+      ],
+      "headY": [
+        159,
+        159,
+        159,
+        159
+      ]
+    },
+    "north-east": {
+      "file": "diao-chan-north-east-strip-v2.png",
+      "job": "121437141961410fb03c732035479355",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 55.6,
+      "anchors": [
+        [
+          256,
+          692
+        ],
+        [
+          255,
+          692
+        ],
+        [
+          253,
+          692
+        ],
+        [
+          249,
+          692
+        ]
+      ],
+      "headY": [
+        170,
+        170,
+        170,
+        170
+      ]
+    },
+    "east": {
+      "file": "diao-chan-east-strip-v2.png",
+      "job": "1e83f70b405a49aa87aeb213fdf885eb",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 52.5,
+      "anchors": [
+        [
+          250,
+          688
+        ],
+        [
+          252,
+          688
+        ],
+        [
+          253,
+          688
+        ],
+        [
+          252,
+          689
+        ]
+      ],
+      "headY": [
+        169,
+        169,
+        169,
+        169
+      ]
+    },
+    "south-east": {
+      "file": "diao-chan-south-east-strip-v2.png",
+      "job": "32d5f5537a3f4dc18c2ccfcd37d91260",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 59.6,
+      "anchors": [
+        [
+          222,
+          691
+        ],
+        [
+          225,
+          691
+        ],
+        [
+          220,
+          691
+        ],
+        [
+          224,
+          691
+        ]
+      ],
+      "headY": [
+        169,
+        169,
+        169,
+        169
+      ]
+    },
+    "south": {
+      "file": "diao-chan-south-strip-v2.png",
+      "job": "3acdad67b0b94918ab070bd26edf37ce",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 68.0,
+      "anchors": [
+        [
+          221,
+          678
+        ],
+        [
+          227,
+          678
+        ],
+        [
+          224,
+          678
+        ],
+        [
+          228,
+          679
+        ]
+      ],
+      "headY": [
+        166,
+        166,
+        166,
+        166
+      ]
+    },
+    "south-west": {
+      "file": "diao-chan-south-west-strip-v4.png",
+      "job": "128c642ea39043fba69c7422b3c1693a",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 64.0,
+      "anchors": [
+        [
+          220,
+          701
+        ],
+        [
+          230,
+          701
+        ],
+        [
+          260,
+          701
+        ],
+        [
+          223,
+          701
+        ]
+      ],
+      "headY": [
+        172,
+        172,
+        172,
+        172
+      ]
+    },
+    "west": {
+      "file": "diao-chan-west-strip-v2.png",
+      "job": "e2e8e0d2c54a436cb906778953b6056a",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 48.2,
+      "anchors": [
+        [
+          203,
+          673
+        ],
+        [
+          151,
+          672
+        ],
+        [
+          270,
+          672
+        ],
+        [
+          157,
+          673
+        ]
+      ],
+      "headY": [
+        165,
+        165,
+        165,
+        165
+      ]
+    },
+    "north-west": {
+      "file": "diao-chan-north-west-strip-v2.png",
+      "job": "4dde9121e1394a0f81673a5253b1cec2",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 55.4,
+      "anchors": [
+        [
+          211,
+          681
+        ],
+        [
+          147,
+          681
+        ],
+        [
+          264,
+          682
+        ],
+        [
+          202,
+          681
+        ]
+      ],
+      "headY": [
+        167,
+        167,
+        167,
+        167
+      ]
+    }
+  },
+  "sima-yi": {
+    "north": {
+      "file": "sima-yi-north-v3.png",
+      "job": "46ee156099e34bd5bf92ff717f7292be",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 46.1,
+      "anchors": [
+        [
+          208,
+          595
+        ],
+        [
+          208,
+          595
+        ],
+        [
+          206,
+          596
+        ],
+        [
+          206,
+          595
+        ]
+      ],
+      "headY": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "north-east": {
+      "file": "sima-yi-north-east-v1.png",
+      "job": "ea0dd1f7114c4da2aa7005c70af31da1",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47.6,
+      "anchors": [
+        [
+          244,
+          626
+        ],
+        [
+          243,
+          626
+        ],
+        [
+          246,
+          626
+        ],
+        [
+          242,
+          626
+        ]
+      ],
+      "headY": [
+        51,
+        51,
+        50,
+        51
+      ]
+    },
+    "east": {
+      "file": "sima-yi-east-v2.png",
+      "job": "fdead89b42ce4284b085e28248a4a762",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47.7,
+      "anchors": [
+        [
+          203,
+          633
+        ],
+        [
+          247,
+          623
+        ],
+        [
+          229,
+          623
+        ],
+        [
+          215,
+          634
+        ]
+      ],
+      "headY": [
+        38,
+        37,
+        36,
+        37
+      ]
+    },
+    "south-east": {
+      "file": "sima-yi-south-east-v2.png",
+      "job": "a5b2a95028eb4aa599f337b4671c68de",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 49.1,
+      "anchors": [
+        [
+          206,
+          634
+        ],
+        [
+          297,
+          632
+        ],
+        [
+          232,
+          628
+        ],
+        [
+          214,
+          635
+        ]
+      ],
+      "headY": [
+        33,
+        33,
+        33,
+        34
+      ]
+    },
+    "south": {
+      "file": "sima-yi-south-v1.png",
+      "job": "f7c710ad0d184998b104205e9b78542c",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 56.3,
+      "anchors": [
+        [
+          214,
+          634
+        ],
+        [
+          214,
+          635
+        ],
+        [
+          216,
+          635
+        ],
+        [
+          217,
+          634
+        ]
+      ],
+      "headY": [
+        30,
+        28,
+        29,
+        27
+      ]
+    },
+    "south-west": {
+      "file": "sima-yi-south-west-v2.png",
+      "job": "8808ede5d1614e82a71717fff71f4ba9",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 58.2,
+      "anchors": [
+        [
+          179,
+          628
+        ],
+        [
+          245,
+          628
+        ],
+        [
+          288,
+          608
+        ],
+        [
+          193,
+          616
+        ]
+      ],
+      "headY": [
+        41,
+        41,
+        47,
+        43
+      ]
+    },
+    "west": {
+      "file": "sima-yi-west-v2.png",
+      "job": "c25fac18d4f94e7ab427d6b6fb7cb5bd",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 47.8,
+      "anchors": [
+        [
+          156,
+          602
+        ],
+        [
+          152,
+          603
+        ],
+        [
+          231,
+          600
+        ],
+        [
+          185,
+          579
+        ]
+      ],
+      "headY": [
+        33,
+        34,
+        32,
+        31
+      ]
+    },
+    "north-west": {
+      "file": "sima-yi-north-west-v2.png",
+      "job": "7b25922e03f34456a29cb507b2d91b4d",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 50.6,
+      "anchors": [
+        [
+          176,
+          607
+        ],
+        [
+          182,
+          607
+        ],
+        [
+          206,
+          607
+        ],
+        [
+          178,
+          607
+        ]
+      ],
+      "headY": [
+        49,
+        49,
+        49,
+        49
+      ]
+    }
+  },
+  "zhou-yu": {
+    "north": {
+      "file": "zhou-yu-north-strip-v4.png",
+      "job": "0bda187be2544f29a8e7d284fc5c2c4a",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 56,
+      "anchors": [
+        [
+          185,
+          625
+        ],
+        [
+          183,
+          625
+        ],
+        [
+          193,
+          623
+        ],
+        [
+          188,
+          625
+        ]
+      ],
+      "headY": [
+        128,
+        134,
+        130,
+        128
+      ]
+    },
+    "north-east": {
+      "file": "zhou-yu-north-east-strip-v2.png",
+      "job": "f67964142c084343883f5b9931f6cc9d",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 55,
+      "anchors": [
+        [
+          215,
+          639
+        ],
+        [
+          226,
+          639
+        ],
+        [
+          258,
+          634
+        ],
+        [
+          219,
+          639
+        ]
+      ],
+      "headY": [
+        135,
+        138,
+        133,
+        138
+      ]
+    },
+    "east": {
+      "file": "zhou-yu-east-strip-v1.png",
+      "job": "8f958e8c1019482fb13489a0649fbe86",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 55,
+      "anchors": [
+        [
+          193,
+          630
+        ],
+        [
+          302,
+          630
+        ],
+        [
+          249,
+          629
+        ],
+        [
+          197,
+          622
+        ]
+      ],
+      "headY": [
+        133,
+        143,
+        142,
+        135
+      ]
+    },
+    "south-east": {
+      "file": "zhou-yu-south-east-strip-v2.png",
+      "job": "78b22a43266a4855830bca57b92b064d",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 57,
+      "anchors": [
+        [
+          234,
+          637
+        ],
+        [
+          281,
+          640
+        ],
+        [
+          217,
+          639
+        ],
+        [
+          213,
+          643
+        ]
+      ],
+      "headY": [
+        136,
+        135,
+        135,
+        135
+      ]
+    },
+    "south": {
+      "file": "zhou-yu-south-strip-v1.png",
+      "job": "b3323097149040ecacc6d8b92054d215",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 58,
+      "anchors": [
+        [
+          214,
+          650
+        ],
+        [
+          283,
+          646
+        ],
+        [
+          221,
+          651
+        ],
+        [
+          215,
+          650
+        ]
+      ],
+      "headY": [
+        140,
+        140,
+        140,
+        143
+      ]
+    },
+    "south-west": {
+      "file": "zhou-yu-south-west-strip-v2-spaced.png",
+      "job": "7f0e42d0ea8943f8b17e020d4120ca88",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 56,
+      "anchors": [
+        [
+          198,
+          625
+        ],
+        [
+          203,
+          626
+        ],
+        [
+          343,
+          626
+        ],
+        [
+          299,
+          630
+        ]
+      ],
+      "headY": [
+        136,
+        138,
+        143,
+        140
+      ],
+      "studioSource": "zhou-yu-south-west-strip-v2.png"
+    },
+    "west": {
+      "file": "zhou-yu-west-strip-v1.png",
+      "job": "3e0df956ec004a85a7571f1a92b0ef8a",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 55,
+      "anchors": [
+        [
+          183,
+          654
+        ],
+        [
+          158,
+          649
+        ],
+        [
+          380,
+          658
+        ],
+        [
+          285,
+          655
+        ]
+      ],
+      "headY": [
+        141,
+        144,
+        153,
+        151
+      ]
+    },
+    "north-west": {
+      "file": "zhou-yu-north-west-strip-v1.png",
+      "job": "85996e7ac84b40ff97c446c265dfd5ed",
+      "sourceRows": 1,
+      "row": 0,
+      "headWidth": 56,
+      "anchors": [
+        [
+          181,
+          622
+        ],
+        [
+          141,
+          624
+        ],
+        [
+          319,
+          618
+        ],
+        [
+          290,
+          620
+        ]
+      ],
+      "headY": [
+        121,
+        140,
+        144,
+        144
+      ]
+    }
+  }
+}

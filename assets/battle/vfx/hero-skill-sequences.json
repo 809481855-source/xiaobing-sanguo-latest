@@ -1,0 +1,203 @@
+{
+  "styles": {
+    "twin": {
+      "file": "hero-skill-twin.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 8,
+      "hitWidth": 110,
+      "imageJob": "d1144fe2794545508caae02343af42f4",
+      "hitJob": "d1144fe2794545508caae02343af42f4",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "iron": {
+      "file": "hero-skill-iron.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 6,
+      "hitFrames": 8,
+      "hitWidth": 116,
+      "imageJob": "3bf40ffc2b6a4e9baa7da952149d2f43",
+      "hitJob": "3bf40ffc2b6a4e9baa7da952149d2f43",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "jade": {
+      "file": "hero-skill-jade.png",
+      "width": 176,
+      "height": 176,
+      "columns": 4,
+      "flightFrames": 7,
+      "hitFrames": 8,
+      "hitWidth": 136,
+      "imageJob": "1cb0decd7c7d45389fc1f632df27c62d",
+      "hitJob": "1cb0decd7c7d45389fc1f632df27c62d",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "thunder": {
+      "file": "hero-skill-thunder.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 5,
+      "hitFrames": 7,
+      "hitWidth": 104,
+      "imageJob": "d4018f199f97420c93601ca2e9cbd52f",
+      "hitJob": "d4018f199f97420c93601ca2e9cbd52f",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "halberd": {
+      "file": "hero-skill-halberd.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 7,
+      "hitFrames": 8,
+      "hitWidth": 132,
+      "imageJob": "224311ac02ef4b2c877143a53607caba",
+      "hitJob": "224311ac02ef4b2c877143a53607caba",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "wind": {
+      "file": "hero-skill-wind.png",
+      "width": 176,
+      "height": 176,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 16,
+      "hitWidth": 135,
+      "imageJob": "ffd8732eb4044079a82fbc7bd77a6934",
+      "hitJob": "7a2bba68001142aaa9d726efb57fd940",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "shadow": {
+      "file": "hero-skill-shadow.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 8,
+      "hitWidth": 122,
+      "imageJob": "c47e414a196747a0aac68adb16b5ff07",
+      "hitJob": "c47e414a196747a0aac68adb16b5ff07",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "petal": {
+      "file": "hero-skill-petal.png",
+      "width": 176,
+      "height": 176,
+      "columns": 4,
+      "flightFrames": 4,
+      "hitFrames": 8,
+      "hitWidth": 154,
+      "imageJob": "8a94c08578c44b9389356329c9d7368b",
+      "hitJob": "8a94c08578c44b9389356329c9d7368b",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "flame": {
+      "file": "hero-skill-flame.png",
+      "width": 144,
+      "height": 144,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 8,
+      "hitWidth": 138,
+      "imageJob": "895b6137e18f4a9da9263930a8e4b603",
+      "hitJob": "895b6137e18f4a9da9263930a8e4b603",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "satellite": {
+      "file": "hero-skill-satellite.png",
+      "width": 104,
+      "height": 104,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 8,
+      "hitWidth": 56,
+      "imageJob": "ffd8732eb4044079a82fbc7bd77a6934",
+      "hitJob": "7a2bba68001142aaa9d726efb57fd940",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "wake": {
+      "file": "hero-skill-wake.png",
+      "width": 104,
+      "height": 104,
+      "columns": 4,
+      "flightFrames": 8,
+      "hitFrames": 8,
+      "hitWidth": 0,
+      "imageJob": "af25881ad2ef4ec6b46154dd72046618",
+      "hitJob": "af25881ad2ef4ec6b46154dd72046618",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "petal-charge": {
+      "file": "hero-skill-petal-charge.png",
+      "width": 104,
+      "height": 104,
+      "columns": 4,
+      "flightFrames": 4,
+      "hitFrames": 1,
+      "hitWidth": 0,
+      "imageJob": "8a94c08578c44b9389356329c9d7368b",
+      "hitJob": "8a94c08578c44b9389356329c9d7368b",
+      "model": "doubao-seedream-5-5-261028"
+    }
+  },
+  "particles": {
+    "file": "hero-skill-particles.png",
+    "rows": [
+      "twin",
+      "iron",
+      "jade",
+      "thunder",
+      "halberd",
+      "wind",
+      "shadow",
+      "petal",
+      "flame"
+    ],
+    "cell": 56,
+    "frames": 8,
+    "imageJob": "73b9d7633ca34567a9be03605e2d63f6"
+  },
+  "lifecycle": {
+    "muzzle": {
+      "file": "hero-skill-muzzle.png",
+      "cell": 80,
+      "frames": 4,
+      "rows": [
+        "twin",
+        "iron",
+        "jade",
+        "thunder",
+        "halberd",
+        "wind",
+        "shadow",
+        "petal",
+        "flame"
+      ],
+      "imageJob": "d5c8947ba4614f3985b25dd76d05a6c4",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "dissolve": {
+      "file": "hero-skill-dissolve.png",
+      "cell": 80,
+      "frames": 4,
+      "rows": [
+        "twin",
+        "iron",
+        "jade",
+        "thunder",
+        "halberd",
+        "wind",
+        "shadow",
+        "petal",
+        "flame"
+      ],
+      "imageJob": "9facb02315e04c4a9b78eb430cae0586",
+      "model": "doubao-seedream-5-5-261028"
+    }
+  }
+}

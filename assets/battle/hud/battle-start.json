@@ -1,0 +1,26 @@
+{
+  "shadeOpacity": 0.6,
+  "sprites": {
+    "battle-start-base": {
+      "file": "battle-start-base.png",
+      "x": -60,
+      "y": 677,
+      "w": 840,
+      "h": 249
+    },
+    "battle-start-icon": {
+      "file": "battle-start-icon.png",
+      "x": -7,
+      "y": 702,
+      "w": 277,
+      "h": 228
+    },
+    "battle-start-title": {
+      "file": "battle-start-title.png",
+      "x": 270,
+      "y": 718,
+      "w": 436,
+      "h": 158
+    }
+  }
+}

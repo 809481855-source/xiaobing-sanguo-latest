@@ -1,0 +1,435 @@
+{
+  "sprites": {
+    "pause-button": {
+      "file": "pause-button.png",
+      "x": 32,
+      "y": 164,
+      "w": 56,
+      "h": 56
+    },
+    "cart-hp-ally-base": {
+      "file": "cart-hp-ally-base.png",
+      "x": 253,
+      "y": 1476,
+      "w": 214,
+      "h": 18
+    },
+    "cart-hp-ally-fill": {
+      "file": "cart-hp-ally-fill.png",
+      "x": 255,
+      "y": 1478,
+      "w": 210,
+      "h": 14
+    },
+    "cart-hp-enemy-base": {
+      "file": "cart-hp-enemy-base.png",
+      "x": 253,
+      "y": 356,
+      "w": 214,
+      "h": 18
+    },
+    "cart-hp-enemy-fill": {
+      "file": "cart-hp-enemy-fill.png",
+      "x": 255,
+      "y": 358,
+      "w": 210,
+      "h": 14
+    },
+    "troop-hp-base": {
+      "file": "troop-hp-base.png",
+      "x": 297,
+      "y": 537,
+      "w": 46,
+      "h": 12
+    },
+    "troop-hp-loss": {
+      "file": "troop-hp-loss.png",
+      "x": 299,
+      "y": 539,
+      "w": 42,
+      "h": 8
+    },
+    "troop-hp-enemy": {
+      "file": "troop-hp-enemy.png",
+      "x": 299,
+      "y": 539,
+      "w": 42,
+      "h": 8
+    },
+    "troop-hp-ally": {
+      "file": "troop-hp-ally.png",
+      "x": 499,
+      "y": 810,
+      "w": 42,
+      "h": 8
+    },
+    "hero-slot": {
+      "file": "hero-slot.png",
+      "x": 11,
+      "y": 1151,
+      "w": 129,
+      "h": 86
+    },
+    "slot-unlock-fx": {
+      "file": "slot-unlock-fx.png",
+      "x": 0,
+      "y": 0,
+      "w": 448,
+      "h": 448,
+      "cell": 112,
+      "frames": 4,
+      "rim": { "x": 8, "y": 24, "w": 96, "h": 64 },
+      "imageJob": "6cbfc5e8eb3a41bc983290007faa032f",
+      "model": "doubao-seedream-5-5-261028"
+    },
+    "hero-summon-fx": {
+      "file": "hero-summon-fx.png",
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 880,
+      "cellW": 128,
+      "cellH": 176,
+      "columns": 8,
+      "frames": 40,
+      "frameMs": 30,
+      "pivotX": 64,
+      "pivotY": 117,
+      "groundW": 76,
+      "groundH": 51
+    },
+    "hero-upgrade-fx": {
+      "file": "hero-upgrade-fx.png",
+      "x": 0,
+      "y": 0,
+      "w": 448,
+      "h": 336,
+      "cell": 112,
+      "frames": 4,
+      "flecks": 2,
+      "rim": { "x": 8, "y": 24, "w": 96, "h": 64 },
+      "imageJob": "f393a4e8c85e4d088724136b6918d241"
+    },
+    "critical-icon-1": {
+      "file": "critical-icon-1.png",
+      "x": 398,
+      "y": 705,
+      "w": 21,
+      "h": 21
+    },
+    "critical-icon-2": {
+      "file": "critical-icon-2.png",
+      "x": 325,
+      "y": 684,
+      "w": 24,
+      "h": 24
+    },
+    "critical-icon-3": {
+      "file": "critical-icon-3.png",
+      "x": 391,
+      "y": 652,
+      "w": 27,
+      "h": 27
+    },
+    "battle-digits": {
+      "file": "battle-digits.png",
+      "x": 0,
+      "y": 0,
+      "w": 924,
+      "h": 1596
+    },
+    "challenge-wave": {
+      "file": "challenge-wave.png",
+      "x": 219,
+      "y": 166,
+      "w": 282,
+      "h": 50
+    },
+    "upgrade-lord-button": {
+      "file": "upgrade-lord-button.png",
+      "x": 20,
+      "y": 1448,
+      "w": 174,
+      "h": 98
+    },
+    "refresh-heroes-button": {
+      "file": "refresh-heroes-button.png",
+      "x": 526,
+      "y": 1448,
+      "w": 174,
+      "h": 98
+    },
+    "challenge-progress-base": {
+      "file": "challenge-progress-base.png",
+      "x": 34,
+      "y": 233,
+      "w": 652,
+      "h": 16
+    },
+    "challenge-progress-fill": {
+      "file": "challenge-progress-fill.png",
+      "x": 36,
+      "y": 235,
+      "w": 538,
+      "h": 12
+    },
+    "challenge-progress-marker": {
+      "file": "challenge-progress-marker.png",
+      "x": 563,
+      "y": 219,
+      "w": 30,
+      "h": 40
+    },
+    "progression-card-green": {
+      "file": "progression-card-green.png",
+      "x": 93,
+      "y": 721,
+      "w": 158,
+      "h": 214
+    },
+    "progression-card-blue": {
+      "file": "progression-card-blue.png",
+      "x": 472,
+      "y": 721,
+      "w": 158,
+      "h": 214
+    },
+    "progression-card-purple": {
+      "file": "progression-card-purple.png",
+      "x": 472,
+      "y": 721,
+      "w": 158,
+      "h": 214
+    },
+    "progression-card-orange": {
+      "file": "progression-card-orange.png",
+      "x": 472,
+      "y": 721,
+      "w": 158,
+      "h": 214
+    },
+    "progression-card-upgrade": {
+      "file": "progression-card-upgrade.png",
+      "x": 410,
+      "y": 707,
+      "w": 36,
+      "h": 40
+    },
+    "progression-card-prompt": {
+      "file": "progression-card-prompt.png",
+      "x": 286,
+      "y": 999,
+      "w": 147,
+      "h": 29
+    },
+    "progression-card-shade": {
+      "file": "progression-card-shade.png",
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 1600
+    },
+    "progression-card-recommended": {
+      "file": "progression-card-recommended.png",
+      "x": 87,
+      "y": 714,
+      "w": 57,
+      "h": 28
+    }
+  },
+  "slots": {
+    "ally": [
+      {
+        "x": 11,
+        "y": 1151,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 135,
+        "y": 1151,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 295,
+        "y": 1067,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 463,
+        "y": 1151,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 587,
+        "y": 1151,
+        "w": 129,
+        "h": 86
+      }
+    ],
+    "enemy": [
+      {
+        "x": 11,
+        "y": 401,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 135,
+        "y": 401,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 295,
+        "y": 417,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 463,
+        "y": 401,
+        "w": 129,
+        "h": 86
+      },
+      {
+        "x": 587,
+        "y": 401,
+        "w": 129,
+        "h": 86
+      }
+    ]
+  },
+  "digits": {
+    "chars": "0123456789/",
+    "resolution": 3,
+    "tileW": 28,
+    "tileH": 38,
+    "padX": 4,
+    "baseline": 30,
+    "rows": [
+      {
+        "size": 22,
+        "capHeight": 15.666666666666666,
+        "advance": [
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          11.0
+        ]
+      },
+      {
+        "size": 26,
+        "capHeight": 18.333333333333332,
+        "advance": [
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          15.333,
+          13.0
+        ]
+      },
+      {
+        "size": 28,
+        "capHeight": 20.0,
+        "advance": [
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          16.667,
+          14.0
+        ]
+      },
+      {
+        "size": 24,
+        "capHeight": 17.0,
+        "advance": [
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          14.333,
+          12.0
+        ]
+      },
+      {
+        "size": 27,
+        "capHeight": 19.333333333333332,
+        "advance": [
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          16.0,
+          13.667
+        ]
+      },
+      {
+        "size": 30,
+        "capHeight": 21.333333333333332,
+        "advance": [
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          15.0
+        ]
+      },
+      {
+        "size": 20,
+        "capHeight": 14.333333333333334,
+        "advance": [
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          10.0
+        ]
+      }
+    ]
+  }
+}

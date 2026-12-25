@@ -1,0 +1,121 @@
+{
+  "heroes": {
+    "hero-guan-yu": {
+      "file": "guan-yu.png",
+      "directions": {
+        "north": "065d83a95d774194a3b3706824818a90",
+        "north-east": "065d83a95d774194a3b3706824818a90",
+        "east": "065d83a95d774194a3b3706824818a90",
+        "south-east": "065d83a95d774194a3b3706824818a90",
+        "south": "b6c533dc17814bf19f2222b5d5212df5",
+        "south-west": "b6c533dc17814bf19f2222b5d5212df5",
+        "west": "b6c533dc17814bf19f2222b5d5212df5",
+        "north-west": "b6c533dc17814bf19f2222b5d5212df5"
+      }
+    },
+    "hero-liu-bei": {
+      "file": "liu-bei.png",
+      "directions": {
+        "north": "30fc2b0c25284af481fe8d3c4926cd9c",
+        "north-east": "30fc2b0c25284af481fe8d3c4926cd9c",
+        "east": "30fc2b0c25284af481fe8d3c4926cd9c",
+        "south-east": "30fc2b0c25284af481fe8d3c4926cd9c",
+        "south": "1faac381f0004ce78ab5000cca702acd",
+        "south-west": "1faac381f0004ce78ab5000cca702acd",
+        "west": "1faac381f0004ce78ab5000cca702acd",
+        "north-west": "1faac381f0004ce78ab5000cca702acd"
+      }
+    },
+    "hero-cao-cao": {
+      "file": "cao-cao.png",
+      "directions": {
+        "north": "5e0c377c304f4a51b193ae8f0a75161f",
+        "north-east": "5e0c377c304f4a51b193ae8f0a75161f",
+        "east": "5e0c377c304f4a51b193ae8f0a75161f",
+        "south-east": "5e0c377c304f4a51b193ae8f0a75161f",
+        "south": "0af886115d6d4cb5ad0222a5183c303d",
+        "south-west": "0af886115d6d4cb5ad0222a5183c303d",
+        "west": "0af886115d6d4cb5ad0222a5183c303d",
+        "north-west": "0af886115d6d4cb5ad0222a5183c303d"
+      }
+    },
+    "hero-zhuge-liang": {
+      "file": "zhuge-liang.png",
+      "directions": {
+        "north": "f9ecc7a1ee63483ea3c13dc67160fab2",
+        "north-east": "f9ecc7a1ee63483ea3c13dc67160fab2",
+        "east": "f9ecc7a1ee63483ea3c13dc67160fab2",
+        "south-east": "f9ecc7a1ee63483ea3c13dc67160fab2",
+        "south": "4a42d5bdcd6047e384378ce6c5f72140",
+        "south-west": "4a42d5bdcd6047e384378ce6c5f72140",
+        "west": "4a42d5bdcd6047e384378ce6c5f72140",
+        "north-west": "4a42d5bdcd6047e384378ce6c5f72140"
+      }
+    },
+    "hero-zhang-fei": {
+      "file": "zhang-fei.png",
+      "directions": {
+        "north": "c448a067c5f24a8b985b65b3bb26134b",
+        "north-east": "c448a067c5f24a8b985b65b3bb26134b",
+        "east": "c448a067c5f24a8b985b65b3bb26134b",
+        "south-east": "c448a067c5f24a8b985b65b3bb26134b",
+        "south": "9ee4a7759e8f43a2bce3e605165e4d1d",
+        "south-west": "9ee4a7759e8f43a2bce3e605165e4d1d",
+        "west": "9ee4a7759e8f43a2bce3e605165e4d1d",
+        "north-west": "9ee4a7759e8f43a2bce3e605165e4d1d"
+      }
+    },
+    "hero-lu-bu": {
+      "file": "lu-bu.png",
+      "directions": {
+        "north": "5327ea7034c647f28e94d2e202c1ae5f",
+        "north-east": "5327ea7034c647f28e94d2e202c1ae5f",
+        "east": "5327ea7034c647f28e94d2e202c1ae5f",
+        "south-east": "5327ea7034c647f28e94d2e202c1ae5f",
+        "south": "914ce55cf5834038a33220612d760f9b",
+        "south-west": "914ce55cf5834038a33220612d760f9b",
+        "west": "914ce55cf5834038a33220612d760f9b",
+        "north-west": "914ce55cf5834038a33220612d760f9b"
+      }
+    },
+    "hero-diao-chan": {
+      "file": "diao-chan.png",
+      "directions": {
+        "north": "42a2f23fcf2d4a14930f1a4c78de7f20",
+        "north-east": "42a2f23fcf2d4a14930f1a4c78de7f20",
+        "east": "42a2f23fcf2d4a14930f1a4c78de7f20",
+        "south-east": "42a2f23fcf2d4a14930f1a4c78de7f20",
+        "south": "7ee1cd515bf247b7917a1a226998eb0a",
+        "south-west": "7ee1cd515bf247b7917a1a226998eb0a",
+        "west": "7ee1cd515bf247b7917a1a226998eb0a",
+        "north-west": "7ee1cd515bf247b7917a1a226998eb0a"
+      }
+    },
+    "hero-sima-yi": {
+      "file": "sima-yi.png",
+      "directions": {
+        "north": "5045f183dddd43689a5be06a08c3d3c7",
+        "north-east": "5045f183dddd43689a5be06a08c3d3c7",
+        "east": "5045f183dddd43689a5be06a08c3d3c7",
+        "south-east": "5045f183dddd43689a5be06a08c3d3c7",
+        "south": "7f35670294eb4ecf82df6f3dd1315408",
+        "south-west": "7f35670294eb4ecf82df6f3dd1315408",
+        "west": "7f35670294eb4ecf82df6f3dd1315408",
+        "north-west": "7f35670294eb4ecf82df6f3dd1315408"
+      }
+    },
+    "hero-zhou-yu": {
+      "file": "zhou-yu.png",
+      "directions": {
+        "north": "bfd1c2c3915e416aac7e73d4081a271c",
+        "north-east": "bfd1c2c3915e416aac7e73d4081a271c",
+        "east": "bfd1c2c3915e416aac7e73d4081a271c",
+        "south-east": "bfd1c2c3915e416aac7e73d4081a271c",
+        "south": "4aa77d55e72c4e23813527e197d42774",
+        "south-west": "4aa77d55e72c4e23813527e197d42774",
+        "west": "4aa77d55e72c4e23813527e197d42774",
+        "north-west": "4aa77d55e72c4e23813527e197d42774"
+      }
+    }
+  }
+}

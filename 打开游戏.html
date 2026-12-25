@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- XIAOBING_UNIFIED_LIVE_ENTRY -->
+<title>小兵三国 · 统一入口</title>
+<style>body{font:16px/1.65 system-ui,sans-serif;max-width:40rem;margin:10vh auto;padding:0 1.5rem;color:#f4e5d1;background:#231a16}a{color:#ffcd82}</style></head>
+<body><h1>小兵三国 · 统一入口</h1><p id="status" role="status">正在连接本机实时版本…</p>
+<p><a id="open-game" hidden href="http://127.0.0.1:5195/">进入实时游戏</a></p><p>这个入口只打开自动构建的版本，不会悄悄切回旧的离线游戏。</p>
+<script>
+const home='http://127.0.0.1:5195/';
+const status=document.getElementById('status');
+// The old local file and localhost have separate browser storage. Hand over only
+// the game's two unlock flags and audio preferences, in the URL fragment.
+function destination(){
+  try {
+    const settings=localStorage.getItem('xiaobing-sanguo:audio-settings');
+    const save={
+      scientist:localStorage.getItem('xiaobing.story.scientist.v1')==='1',
+      brawler:localStorage.getItem('xiaobing.story.brawler.v1')==='1',
+      mute:localStorage.getItem('xiaobing-sanguo:sound-muted')==='1',
+      settings:settings && settings.length<=600 ? settings : undefined,
+    };
+    if(save.scientist || save.brawler || save.mute || save.settings)
+      return home+'#file-save='+encodeURIComponent(JSON.stringify(save));
+  } catch { /* File origins may disallow local storage. */ }
+  return home;
+}
+document.getElementById('open-game').href=destination();
+async function workspaceKey(){
+  let path=decodeURIComponent(new URL('.', location.href).pathname);
+  if (/^\/[A-Za-z]:\//.test(path)) path=path.slice(1);
+  path=path.replace(/\/$/, '').toLowerCase();
+  const hash=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(path));
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
+}
+const expectedWorkspace=workspaceKey();
+async function connect(){
+  try {
+    const response=await fetch(home+'__live/status',{cache:'no-store',signal:AbortSignal.timeout(1000)});
+    const info=await response.json();
+    if(info.app==='xiaobing-live-root' && info.workspace===await expectedWorkspace && info.phase==='ready' && info.build) { location.replace(destination()); return; }
+    status.textContent=info.workspace!==await expectedWorkspace?'实时服务来自其他目录，请启动本项目的实时服务。':info.phase==='error'?'实时构建失败：修复源码后会自动重试。':'正在构建游戏，完成后自动进入。';
+  } catch {
+    status.textContent='本机实时服务未连接，请在游戏目录运行 npm.cmd run dev:live。';
+  }
+  setTimeout(connect,1600);
+}
+connect();
+</script><p style="padding:12px;border:1px solid #e6aa66;border-radius:8px;background:#4c3023"><strong>本地恢复核对：</strong>统一实时版正在修复。下面打开的是最后一次成功构建的本机快照，不包含其后的修改。<br><a href="http://127.0.0.1:5196/">打开已校验的本机游戏快照</a></p></body></html>

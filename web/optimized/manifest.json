@@ -1,0 +1,502 @@
+{
+  "assets/battle/atlases/elite-attacks-01.png": {
+    "file": "elite-attacks-01-3e7a352affa3fc5a.webp",
+    "sha256": "8fabe99ab7ba320d0a95107b7a0df1649b33c20bd3616ff50f9608b854b2be32"
+  },
+  "assets/battle/atlases/elite-attacks-02.png": {
+    "file": "elite-attacks-02-211c28c50d65f5e2.webp",
+    "sha256": "5d8615eccdd9d4424b499adc42ed4b0b0306bbd2391b563b19bf06135b8e2164"
+  },
+  "assets/battle/atlases/hero-attacks-01.png": {
+    "file": "hero-attacks-01-72ed69440ab0aa9c.webp",
+    "sha256": "8381c69b199bf2e5c0e7c69339bbe9d3aaa57b4c22aaa8be6e0ec517ad674caa"
+  },
+  "assets/battle/atlases/hero-attacks-02.png": {
+    "file": "hero-attacks-02-b168bcdc9417cbe9.webp",
+    "sha256": "87be0975c53e61b99ba9a53cc537959c3d3b3ca7ae99e5f4ece86cfbda1951b1"
+  },
+  "assets/battle/atlases/hero-attacks-03.png": {
+    "file": "hero-attacks-03-e2c6e8e88a77205f.webp",
+    "sha256": "a0f0450958e24b6a019f381c85424ae3e9a5c0be11d0472201f3b2fe5e361fa7"
+  },
+  "assets/battle/atlases/hero-attacks-04.png": {
+    "file": "hero-attacks-04-8de0e1da8f762611.webp",
+    "sha256": "13a8545a2e1fdf69547166435042cf8e37d075a00ca1f0251cc521a23afdd7ab"
+  },
+  "assets/battle/atlases/hero-attacks-05.png": {
+    "file": "hero-attacks-05-86b64961addd4555.webp",
+    "sha256": "692510dba2dc29a4721dddd5ff0c4df6f9afbd5c270d6de75d4e27b2548f2805"
+  },
+  "assets/battle/atlases/skill-cao-cao-01.png": {
+    "file": "skill-cao-cao-01-34aafe59b61b2370.webp",
+    "sha256": "c59a0effb87dcad53155bd57f22f5435525ac499a80853db7c89aab22429068b"
+  },
+  "assets/battle/atlases/skill-flame-01.png": {
+    "file": "skill-flame-01-d672c42a58dbcde7.webp",
+    "sha256": "332be01eefa96b0ccea6cf4bd8ac43809fe68e9c46123c9c43f3964cc0eea465"
+  },
+  "assets/battle/atlases/skill-flight-loops-01.png": {
+    "file": "skill-flight-loops-01-a1405bc80ecc2a8e.webp",
+    "sha256": "6f5ed320e44072c20b5a0863560a31aa4f8a8e5bd14415420a2c18165c4836ea"
+  },
+  "assets/battle/atlases/skill-halberd-01.png": {
+    "file": "skill-halberd-01-5a691a2ee0b452a6.webp",
+    "sha256": "1228c464c4b23affad2fa0d5b219da681bcfc0973df5940986ba0f5308f815aa"
+  },
+  "assets/battle/atlases/skill-iron-01.png": {
+    "file": "skill-iron-01-7b52806edfee9348.webp",
+    "sha256": "e255a5515103b88698879a96bb8e5fa5419c25e80a84841f66086bdff08dabc8"
+  },
+  "assets/battle/atlases/skill-jade-01.png": {
+    "file": "skill-jade-01-422d9cd761914c33.webp",
+    "sha256": "bbf3f3f5ae9dcc155a8692f09ae6f7cbadafc2e2a38079c8bc9be7324dd2e1c5"
+  },
+  "assets/battle/atlases/skill-liu-bei-01.png": {
+    "file": "skill-liu-bei-01-d0f6ba90ec7c02fb.webp",
+    "sha256": "44fe26e611bbdccba181cfcf756f9d9eedd6fac4f3b612f5c7a044d2838fa40e"
+  },
+  "assets/battle/atlases/skill-petal-01.png": {
+    "file": "skill-petal-01-ee35a14bd6de8d8a.webp",
+    "sha256": "c5c1f686522599fe9e12e8a41d74065c80bfa9275e4d5e5529bbdba4451563fc"
+  },
+  "assets/battle/atlases/skill-satellite-01.png": {
+    "file": "skill-satellite-01-ccdc9d75a87acde7.webp",
+    "sha256": "28eaa94359ae4a29cbf7be94b6ece83236b48a8544e0c76b4ff9ad64f354448f"
+  },
+  "assets/battle/atlases/skill-shadow-01.png": {
+    "file": "skill-shadow-01-22074e3bc4085aa2.webp",
+    "sha256": "ccf7943dead36f0860a53f7bc76590d3a8a08d473351748d1e46e30caafdabf3"
+  },
+  "assets/battle/atlases/skill-shared-01.png": {
+    "file": "skill-shared-01-6a8d3cb42f7dec35.webp",
+    "sha256": "d5947a48773758142f279434ff2da361147371c3fa1f16b1f708b97685955467"
+  },
+  "assets/battle/atlases/skill-thunder-01.png": {
+    "file": "skill-thunder-01-e2fa6b1742e9faeb.webp",
+    "sha256": "d8417c5e051862b3ee4b6af274c34e5b520612b7714f5dc79ccbebd96a2df77f"
+  },
+  "assets/battle/atlases/skill-twin-01.png": {
+    "file": "skill-twin-01-51915e020c283fb5.webp",
+    "sha256": "1aa8d1d28f1caf51b287dfc0aba0c32dc67be5edce7fa9a3acd77011d1fa55f0"
+  },
+  "assets/battle/atlases/skill-wake-01.png": {
+    "file": "skill-wake-01-1ef49aab92b97db7.webp",
+    "sha256": "c487d896fccc7b3764f5ac669e8893e7afdee3080a59f8faf9d7fa9912f2ea9c"
+  },
+  "assets/battle/atlases/skill-wind-01.png": {
+    "file": "skill-wind-01-29033410167c160b.webp",
+    "sha256": "4938bad28b86af0614778060aa066ae1d83c42361c8de97f3881bd1e12626f4a"
+  },
+  "assets/battle/atlases/troop-attacks-ally-01.png": {
+    "file": "troop-attacks-ally-01-143e4d1d76710e2a.webp",
+    "sha256": "f8108742f3dd359b02fd82db32466458b0e73c1448b98cf0ecb0fc89e3f01bdd"
+  },
+  "assets/battle/atlases/troop-attacks-ally-02.png": {
+    "file": "troop-attacks-ally-02-37e4ace1d58137cc.webp",
+    "sha256": "aaf70cc3202000ab8137bcbf49f69874a93e4cc01fe2ddc1952d22e44e52a2b0"
+  },
+  "assets/battle/atlases/troop-attacks-enemy-01.png": {
+    "file": "troop-attacks-enemy-01-89cf64b3b13ea3ca.webp",
+    "sha256": "ad43a0f51fc7291578c467e7afa1096abae74e3a9715ada92fc83dd2a7ce1bda"
+  },
+  "assets/battle/atlases/troop-attacks-enemy-02.png": {
+    "file": "troop-attacks-enemy-02-1b7eb8b12151f1de.webp",
+    "sha256": "d2ba5757b40535165739a2023d9767d55dcfc7eff2fb7ed4fd88a032622847d8"
+  },
+  "assets/battle/cart-ally-axle.png": {
+    "file": "cart-ally-axle-77fb47e7bfcc1c56.webp",
+    "sha256": "3c6cbec47eb1676b3baf6ab5eb5b2250c643e58b09c8f5b6c0587e313b069451"
+  },
+  "assets/battle/cart-ally-chassis.png": {
+    "file": "cart-ally-chassis-aaa1d6e3b2539a61.webp",
+    "sha256": "730cef2c990e94304224354871ae3e37495008ab7de9ad3b4bb729f47fefff61"
+  },
+  "assets/battle/cart-ally-decorative-wheel.png": {
+    "file": "cart-ally-decorative-wheel-8844fedc82241d27.webp",
+    "sha256": "6eee9842b00310bbb153f4d7243170c0eda1bc554759d0017d6d7ce3a8d94cc6"
+  },
+  "assets/battle/cart-ally-floor.png": {
+    "file": "cart-ally-floor-76fed9e6ab331d4f.webp",
+    "sha256": "c8d61a2e334e3c6ade22edbcc869e7f0b270a45ab497304b39443ee28f326626"
+  },
+  "assets/battle/cart-ally-left-armor.png": {
+    "file": "cart-ally-left-armor-2aa62c1e40c98fa2.webp",
+    "sha256": "bddc71dcacf70d0be5454b3853dff17f266cd487d0be3ad21cbb6455bc939652"
+  },
+  "assets/battle/cart-ally-left-cannon.png": {
+    "file": "cart-ally-left-cannon-126cd463aaefff6f.webp",
+    "sha256": "a821b473845f5352d1b9302db947601575170e2a8a9afbe0727c9f12b2b0aa3c"
+  },
+  "assets/battle/cart-ally-left-wheel.png": {
+    "file": "cart-ally-left-wheel-e11865eeb1dffdf8.webp",
+    "sha256": "8a5764b5172c9e11eed4b768578af0c8756f04b48afa02616376cc767a7e5ff6"
+  },
+  "assets/battle/cart-ally-left-wing.png": {
+    "file": "cart-ally-left-wing-8b5dcfdfaf86bf0a.webp",
+    "sha256": "c980fe0c456dbba237d64673ea6c7d1ea11aeebbb09bb3f428bb8ed6efaa462d"
+  },
+  "assets/battle/cart-ally-lord-platform.png": {
+    "file": "cart-ally-lord-platform-67afd6e31f0e689c.webp",
+    "sha256": "2a9d91d1e1e166b366cf7bdb0908369d1a04d7715ee5b3711c65be10aa063b98"
+  },
+  "assets/battle/cart-ally-mace.png": {
+    "file": "cart-ally-mace-d9623cc1d2ea1e08.webp",
+    "sha256": "27605dc8f5807a464f5f9355aefbacdce2204909ef2da7fba1652bb9341161d0"
+  },
+  "assets/battle/cart-ally-right-cannon.png": {
+    "file": "cart-ally-right-cannon-3fa8ea1c3bc465e3.webp",
+    "sha256": "7afcbdafab16221e66eb3c419411f55ecf27131b29d643ceef1e7dcd52c87849"
+  },
+  "assets/battle/cart-ally-right-strut.png": {
+    "file": "cart-ally-right-strut-696cff6d6fa5154e.webp",
+    "sha256": "4891a4fa2fe393a9dc756024d4b1bf09c4a64b1b87ba293a277bc52f99816f72"
+  },
+  "assets/battle/cart-ally-right-wheel.png": {
+    "file": "cart-ally-right-wheel-69eecbf163cb5e97.webp",
+    "sha256": "3dd62d3600596eb13aed11e6f1ff1ba2c3602f0e4e015068cdc03cd227329717"
+  },
+  "assets/battle/cart-ally-right-wing.png": {
+    "file": "cart-ally-right-wing-ff594eac898a0942.webp",
+    "sha256": "236356410ac07f378bb997c8387d74391a26a7befae406ae363a51382b47f1a3"
+  },
+  "assets/battle/cart-ally-shadow.png": {
+    "file": "cart-ally-shadow-af031b4d87acd6b8.webp",
+    "sha256": "66fb415fa1664e41ae34f703ad8c2c074e316b26609355f7943741b08ebaf857"
+  },
+  "assets/battle/cart-ally-spike.png": {
+    "file": "cart-ally-spike-d64ea603fe2c0dd6.webp",
+    "sha256": "b63082508dfac28b2835bd442b9bc85aefb9132fdb6177de8f91f7cd528334ab"
+  },
+  "assets/battle/cart-enemy-chassis.png": {
+    "file": "cart-enemy-chassis-93d5e8759a252537.webp",
+    "sha256": "2db910aa753bb73a0efd12221e4146d7e069a802c7cc7ffda001c2e244118ed6"
+  },
+  "assets/battle/cart-enemy-chimneys.png": {
+    "file": "cart-enemy-chimneys-f84c7ea5d5c5c0c9.webp",
+    "sha256": "53fc59b9cb98df9f92ef69c2577b952ada5af368302aafe1d07b71f1aefe36cc"
+  },
+  "assets/battle/cart-enemy-floor.png": {
+    "file": "cart-enemy-floor-0500a0c72618bb99.webp",
+    "sha256": "2163bb2ce4fed9f054e738d59efe47861b304355482549ec798f7e4a14260387"
+  },
+  "assets/battle/cart-enemy-front-armor.png": {
+    "file": "cart-enemy-front-armor-ced2e7d13efaf6d0.webp",
+    "sha256": "d776c383952b7d89f255042cca445768643690586d05dc23f83cb6ec2f976424"
+  },
+  "assets/battle/cart-enemy-front-housing.png": {
+    "file": "cart-enemy-front-housing-f1ceac94cd801150.webp",
+    "sha256": "ae8e7a99f5fdd8eacae8db1fb36b22286c7fa63a6d4885ae523daf3f3a8648de"
+  },
+  "assets/battle/cart-enemy-gear.png": {
+    "file": "cart-enemy-gear-34402c954ffbc7a1.webp",
+    "sha256": "e67bff867ab8f44d8e4d83818a56d6690584058029311c064d25ab1b68c54e19"
+  },
+  "assets/battle/cart-enemy-left-bow.png": {
+    "file": "cart-enemy-left-bow-54d2d7cfb17e94c6.webp",
+    "sha256": "884a1108a706d1af87788170e8344c6217c5bd634f29f329fc803aa34be4706a"
+  },
+  "assets/battle/cart-enemy-left-cannon.png": {
+    "file": "cart-enemy-left-cannon-5116a7f1380fb999.webp",
+    "sha256": "9a18a77360e38cd19dc0436a00cd5370e255c15dedff2546f8d4151971269321"
+  },
+  "assets/battle/cart-enemy-lord-platform.png": {
+    "file": "cart-enemy-lord-platform-fed313438a2bf7ef.webp",
+    "sha256": "e1a3c20a7e7b464885668d01b4fde588d9a89837fbedb67d9586fc8335e3c8dc"
+  },
+  "assets/battle/cart-enemy-rear-frame.png": {
+    "file": "cart-enemy-rear-frame-7e29287ef623f5e3.webp",
+    "sha256": "7fa56eac419e12de9b39d788df4038c7e90b6650395c4488983b44be1d23cdfe"
+  },
+  "assets/battle/cart-enemy-right-bow.png": {
+    "file": "cart-enemy-right-bow-403107212f50b5cf.webp",
+    "sha256": "3f7f90dca7530a395588c6fa6fd90fd94469015ad2fa785c60acf7dc4eede86b"
+  },
+  "assets/battle/cart-enemy-shadow.png": {
+    "file": "cart-enemy-shadow-c6de4e6916cdd191.webp",
+    "sha256": "ae3b99ea513b1c5efc80501f513c8e0e798a3d8cac3f2e13d08bfd88640741a5"
+  },
+  "assets/battle/cart-enemy-shield.png": {
+    "file": "cart-enemy-shield-69fa45828f71485e.webp",
+    "sha256": "f7262b6978648b68616ff76d91326f3a345662215751888bc0b8a37a003eb1d7"
+  },
+  "assets/battle/cart-enemy-tank.png": {
+    "file": "cart-enemy-tank-bba6e0b9c0f4dbc6.webp",
+    "sha256": "6093048b86fb31e97a8dd4f7792b835646e207fcb236aad9cf28968bb20ce161"
+  },
+  "assets/battle/coin-drop.png": {
+    "file": "coin-drop-35bb8384ee8302d4.webp",
+    "sha256": "8e8f0be4e82cb1c87d66bdfe04421b75311010989e4319d9483e5f26c5fd914a"
+  },
+  "assets/battle/coin.png": {
+    "file": "coin-ec14d0420af608b3.webp",
+    "sha256": "b22054efbc1fbd257bd0407a091aff18f22b247e6aab9db797099513a1e8c38c"
+  },
+  "assets/battle/elite-enemy/aura.png": {
+    "file": "aura-41d4f400f3340a78.webp",
+    "sha256": "7ad8cd194961e9248127b0eaefd214c0c0d47eabbebb0f46ec1a5ae3d6b6cf10"
+  },
+  "assets/battle/hero-cao-cao.png": {
+    "file": "hero-cao-cao-a43e041b6be59ce4.webp",
+    "sha256": "31e901d8e8a00bdb932239e4d9b07c886225984e13becffe8e31c6d1d678bf0f"
+  },
+  "assets/battle/hero-diao-chan.png": {
+    "file": "hero-diao-chan-389fa497491ebf7d.webp",
+    "sha256": "5f5ebc434b80b9ade0d1b28d4365e8d2c4a77c288669a3b9e20649feb5c1fe19"
+  },
+  "assets/battle/hero-directions/guan-yu/east.png": {
+    "file": "east-d628e7763e289d33.webp",
+    "sha256": "ea73854759340263d748f378e955cc8e5bbac144a351a081f5628225a8780e2a"
+  },
+  "assets/battle/hero-directions/guan-yu/north-east.png": {
+    "file": "north-east-f8250caa0f408ad6.webp",
+    "sha256": "55198884b6c39be0640ece7859966002d026c6d9ad28e43df5c428e18e7329e7"
+  },
+  "assets/battle/hero-directions/guan-yu/north-west.png": {
+    "file": "north-west-6ddecfd32ac6df69.webp",
+    "sha256": "42e69f3079de1b24e2ab24fb43c8ae92ee6aceed94cb597f196c83100884cb5e"
+  },
+  "assets/battle/hero-directions/guan-yu/north.png": {
+    "file": "north-b63de86a331dc102.webp",
+    "sha256": "7187b4b4e3866f980f17b417c8b49bc5cf14b89b3727997a172ce1652e147238"
+  },
+  "assets/battle/hero-directions/guan-yu/south-east.png": {
+    "file": "south-east-052cb4cd080a9634.webp",
+    "sha256": "8238a7364895e60dd38c79064389ab59f4b2003f7019434b83823e869f16efa6"
+  },
+  "assets/battle/hero-directions/guan-yu/south-west.png": {
+    "file": "south-west-15c25f18f3366a0a.webp",
+    "sha256": "87d7d23c7b59ff0658cea96166a949d8445f9bd94366722387b789ccbfb0349c"
+  },
+  "assets/battle/hero-directions/guan-yu/south.png": {
+    "file": "south-f360440a8e812673.webp",
+    "sha256": "f10b274e9c485162882d39ac171a054e7c0206d9c82199f4cf4ccec2ffb9c52a"
+  },
+  "assets/battle/hero-directions/guan-yu/west.png": {
+    "file": "west-f715e782b94fc586.webp",
+    "sha256": "533047532bb946233c9beea206823ad52ea302d99cca7346ec18ad08bafb84ea"
+  },
+  "assets/battle/hero-guan-yu.png": {
+    "file": "hero-guan-yu-a5d38fce9736a13f.webp",
+    "sha256": "858a1e1d8f17f45dbda2129f0d1dfb8e2c1bdd35d51263c9ead68668d48101fd"
+  },
+  "assets/battle/hero-liu-bei.png": {
+    "file": "hero-liu-bei-76fcdcb80924fb4a.webp",
+    "sha256": "bbdfaaeb2a65002313f4b94ba0764d1fba3c8446f2ebb78041b260bef37bd518"
+  },
+  "assets/battle/hero-lu-bu.png": {
+    "file": "hero-lu-bu-2054b3f4d336a558.webp",
+    "sha256": "4ccbc7c0f530e48d09abc56b9ea5e7bcbded0651a33537c649178a65933ba162"
+  },
+  "assets/battle/hero-sima-yi.png": {
+    "file": "hero-sima-yi-2db2aa04301ee3d6.webp",
+    "sha256": "2a2c21e2e03d5501b9f8aa2341a920e92f6f6c8dad8cc0579b4d8c455dd87748"
+  },
+  "assets/battle/hero-zhang-fei.png": {
+    "file": "hero-zhang-fei-abe55ee382b83b11.webp",
+    "sha256": "b6bc9c62ca26b886e579f41107e4e121ac56f3e48545993113a7b88ea7f4aa8a"
+  },
+  "assets/battle/hero-zhou-yu.png": {
+    "file": "hero-zhou-yu-dc003dcdb3c82667.webp",
+    "sha256": "09b7e83891b11086af40b40d97dd41228add3cf0f6f3e3ff9f3b7308b568f4fc"
+  },
+  "assets/battle/hero-zhuge-liang.png": {
+    "file": "hero-zhuge-liang-cff23568661fd220.webp",
+    "sha256": "0ca7a21a68d891b7657081ea5918de83daa9fae67e75dab546a2a3312ff2df4b"
+  },
+  "assets/battle/hud/battle-digits.png": {
+    "file": "battle-digits-d76d175eac77fd47.webp",
+    "sha256": "1b5dbeda2dabeb2cc6af731a3e5b907dbde6def8dc30d427d228f66405fa5c9a"
+  },
+  "assets/battle/hud/battle-start-base.png": {
+    "file": "battle-start-base-102b71a20c8b9908.webp",
+    "sha256": "a4cdf2dc798d9b972271d7818e5eba6b71957edb2dd38a69008cc4a1419188bf"
+  },
+  "assets/battle/hud/battle-start-icon.png": {
+    "file": "battle-start-icon-3c7237cd4e7bcb8a.webp",
+    "sha256": "225f94ceb2cc8f0a59f335ac63d8d1f5d320f1114c7a00b51019b05ab1142ba7"
+  },
+  "assets/battle/hud/battle-start-title.png": {
+    "file": "battle-start-title-0faee0c61e41680a.webp",
+    "sha256": "5da479616f09d109ced44701eb42655c9b60ac36a3efef534abcf992be9342e9"
+  },
+  "assets/battle/hud/cart-hp-ally-base.png": {
+    "file": "cart-hp-ally-base-7770de48bcfaed2c.webp",
+    "sha256": "9d290e7412316e25bb5bf9ba7a7007e920d4f4a48f0217e35a100485a1a11d00"
+  },
+  "assets/battle/hud/cart-hp-ally-fill.png": {
+    "file": "cart-hp-ally-fill-f17f1986b097004a.webp",
+    "sha256": "af126fb8d89a0b4fe138b0a9e080b6d8ad2f9b9f755f182601e8adcb59c15bfd"
+  },
+  "assets/battle/hud/cart-hp-enemy-base.png": {
+    "file": "cart-hp-enemy-base-7770de48bcfaed2c.webp",
+    "sha256": "9d290e7412316e25bb5bf9ba7a7007e920d4f4a48f0217e35a100485a1a11d00"
+  },
+  "assets/battle/hud/cart-hp-enemy-fill.png": {
+    "file": "cart-hp-enemy-fill-028380fc2b685f00.webp",
+    "sha256": "640e6f7d44bc1f9e919d7c70e4d4ac37c3cb731f497a0f8aa2a240d3299a4e16"
+  },
+  "assets/battle/hud/challenge-progress-base.png": {
+    "file": "challenge-progress-base-4d1db67d0d3a336b.webp",
+    "sha256": "700753914eae2121e6c8dd6d083032227aede156e99d752c17e53fd1e501f44d"
+  },
+  "assets/battle/hud/challenge-progress-fill.png": {
+    "file": "challenge-progress-fill-1a7e1576a659a073.webp",
+    "sha256": "e8e03b38193dd257d03b0efd2496f226da71b28461a53ac1fcec80c401e840e3"
+  },
+  "assets/battle/hud/challenge-progress-marker.png": {
+    "file": "challenge-progress-marker-192a48e089abfc5a.webp",
+    "sha256": "50a7c4fd06fd81410face098eda026adb985f75d63e40a3038a2898d8c74f9d1"
+  },
+  "assets/battle/hud/challenge-wave.png": {
+    "file": "challenge-wave-daaa8d549acbbac4.webp",
+    "sha256": "52154ab0302d0d67911daa0130137e98a486157111d86d3c7f97778c2d7162a9"
+  },
+  "assets/battle/hud/critical-icon-1.png": {
+    "file": "critical-icon-1-18d74a46b24de7b2.webp",
+    "sha256": "3379dae8dd49c8cb3c948961d67be498400d15b0a6292a0be68664470c165bda"
+  },
+  "assets/battle/hud/critical-icon-2.png": {
+    "file": "critical-icon-2-42db01402e18f39c.webp",
+    "sha256": "a8146f9b89a7766ad2499c31339010c44ac48fbeebf3493ca3334962312a2cb0"
+  },
+  "assets/battle/hud/critical-icon-3.png": {
+    "file": "critical-icon-3-d6baf9ce6eb5ee3c.webp",
+    "sha256": "001065603b2b2d83e27fd3bcbe59bf7a8ef7696dfa6dbd46f8658d18172a39b3"
+  },
+  "assets/battle/hud/hero-slot.png": {
+    "file": "hero-slot-b03f39db62235c05.webp",
+    "sha256": "d1d998f9b98d4cf0678be6ea0bab3e4157146479a00bcab72b62dbbd5418a16c"
+  },
+  "assets/battle/hud/hero-summon-fx.png": {
+    "file": "hero-summon-fx-3a3364e54d7510a9.webp",
+    "sha256": "7086068314df70e2bcc73a5e28bfce6f740f0d0db2ed494a8db35afc20da5bc0"
+  },
+  "assets/battle/hud/hero-upgrade-fx.png": {
+    "file": "hero-upgrade-fx-8de499e70c891789.webp",
+    "sha256": "12a085f25fac03bfe40c4f1a22e7fcca2a745c82a51eb4bba480b73d42cc2ea4"
+  },
+  "assets/battle/hud/pause-button.png": {
+    "file": "pause-button-85153be7311c50d0.webp",
+    "sha256": "c5628f17ae53f48a010b9e8350d0d3d6dbec23a5abf53f87ed1c2947694f3fcc"
+  },
+  "assets/battle/hud/progression-card-blue.png": {
+    "file": "progression-card-blue-d4f62a35e644332c.webp",
+    "sha256": "53da0bcc4c9901fc4f12718c38826ddf10b5be1f21753f53dadba6dd2b614dcf"
+  },
+  "assets/battle/hud/progression-card-green.png": {
+    "file": "progression-card-green-3ed0d155a2f293e9.webp",
+    "sha256": "492c93c4a24cc23c8643842f5c4245293134a4ab625f323788415073b7a3c5b4"
+  },
+  "assets/battle/hud/progression-card-orange.png": {
+    "file": "progression-card-orange-4a96b39a879f772b.webp",
+    "sha256": "441a4fde1f2b1d2fc464ce37ca0f1fc1787caffca31516351759188a35f35ebf"
+  },
+  "assets/battle/hud/progression-card-prompt.png": {
+    "file": "progression-card-prompt-9611710c3d6b986c.webp",
+    "sha256": "52c1716b1115f3244a0776f1b250f4b820fcfa5f2ef9f69104daedb8012491e0"
+  },
+  "assets/battle/hud/progression-card-purple.png": {
+    "file": "progression-card-purple-ef4f124cacce11b7.webp",
+    "sha256": "076124bc8574af5f62af2fbd0cf22428cb31860e1796fb1f1ea8c9a075184b15"
+  },
+  "assets/battle/hud/progression-card-recommended.png": {
+    "file": "progression-card-recommended-d30456c792f70b84.webp",
+    "sha256": "8ee24543a79a50ebe65c68710df6356a3b371db987adf3b80833ff1ea70cb54e"
+  },
+  "assets/battle/hud/progression-card-shade.png": {
+    "file": "progression-card-shade-ba84179ef5a343c3.webp",
+    "sha256": "22bc1de0d1dffd6ec0e4b5c3acb4536f810c0d719f13af460d362107a724aee1"
+  },
+  "assets/battle/hud/progression-card-upgrade.png": {
+    "file": "progression-card-upgrade-35ca3ea1137a6f69.webp",
+    "sha256": "d898bea50e9fcfc93243dd9688f557c860b2a50d3467cb2a5f53b2e6e7dafaa7"
+  },
+  "assets/battle/hud/refresh-heroes-button.png": {
+    "file": "refresh-heroes-button-8d648dee633d932d.webp",
+    "sha256": "50926dfe279b602553d34967338488a0780015e22c5da451c3f7ad7344b47f88"
+  },
+  "assets/battle/hud/slot-unlock-fx.png": {
+    "file": "slot-unlock-fx-08d77df1a3426268.webp",
+    "sha256": "6580d0e1f2a0557801db8611ff46be2a9353c9b221ed9b36544086bd88d32d46"
+  },
+  "assets/battle/hud/troop-hp-ally.png": {
+    "file": "troop-hp-ally-0d34966778421bdf.webp",
+    "sha256": "7dacf24b9269af100afe14b5a627ea84a84f11828af616ab1e5a1da65503b876"
+  },
+  "assets/battle/hud/troop-hp-base.png": {
+    "file": "troop-hp-base-9bb0641d09ee8356.webp",
+    "sha256": "e99447e0887c8a763799e9ece6cbe3fb475ab3978a3575992b00132aad9c8eaf"
+  },
+  "assets/battle/hud/troop-hp-enemy.png": {
+    "file": "troop-hp-enemy-3a6fafcba5732335.webp",
+    "sha256": "947dfe4f3c2ef751f7aa59692be8ed652179a3d2307442e9e17ad96ccd823437"
+  },
+  "assets/battle/hud/troop-hp-loss.png": {
+    "file": "troop-hp-loss-98408b27eb39b220.webp",
+    "sha256": "1934f2d6bc2165e9b988f8a2a20b8c04f6cb0cb42e42f6571cb495e7c6760c49"
+  },
+  "assets/battle/hud/upgrade-lord-button.png": {
+    "file": "upgrade-lord-button-75711a11711b8296.webp",
+    "sha256": "9e02212475096d380634fc5813a24bf46cbc52b2b94fd55c32036280c5e39b0b"
+  },
+  "assets/battle/lord-player-east-aim.png": {
+    "file": "lord-player-east-aim-5e6a4a87d6b1b6c0.webp",
+    "sha256": "f45cc1b49525dc21d6c1d3647b395a09a83dbe51e244d81afa9233806f15f0df"
+  },
+  "assets/battle/lord-player-east.png": {
+    "file": "lord-player-east-78d84077b318b6b5.webp",
+    "sha256": "500c2c48fbc9f6b1e9e3e5c1cc289ca925ac1e1b35577dc86d39e9ab8fd92f81"
+  },
+  "assets/battle/lord-player-north-east.png": {
+    "file": "lord-player-north-east-31931e3acc22d3d2.webp",
+    "sha256": "ac920ad7737a87e35e98503ff8ff4f3e1c6959c4b350ff7b2bc03698cd6e442d"
+  },
+  "assets/battle/lord-player-north-west.png": {
+    "file": "lord-player-north-west-2b25e70754d026e7.webp",
+    "sha256": "3e5b8cefe43b33adaea6096575e756e0e51e82604bd0de433c5c94edfcc3097d"
+  },
+  "assets/battle/lord-player-north.png": {
+    "file": "lord-player-north-74d83452cccb1bc9.webp",
+    "sha256": "70827d644333918432ab617cf77f1350cf45786946329b4d17c05cbc8470ff94"
+  },
+  "assets/battle/lord-player-shadow.png": {
+    "file": "lord-player-shadow-51e5f2509a1c3a67.webp",
+    "sha256": "0fee8f5ee6bdd3d8ce296df34d8077a635cb81a2c230e480adfb3d7ed588b0f1"
+  },
+  "assets/battle/lord-player-south-east.png": {
+    "file": "lord-player-south-east-8c45bcf144a76f37.webp",
+    "sha256": "117218a5d0f0ae829103df0eb7e09a513b26c758a624b7db5c191237d2d84ee3"
+  },
+  "assets/battle/lord-player-south-west.png": {
+    "file": "lord-player-south-west-2197a78c5c1ed058.webp",
+    "sha256": "62b6f1e64ee3db5282ddd173e50fe678e4bc9c220b34ed1708608f841b804f01"
+  },
+  "assets/battle/lord-player-west.png": {
+    "file": "lord-player-west-d676a4a9a645f3ec.webp",
+    "sha256": "f50ddd94ec00c9d5f38a67c6faeba42d971ce1327c181edb04c20f585fdf84e3"
+  },
+  "assets/battle/lord-player.png": {
+    "file": "lord-player-62eb65485e88c771.webp",
+    "sha256": "e1232bd262855d9e305d8fbab4795ae4078f036fe95ee186d7f58691e3a4291d"
+  },
+  "assets/login/mode-background.png": {
+    "file": "mode-background-15ff47a5f748d9cd.webp",
+    "sha256": "ee14ae3c5cae012b5335e1a7c2d5607fa4c7b9d0aff4d391781ea553c4d59fd0"
+  },
+  "assets/story/scientist-black-hole.png": {
+    "file": "scientist-black-hole-7c0a625270f176b7.webp",
+    "sha256": "5ad50be7eee0b3a0cc1205e6720f60b83e0109c2eeda88313055732573ac9eaa"
+  },
+  "assets/story/scientist-crush-burst.png": {
+    "file": "scientist-crush-burst-018a519a59c25784.webp",
+    "sha256": "2d8e5f85c9e583884b291d945b876edcbdc6768dd982ff2a996a8e609db03c25"
+  },
+  "assets/story/scientist-crush-cast.png": {
+    "file": "scientist-crush-cast-e449a1c638724838.webp",
+    "sha256": "c98816f2c9bb32e169dd1fe5e8ce95f626899dc061fbe74d2b448a05e422007f"
+  },
+  "assets/story/scientist-crush-wake.png": {
+    "file": "scientist-crush-wake-7a4cf3743b3a0173.webp",
+    "sha256": "c0fc54bfa0037dda2deaf4d0312e75e60f2553b9d97dbe56adebee24f7cbe72d"
+  }
+}

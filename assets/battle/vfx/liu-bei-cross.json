@@ -1,0 +1,10 @@
+{
+  "liuBeiFlight": {
+    "file": "liu-bei-cross.png",
+    "cell": 128,
+    "columns": 4,
+    "frames": 16,
+    "imageJob": "1c3140bd43eb43bc991cf0217cc0a2d2",
+    "model": "doubao-seedream-5-5-261028"
+  }
+}

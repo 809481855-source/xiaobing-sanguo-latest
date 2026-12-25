@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+__pycache__/
+*.psd
+
+.env.*
+!.env.example
+project.private.config.json
+/.screenshots/
+/.trae-html-share-packages/
+/output/
+/temp/
+/打开游戏.html

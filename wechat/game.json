@@ -1,0 +1,54 @@
+{
+  "deviceOrientation": "portrait",
+  "showStatusBar": false,
+  "subpackages": [
+    {
+      "name": "battle-assets",
+      "root": "battle-assets/"
+    },
+    {
+      "name": "terrain-trail",
+      "root": "terrain-trail/"
+    },
+    {
+      "name": "terrain-camp",
+      "root": "terrain-camp/"
+    },
+    {
+      "name": "terrain-river",
+      "root": "terrain-river/"
+    },
+    {
+      "name": "terrain-guandu",
+      "root": "terrain-guandu/"
+    },
+    {
+      "name": "terrain-snow",
+      "root": "terrain-snow/"
+    },
+    {
+      "name": "terrain-chibi",
+      "root": "terrain-chibi/"
+    },
+    {
+      "name": "terrain-night",
+      "root": "terrain-night/"
+    },
+    {
+      "name": "terrain-weicamp",
+      "root": "terrain-weicamp/"
+    },
+    {
+      "name": "terrain-riverside",
+      "root": "terrain-riverside/"
+    },
+    {
+      "name": "terrain-winter",
+      "root": "terrain-winter/"
+    },
+    {
+      "name": "story-assets",
+      "root": "story-assets/"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "number": 1,
+  "name": "山道守卫",
+  "firstWaveIn": 1.25,
+  "maxEnemies": 48,
+  "eliteGroupSize": 50,
+  "moveSpeedByTroop": {
+    "guard": 27.5,
+    "lancer": 27.5,
+    "cavalry": 55,
+    "archer": 27.5
+  },
+  "waves": [
+    {
+      "name": "先锋来袭",
+      "troopStats": {
+        "guard": { "hp": 168, "damage": 3 },
+        "lancer": { "hp": 125, "damage": 4 },
+        "cavalry": { "hp": 138, "damage": 4 },
+        "archer": { "hp": 91, "damage": 3 }
+      },
+      "interval": 1.65,
+      "count": 50,
+      "batches": [
+        ["lancer", "guard", "lancer"],
+        ["cavalry", "lancer", "archer", "cavalry"],
+        ["guard", "archer", "lancer", "guard"]
+      ]
+    },
+    {
+      "name": "两翼夹击",
+      "troopStats": {
+        "guard": { "hp": 180, "damage": 3 },
+        "lancer": { "hp": 134, "damage": 4 },
+        "cavalry": { "hp": 148, "damage": 4 },
+        "archer": { "hp": 97, "damage": 3 }
+      },
+      "interval": 1.55,
+      "count": 50,
+      "batches": [
+        ["cavalry", "lancer", "guard", "lancer", "cavalry"],
+        ["guard", "archer", "archer", "guard"],
+        ["lancer", "guard", "archer", "cavalry"]
+      ]
+    },
+    {
+      "name": "重兵压阵",
+      "troopStats": {
+        "guard": { "hp": 194, "damage": 3 },
+        "lancer": { "hp": 144, "damage": 4 },
+        "cavalry": { "hp": 159, "damage": 5 },
+        "archer": { "hp": 105, "damage": 3 }
+      },
+      "interval": 1.45,
+      "count": 50,
+      "batches": [
+        ["guard", "lancer", "guard", "lancer", "guard"],
+        ["lancer", "archer", "archer", "guard"],
+        ["guard", "cavalry", "archer", "lancer", "guard"]
+      ]
+    },
+    {
+      "name": "最后总攻",
+      "troopStats": {
+        "guard": { "hp": 218, "damage": 3 },
+        "lancer": { "hp": 162, "damage": 4 },
+        "cavalry": { "hp": 179, "damage": 5 },
+        "archer": { "hp": 117, "damage": 3 }
+      },
+      "interval": 1.35,
+      "count": 50,
+      "batches": [
+        ["cavalry", "lancer", "guard", "lancer", "cavalry"],
+        ["guard", "archer", "guard", "archer", "guard"],
+        ["cavalry", "lancer", "archer", "lancer", "cavalry"]
+      ]
+    }
+  ]
+}

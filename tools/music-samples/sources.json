@@ -1,0 +1,54 @@
+{
+  "source": "sgossner/VCSL",
+  "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "samples": {
+    "zither-low": {
+      "path": "Chordophones/Zithers/Dan Tranh/Normal/b2_mf_1.wav",
+      "length": 0.8,
+      "sha256": "94c973b854c9aefdfa91eab26953e424b0799a927780d54efc1a8af27265478f",
+      "trimmedSha256": "7bbc118c42b2f9971ea493a5daabaebfbab028578dc791c8cb1c147340867857"
+    },
+    "zither-mid": {
+      "path": "Chordophones/Zithers/Dan Tranh/Normal/F#3_mf_1.wav",
+      "length": 1.15,
+      "sha256": "bf57662192fdf0cdaccffdaf40dc0c0b1008e7d02ee5452a2584fcc91248bfa5",
+      "trimmedSha256": "b1de4da66a1240914caf062ca1e2ba5a1dee2a58c489a0ccf6b51d8bb91206db"
+    },
+    "zither-bright": {
+      "path": "Chordophones/Zithers/Dan Tranh/Normal/D#4_f_1.wav",
+      "length": 1.55,
+      "sha256": "f851b91afc5b20e85ee22d6a645a6716bd319b3aaf071d3f4d096a13465886c0",
+      "trimmedSha256": "83019fefe8be500c31595b05bef586d1932b66c7a4b4d3a63102a4493f8cd13c"
+    },
+    "zither-high": {
+      "path": "Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav",
+      "length": 1.32,
+      "sha256": "782da5b4bd0951d4f8d75fb13c3f86db0f733ed95dca0676e859b010a24ea42a",
+      "trimmedSha256": "8f597a470722f3ae86375919fb56e97fe7467fc33f830a3c4258315b2fce1955"
+    },
+    "wind-low": {
+      "path": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_F#4_rr1_Main.wav",
+      "length": 1.85,
+      "sha256": "c06e6de1961371bdaec39bf63c32eff13e4405872e25f6ee60fdbb7a9592d7ad",
+      "trimmedSha256": "f3769e7d36140bde377b7c9ccb2eea057ebdc67e93ad08db0b1018dcb74c1247"
+    },
+    "wind-high": {
+      "path": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_C5_rr1_Main.wav",
+      "length": 1.6,
+      "sha256": "cfc9e251d2ad1f2febf20f7d08e732a8ffa596122840f172f5ffd1fc72b4c81b",
+      "trimmedSha256": "513758ef6ba7c692bf0f4746678fcdc4faec4e2a3a223807302c5abb28501ef8"
+    },
+    "drum-deep": {
+      "path": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav",
+      "length": 0.38,
+      "sha256": "ebef530c488aa67df18dc2449eaa0311fa4ebec170a1182e35737fc84a70e7b6",
+      "trimmedSha256": "6c19d0f5ac90f6d17bbd5d7a10acaa3a5200275c46c028079123365a752d8e3f"
+    },
+    "drum-tap": {
+      "path": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v2_rr2_Sum.wav",
+      "length": 0.24,
+      "sha256": "5955c77d2f7124be528030a71437c352e551ba232c6ddde6e4e78ad48129198e",
+      "trimmedSha256": "5f1202701dc64804b970487e86d6f8743517184f765b1620db8e4c35dfa6e447"
+    }
+  }
+}
