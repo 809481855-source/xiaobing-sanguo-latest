@@ -6,7 +6,7 @@ import { createWebAudio } from './web-audio.ts';
 import { PREVIEW_VIEW, previewControlStyle, previewPauseControlStyle, setupWebPreview } from './web-preview.ts';
 import { webResources } from './web-images.ts';
 import { createImageLoader } from '../battle/image-loader.ts';
-import { createBattlePreloader, preloadRuntime, preloadWebAudio, preloadWebEntry, retryStartup } from './startup-preload.ts';
+import { preloadWebAudio, preloadWebEntry, retryStartup } from './startup-preload.ts';
 
 document.querySelector<HTMLElement>('#startup-loading')!.dataset.booted = 'true';
 const root = document.querySelector<HTMLElement>('#battle')!;
@@ -36,19 +36,8 @@ async function start() {
   };
   const sound = artOnly ? undefined : createWebAudio(undefined, { requireTrustedGesture: true });
   const input = <T>(event: Event, action: () => T) => sound ? sound.withGesture(event, action) : action();
-  // Menu is usable as soon as login art is ready; gameplay remains gated on
-  // the same mandatory battle assets, prepared once in the background.
-  const prepareBattleAssets = createBattlePreloader(async () => {
-    await preloadRuntime(images, () => Promise.resolve(), () => {}, {
-      parallel, excludeAudio: true, prioritizeEntry: true, prepareFirstMap: () => game.preloadFirstBackground(),
-      retry: (error, attempt) => {
-        console.warn('战斗资源加载失败，正在重试', error);
-        if (attempt >= 3) throw error; // Return to the mode menu for a manual retry.
-      },
-    });
-  });
   const game = new BattleGame({
-    surface: canvas, context, artOnly, audio: sound?.audio, prepareBattleAssets,
+    surface: canvas, context, artOnly, progressiveArt: !artOnly, audio: sound?.audio,
     storyBossHp: storyBossHp?.current,
     storySave: { load: () => window.localStorage.getItem(STORY_SAVE_KEY) === '1', unlock: () => window.localStorage.setItem(STORY_SAVE_KEY, '1') },
     heroSave: {
@@ -138,7 +127,7 @@ async function start() {
   updateProgress(100, '加载完成');
   overlay.hidden = true;
   if (sound) void preloadWebAudio(path => resources.loadAudio(path, sound.prepare)).finally(() => sound.finishPreload());
-  if (!artOnly) void prepareBattleAssets().catch(() => { /* Mode selection can retry. */ });
+  if (!artOnly) void game.preloadBattleArt().catch(() => { /* Mode selection can retry. */ });
 }
 
 Promise.resolve().then(start).then(() => { loading.hidden = true; root.dataset.loaded = 'true'; }).catch(error => {

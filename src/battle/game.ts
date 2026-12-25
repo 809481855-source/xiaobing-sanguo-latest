@@ -13,7 +13,7 @@ import { drawPortalFade, drawPortalScene, PORTAL_DEPARTURE, portalControls, port
 import type { PortalSession } from '../story/portal.ts';
 import type { HeroSprite } from './catalog.ts';
 import { BATTLE_IMAGES } from '../resources.ts';
-import { HERO_NAMES, loadBattleArt, loadBattleBaseArt, streamAttackArt } from './art.ts';
+import { HERO_NAMES, loadBattleArt, loadBattleCoreArt, streamAttackArt, streamBattleEnhancements } from './art.ts';
 import type { Art } from './art.ts';
 import type { BattleAudio, UiCue } from './audio/audio.ts';
 import { combatCues } from './audio/combat-cues.ts';
@@ -74,6 +74,7 @@ export class BattleGame {
   private readonly heroPortraits: Partial<Record<HeroSprite, CanvasImageSource>> = {};
   private battleLoad?: Promise<void>;
   private streamAttacks?: ReturnType<typeof streamAttackArt>;
+  private enhancementsStarted = false;
   private loginReady = false;
   private pendingMode?: 'versus' | 'challenge';
   private modeStatus?: string;
@@ -162,7 +163,7 @@ export class BattleGame {
   preloadBattleArt() {
     const progressive = this.options.progressiveArt && !this.options.artOnly;
     this.battleLoad ??= Promise.resolve().then(() => this.options.prepareBattleAssets?.())
-      .then(() => (progressive ? loadBattleBaseArt : loadBattleArt)(this.loadImage))
+      .then(() => (progressive ? loadBattleCoreArt : loadBattleArt)(this.loadImage))
       .then(art => {
         Object.assign(art, this.heroPortraits);
         this.art = art;
@@ -175,6 +176,8 @@ export class BattleGame {
   }
 
   preloadBattle() {
+    if (this.options.progressiveArt && !this.options.artOnly)
+      return Promise.all([this.preloadBattleArt(), this.backgrounds.prepareFirst()]).then(() => {});
     return this.preloadBattleArt().then(() => this.backgrounds.prepare());
   }
 
@@ -205,6 +208,10 @@ export class BattleGame {
     if (screen === 'challenge') this.challenge ??= new ChallengeState(undefined, true, this.collection.recruited,
       undefined, this.collection.lineup);
     this.screen = screen;
+    if (this.options.progressiveArt && !this.options.artOnly && !this.enhancementsStarted) {
+      this.enhancementsStarted = true;
+      streamBattleEnhancements(this.art!, createImageLoader(this.options.loadImage, 2), () => this.schedule());
+    }
     this.pendingMode = undefined;
     this.modeStatus = undefined;
     this.previous = undefined;
@@ -331,7 +338,8 @@ export class BattleGame {
       if (this.portal !== portal) return;
       portal.terrain = background;
       this.schedule();
-    }, () => {
+    }, error => {
+      console.warn('剧情资源加载失败，可重试', error);
       if (this.portal !== portal) return;
       portal.failed = true;
       this.controlsChanged();

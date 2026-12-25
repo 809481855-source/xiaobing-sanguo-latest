@@ -46,6 +46,36 @@ export type Art = Partial<Record<Sprite, CanvasImageSource>> & {
 const loadEntries = <Key extends string, Image>(entries: readonly (readonly [Key, string])[], load: (path: string) => Promise<Image>) =>
   Promise.all(entries.map(async ([key, path]) => [key, await load(path)] as const));
 
+/** The minimum complete battlefield: bodies, movement, carts and HUD. */
+export async function loadBattleCoreArt(load: ImageLoader): Promise<Art> {
+  const [images, motion, hud] = await Promise.all([
+    loadEntries(BATTLE_IMAGES, load), loadEntries(TROOP_IMAGES, load), loadEntries(HUD_IMAGES, load),
+  ]);
+  return { ...Object.fromEntries(images), troopMotion: Object.fromEntries(motion), hud: Object.fromEntries(hud) };
+}
+
+/** Enrich an already usable field without allowing slow cosmetics to block a mode. */
+export function streamBattleEnhancements(art: Art, load: ImageLoader, onReady: () => void) {
+  const atlas = createAtlasLoader(load);
+  const schedule = <T>(path: string, read: (path: string) => Promise<T>, apply: (image: T) => void) => {
+    void read(path).catch(() => read(path)).then(image => { apply(image); onReady(); }, error => {
+      console.warn('战斗扩展资源加载失败', path, error);
+    });
+  };
+  for (const [key, path] of HERO_SKILL_SOURCES)
+    schedule(path, atlas, image => { (art.heroSkills ??= {})[key] = image; });
+  for (const [key, path] of HERO_ULTIMATE_IMAGES)
+    schedule(path, load, image => { (art.heroUltimates ??= {})[key] = image; });
+  for (const [key, path] of ELITE_BODY_IMAGES)
+    schedule(path, load, image => { (art.eliteEnemies ??= {})[key] = image; });
+  for (const [key, path] of ELITE_ATTACK_SOURCES)
+    schedule(path, atlas, image => { (art.eliteEnemies ??= {})[key] = image; });
+  for (const [key, path] of NEW_RECRUIT_SOURCES)
+    schedule(path, atlas, image => { (art.newRecruits ??= {})[key] = image; });
+  for (const [key, path] of NEW_RECRUIT_WALK_SOURCES)
+    schedule(path, atlas, image => { (art.newRecruitWalks ??= {})[key] = image; });
+}
+
 export async function loadBattleBaseArt(load: ImageLoader): Promise<Art> {
   const atlas = createAtlasLoader(load);
   const [images, motion, hud, skills, elite, eliteAttacks, newRecruits, newRecruitWalks, ultimates] = await Promise.all([

@@ -62,10 +62,12 @@ async function prepare(name) {
 }
 
 // Bundle exact runtime bytes to avoid 175 first-load requests, but keep independent
-// deadlines and fallbacks instead of one all-or-nothing download. JPEGs stay separate.
+// deadlines and fallbacks instead of one all-or-nothing download. Story images are fetched only on mode entry.
 async function writeWebAssetPacks(directory) {
   const byteBudget = 1.25 * 1024 * 1024;
-  const entries = await Promise.all(RUNTIME_RESOURCES.filter(({ mime, group }) => mime !== 'image/jpeg' && group !== 'story' && group !== 'battle-backgrounds').map(async ({ path, mime }) => {
+  const ordinary = RUNTIME_RESOURCES.filter(({ mime, group }) => mime !== 'image/jpeg' && group !== 'story' && group !== 'battle-backgrounds');
+  const story = RUNTIME_RESOURCES.filter(({ group }) => group === 'story');
+  const entries = await Promise.all([...ordinary, ...story].map(async ({ path, mime }) => {
     const variant = webVariants[path];
     const bytes = await readFile(variant ? `${base}web/optimized/${variant.file}` : base + path);
     return { path, type: variant ? 'image/webp' : mime, bytes };

@@ -88,3 +88,9 @@ test("on-demand packs preserve the four-request limit and queue later requested 
   release.slice(1).forEach(done => done());
   assert.equal((await Promise.all(jobs)).filter(Boolean).length, 5);
 });
+
+test('story JPEGs can be loaded from the same byte-exact on-demand packs', async () => {
+  const decoded = unpackWebPack(makePack({ 'assets/story/field.jpg': [0, 4, 'image/jpeg'] }));
+  assert.equal(decoded.get('assets/story/field.jpg')?.type, 'image/jpeg');
+  assert.deepEqual(new Uint8Array(await decoded.get('assets/story/field.jpg')!.arrayBuffer()), Uint8Array.of(11, 22, 33, 44));
+});

@@ -12,7 +12,7 @@ export function unpackWebPack(data: ArrayBuffer) {
   const items = new Map<string, Blob>();
   for (const [path, [offset, length, type]] of Object.entries(index)) {
     if (!Number.isInteger(offset) || !Number.isInteger(length) || offset < 0 || length < 1 ||
-        start + offset + length > data.byteLength || !['image/png', 'image/webp', 'audio/wav'].includes(type)) {
+        start + offset + length > data.byteLength || !['image/png', 'image/webp', 'image/jpeg', 'audio/wav'].includes(type)) {
       throw new Error(`Invalid web asset pack entry: ${path}`);
     }
     items.set(path, new Blob([new Uint8Array(data, start + offset, length)], { type }));

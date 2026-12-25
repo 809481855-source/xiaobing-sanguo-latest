@@ -32,7 +32,7 @@ export async function preloadWebAudio(loadAudio: (path: string) => Promise<void>
   await Promise.allSettled(audio.map(async item => {
     try { await loadAudio(item.path); }
     catch (error) {
-      console.warn('?????????????', item.path, error);
+      console.warn('声音资源加载失败，正在重试', item.path, error);
       await loadAudio(item.path);
     }
   }));
