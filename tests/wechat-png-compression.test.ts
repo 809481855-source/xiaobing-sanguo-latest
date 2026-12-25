@@ -10,7 +10,7 @@ import { copyRuntimeAssets, packRuntimeAssets, projectRoot } from '../tools/asse
 import { repackRgbaPng } from '../tools/repack-png-idat.mjs';
 
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-const keys = ['troop-attacks-ally-01', 'troop-attacks-enemy-01', 'elite-attacks-01', 'hero-attacks-03']
+const keys = ['hero-attacks-03']
   .map(name => `assets/battle/atlases/${name}.png`);
 const rgba = Buffer.alloc(32 * 129);
 for (let i = 0; i < rgba.length; i++) rgba[i] = i % 129 ? i % 255 : 0;

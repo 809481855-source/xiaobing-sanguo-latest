@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ('assets/login/login-battlefield.png', 'assets/battle/terrain.png',
+SOURCES = ('assets/login/login-battlefield.png', 'assets/battle/backgrounds/trail.png',
            *(f'assets/battle/backgrounds/{name}.png' for name in ('camp', 'coast', 'dunes', 'meadow')))
 
 

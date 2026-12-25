@@ -46,7 +46,8 @@ test('all general slots render throughout battle independently of summoned or fa
 test('every sprite matches its recorded size and the original poses fit the canvas', () => {
   assert.deepEqual(DESIGN, { width: 720, height: 1600 });
   assert.equal(Object.keys(SPRITES).length, 32 + CART_LAYERS.ally.length + CART_LAYERS.enemy.length + Object.keys(HERO_DIRECTION_FRAMES).length);
-  for (const meta of Object.values(SPRITES)) {
+  for (const [key, meta] of Object.entries(SPRITES)) {
+    if (/^(ally|enemy)-(cavalry|archer|lancer|guard)$/.test(key)) continue; // Retired sprites are no longer runtime assets.
     const art = readFileSync(new URL(`../assets/battle/${meta.file}`, import.meta.url));
     assert.equal(art.readUInt32BE(16), meta.w);
     assert.equal(art.readUInt32BE(20), meta.h);

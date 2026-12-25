@@ -221,3 +221,21 @@ test('locked scientist art is not needed outside story or the collection; a port
   assert.ok(client.pictures.includes(PORTAL_ART.portrait));
   assert.equal(client.controls().find(control => control.action === heroAction(SCIENTIST))?.disabled, true);
 });
+
+test('hero collection never draws obsolete standard portraits, including while current atlases load', async () => {
+  const { drawHeroes } = await import('../src/app/heroes-screen.ts');
+  const { heroAttackAtlases } = await import('../src/battle/hero-attack-atlas.ts');
+  const old = { marker: 'obsolete' }, current = { marker: 'current' };
+  const seen: string[] = [];
+  const ctx = new Proxy({ drawImage: (image: {marker?:string}) => seen.push(image.marker ?? ''), createLinearGradient: () => ({addColorStop(){}}) },
+    { get: (target,key) => key in target ? Reflect.get(target,key) : () => {} }) as unknown as CanvasRenderingContext2D;
+  const collection = new HeroCollection();
+  const view = { width: 390, height: 844, dpr: 1 };
+  const portraits = { 'hero-cao-cao': old } as unknown as Parameters<typeof drawHeroes>[3];
+  drawHeroes(ctx,view,undefined,portraits,collection,'loading',undefined);
+  assert.ok(!seen.includes('obsolete'));
+  drawHeroes(ctx,view,undefined,portraits,collection,'ready',undefined,
+    { 'hero-cao-cao': { ...heroAttackAtlases['hero-cao-cao']!, image: current as unknown as CanvasImageSource } });
+  assert.ok(seen.includes('current'));
+  assert.ok(!seen.includes('obsolete'));
+});

@@ -12,7 +12,10 @@ import { BRAWLER_HERO } from './combat/brawler-punch.ts';
 import { drawPortalFade, drawPortalScene, PORTAL_DEPARTURE, portalControls, portalHandoffOpacity, portalPose } from '../story/portal.ts';
 import type { PortalSession } from '../story/portal.ts';
 import type { HeroSprite } from './catalog.ts';
-import { BATTLE_IMAGES } from '../resources.ts';
+import { BATTLE_IMAGES, HERO_ATTACK_SOURCES } from '../resources.ts';
+import { heroAttackAtlases } from './hero-attack-atlas.ts';
+import type { HeroAttackArt } from './hero-attack-atlas.ts';
+import { createAtlasLoader } from './trimmed-atlas.ts';
 import { HERO_NAMES, loadBattleArt, loadBattleCoreArt, streamAttackArt, streamBattleEnhancements } from './art.ts';
 import type { Art } from './art.ts';
 import type { BattleAudio, UiCue } from './audio/audio.ts';
@@ -74,6 +77,7 @@ export class BattleGame {
   private readonly loadImage: ImageLoader;
   private readonly loadOptionalImage: ImageLoader;
   private readonly heroPortraits: Partial<Record<HeroSprite, CanvasImageSource>> = {};
+  private readonly collectionAtlases: Partial<Record<HeroSprite, HeroAttackArt>> = {};
   private battleLoad?: Promise<void>;
   private streamAttacks?: ReturnType<typeof streamAttackArt>;
   private enhancementsStarted = false;
@@ -292,13 +296,21 @@ export class BattleGame {
 
   private get portraitStatus() {
     if (this.collectionPortraitsLoading) return 'loading';
-    return ALL_HEROES.some(hero => !this.portraitFor(hero)) ? 'failed' : 'ready';
+    return ALL_HEROES.some(hero => heroAttackAtlases[hero] ? !(this.art?.heroAttacks?.[hero] ?? this.collectionAtlases[hero]) : !this.portraitFor(hero)) ? 'failed' : 'ready';
   }
 
   private warmCollectionPortraits() {
     if (this.collectionPortraitsLoading) return;
     this.collectionPortraitsLoading = true;
-    void Promise.allSettled(ALL_HEROES.map(hero => this.loadHeroPortrait(hero))).then(() => {
+    const loadAtlas = createAtlasLoader(this.loadOptionalImage);
+    void Promise.allSettled(ALL_HEROES.map(async hero => {
+      const descriptor = heroAttackAtlases[hero];
+      if (!descriptor) return this.loadHeroPortrait(hero);
+      if (this.art?.heroAttacks?.[hero] ?? this.collectionAtlases[hero]) return;
+      const path = HERO_ATTACK_SOURCES.find(([key]) => key === hero)?.[1];
+      if (!path) throw new Error('Missing hero atlas: ' + hero);
+      this.collectionAtlases[hero] = { image: await loadAtlas(path), directions: descriptor.directions };
+    })).then(() => {
       this.collectionPortraitsLoading = false;
       if (this.screen === 'heroes') {
         this.controlsChanged();
@@ -710,7 +722,7 @@ export class BattleGame {
     if (this.screen === 'heroes') {
       setViewTransform();
       drawHeroes(ctx, this.view, this.loginImages[0], this.art ?? this.heroPortraits,
-        this.collection, this.portraitStatus, this.collectionMessage);
+        this.collection, this.portraitStatus, this.collectionMessage, { ...this.collectionAtlases, ...this.art?.heroAttacks });
       this.drawInputFeedback(ctx);
       return;
     }

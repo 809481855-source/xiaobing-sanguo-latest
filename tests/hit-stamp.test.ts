@@ -1,7 +1,7 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import test from 'node:test';
 import { beginHitStampFrame, drawHitStamp } from '../src/battle/hit-stamp.ts';
-import specs from '../assets/battle/trimmed-atlases.json' with { type: 'json' };
+import specs from '../assets/battle/recruit-atlases.json' with { type: 'json' };
 import { bindAtlas, drawAtlasCell } from '../src/battle/trimmed-atlas.ts';
 
 function webCanvas() {
@@ -44,9 +44,9 @@ test('web impact tint reuses a bounded cropped alpha stamp without a screen filt
 
 test('a packed attack cel and its red flash share the same world-space footprint', () => {
   const { ctx, stamps, masks, draws } = webCanvas();
-  const spec = specs['troop-attacks/ally-guard.png'];
+  const spec = specs['new-troops/troop3.png'];
   const page = {} as CanvasImageSource;
-  const image = bindAtlas('assets/battle/troop-attacks/ally-guard.png', page);
+  const image = bindAtlas('assets/battle/new-troops/troop3.png', page);
   const index = spec.frames.findIndex(Boolean);
   const [w, h] = spec.cell;
   const [x, y, width, height] = spec.frames[index]!;
@@ -78,8 +78,8 @@ test('mobile permits only two new hit backing surfaces in one paint, without sup
 
 test('gold cash-out uses the exact same packed sprite alpha and footprint; ordinary hits remain red', () => {
   const { ctx, masks, draws, stamps } = webCanvas();
-  const image = bindAtlas('assets/battle/troop-attacks/ally-guard.png', {} as CanvasImageSource);
-  const s = specs['troop-attacks/ally-guard.png'];
+  const image = bindAtlas('assets/battle/new-troops/troop3.png', {} as CanvasImageSource);
+  const s = specs['new-troops/troop3.png'];
   const [w, h] = s.cell, i = s.frames.findIndex(Boolean);
   const x = i % s.columns * w, y = Math.floor(i / s.columns) * h;
   drawAtlasCell(ctx, image, x, y, w, h, 20, 70, w / 2, h / 2, true);

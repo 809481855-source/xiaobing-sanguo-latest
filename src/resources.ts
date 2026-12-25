@@ -30,18 +30,16 @@ export const BATTLE_IMAGES = [...imageKeys].map(key => [key, `assets/battle/${SP
 export const HUD_IMAGES = (Object.keys(HUD_SPRITES) as HudSprite[]).map(key => [key, `assets/battle/hud/${HUD_SPRITES[key].file}`] as const);
 export const HERO_ATTACK_SOURCES = (Object.keys(heroAttackAtlases) as HeroSprite[]).map(key =>
   [key, `assets/battle/hero-attacks/${heroAttackAtlases[key]!.file}`] as const);
-export const TROOP_ATTACK_SOURCES = troopKeys.flatMap(key => {
-  const atlas = troopAttackAtlases[key];
-  return atlas ? [[key, `assets/battle/troop-attacks/${atlas.file}`] as const] : [];
-});
-export const TROOP_IMAGES = troopKeys.map(key => [key, `assets/battle/troop-motion/${SPRITES[key].file}`] as const);
-
-export const ELITE_BODY_IMAGES = [
-  ['aura', 'assets/battle/elite-enemy/aura.png'],
-  ...SOLDIERS.map(troop => [`motion-${troop}`, `assets/battle/elite-enemy/motion-${troop}.png`] as const),
-] as const;
-export const ELITE_ATTACK_SOURCES = SOLDIERS.map(troop =>
-  [`attacks-${troop}`, `assets/battle/elite-enemy/attacks-${troop}.png`] as const);
+// Retired troop and elite sheets were removed; all modes use current recruit atlases.
+type TeamName = typeof TEAMS[number];
+type SoldierName = typeof SOLDIERS[number];
+type OldTroopKey = `${TeamName}-${SoldierName}`;
+type EliteKey = `motion-${SoldierName}` | "aura";
+type EliteAttackKey = `attacks-${SoldierName}`;
+export const TROOP_ATTACK_SOURCES: readonly (readonly [OldTroopKey, string])[] = [];
+export const TROOP_IMAGES: readonly (readonly [OldTroopKey, string])[] = [];
+export const ELITE_BODY_IMAGES: readonly (readonly [EliteKey, string])[] = [];
+export const ELITE_ATTACK_SOURCES: readonly (readonly [EliteAttackKey, string])[] = [];
 
 const resolvedAtlases = <Key extends string>(entries: readonly (readonly [Key, string])[]) =>
   entries.map(([key, source]) => [key, runtimeAtlas(source)] as const);

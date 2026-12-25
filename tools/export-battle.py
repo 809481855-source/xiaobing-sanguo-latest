@@ -97,7 +97,7 @@ def export(source):
         sprite = f"hero-{key}"
         existing = previous.get(sprite, {})
         # Confirmed PNG references supersede the different costumes in the PSD.
-        if existing.get("sourceSha256") or (key == "guan-yu" and has_approved_guan):
+        if existing.get("file", "").startswith("hero-portraits-current/") or existing.get("sourceSha256") or (key == "guan-yu" and has_approved_guan):
             if not existing or not (out / existing["file"]).is_file():
                 raise ValueError(f"Restore {sprite} from the confirmed PNG, not this PSD")
             manifest["sprites"][sprite] = existing
@@ -106,7 +106,10 @@ def export(source):
     for side, label in [("ally", "我方"), ("enemy", "敌方")]:
         army = find(actors, label + "小兵")
         for key, name in [("cavalry", "骑兵"), ("archer", "弓兵"), ("lancer", "枪兵"), ("guard", "步兵")]:
-            save(find(army, name + "及脚下投影"), f"{side}-{key}")
+            sprite = f"{side}-{key}"
+            if sprite not in previous:
+                raise ValueError(f"Missing geometry for {sprite}; retired sprites must not be re-exported")
+            manifest["sprites"][sprite] = previous[sprite]
     (out / "sprites.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Exported {len(manifest['sprites'])} sprites to {out}")
 

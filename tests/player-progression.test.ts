@@ -224,7 +224,7 @@ test('the native canvas keeps the PSD positions for buttons, wave UI and three c
   assert.ok(pause.y <= pauseFace.y + pauseFace.h / 2 && pause.y + pause.h >= pauseFace.y + pauseFace.h / 2);
 });
 
-test('the first offer shows all portraits without waiting for any attack atlas', () => {
+test('standard hero offers never display obsolete portraits if an atlas is unavailable', () => {
   const state = challenge();
   const p = openMatch(state);
   assert.equal(state.action('refresh-heroes'), true);
@@ -234,7 +234,7 @@ test('the first offer shows all portraits without waiting for any attack atlas',
     { get: (obj, key) => Reflect.get(obj, key) ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
   const view = { width: 390, height: 844, dpr: 1 };
   drawProgressionHud(ctx, art, view, p, progressionLayout(view, battleLayout(view), 'running', p)!);
-  assert.deepEqual(drawn, p.cards.map(card => card.hero));
+  assert.deepEqual(drawn, []);
 });
 
 test('card UI draws original quality art, exactly one recommendation, and the PSD arrow for upgrades', () => {
@@ -340,20 +340,7 @@ test('every refresh card keeps the original mother-sheet body scale and common f
       }
       draws.length = 0;
       drawProgressionHud(ctx, portraits as unknown as Art, view, p, layout);
-      assert.equal(draws.length, p.cards.length);
-      for (const [i, { key, rects }] of draws.entries()) {
-        const { hero } = p.cards[i];
-        const { x, y, w } = layout.offerControls[i].rect;
-        const [left, top, destW, destH] = rects;
-        const [, sole] = HERO_FEET[hero];
-        const marks = HERO_SOURCE_BODY[hero]!;
-        const scale = destH / SPRITES[hero].h;
-        assert.equal(key, `old-portrait:${hero}`);
-        assert.ok(Math.abs(top + sole * scale - (y + 156)) < 1e-8, hero);
-        assert.ok(Math.abs((sole - marks.fallbackEyeY) * scale - heroSourceEyeHeight(hero)! * CARD_PORTRAIT_SCALE) < 1e-8, hero);
-        assert.ok(left >= x - CARD_FALLBACK_SIDE_ALLOWANCE && left + destW <= x + w + CARD_FALLBACK_SIDE_ALLOWANCE,
-          `${hero} wide fallback stays in its card spacing without resizing`);
-      }
+      assert.equal(draws.length, 0, 'obsolete hero portraits must not be rendered');
     }
   }
 });

@@ -8,15 +8,15 @@
     "columns": 4
   },
   "portraitHeadY": {
-    "hero-cao-cao": 9,
-    "hero-diao-chan": 5,
-    "hero-guan-yu": 28,
-    "hero-liu-bei": 10,
-    "hero-lu-bu": 17,
-    "hero-sima-yi": 20,
-    "hero-zhang-fei": 25,
-    "hero-zhou-yu": 39,
-    "hero-zhuge-liang": 6
+    "hero-cao-cao": 23,
+    "hero-diao-chan": 21,
+    "hero-guan-yu": 52,
+    "hero-liu-bei": 23,
+    "hero-lu-bu": 25,
+    "hero-sima-yi": 47,
+    "hero-zhang-fei": 48,
+    "hero-zhou-yu": 27,
+    "hero-zhuge-liang": 48
   },
   "guanYuHeadY": {
     "hero-guan-yu-north": 60,
@@ -93,9 +93,9 @@
         "referenceEyesY": 197,
         "referenceSoleY": 398,
         "attackEyeY": 74,
-        "fallbackEyeY": 60,
+        "fallbackEyeY": 74,
         "attackSha256": "fd387979715e4f5e4750c24c624bf446670e68ad5b379b6755601ee1ee7a4cab",
-        "fallbackSha256": "31e901d8e8a00bdb932239e4d9b07c886225984e13becffe8e31c6d1d678bf0f",
+        "fallbackSha256": "f2917d1771a37dfc61af33cb600bd8a4fac78e2936d41256b08d1570a8c18320",
         "referenceFootX": 403
       },
       "hero-diao-chan": {
@@ -110,9 +110,9 @@
         "referenceEyesY": 222,
         "referenceSoleY": 399,
         "attackEyeY": 87,
-        "fallbackEyeY": 73,
+        "fallbackEyeY": 87,
         "attackSha256": "eee238f79730bdb49c7e34e258c0801db6ccd39028d7e1f818587314930f2c6d",
-        "fallbackSha256": "5f5ebc434b80b9ade0d1b28d4365e8d2c4a77c288669a3b9e20649feb5c1fe19",
+        "fallbackSha256": "6e38dcce27e829b7d643db6f9136490adcbc2722713aef28bd81a5fd5fa7e632",
         "referenceFootX": 592
       },
       "hero-guan-yu": {
@@ -127,9 +127,9 @@
         "referenceEyesY": 211,
         "referenceSoleY": 398,
         "attackEyeY": 89,
-        "fallbackEyeY": 77,
+        "fallbackEyeY": 89,
         "attackSha256": "c4c46b4ffde898371ed93644311329f594c1f56f2099c5df6cc4f533974bb2ee",
-        "fallbackSha256": "858a1e1d8f17f45dbda2129f0d1dfb8e2c1bdd35d51263c9ead68668d48101fd",
+        "fallbackSha256": "c67f8309a04979b7fb3e000bc0ff048a0879d7347541e524f13922db776936fa",
         "referenceFootX": 410
       },
       "hero-liu-bei": {
@@ -144,9 +144,9 @@
         "referenceEyesY": 200,
         "referenceSoleY": 399,
         "attackEyeY": 77,
-        "fallbackEyeY": 63,
+        "fallbackEyeY": 77,
         "attackSha256": "0a5e39e254b2f1bdc6e348fc2c249852cfda6ce2a0123ec47bd7f1f3123d8e6f",
-        "fallbackSha256": "bbdfaaeb2a65002313f4b94ba0764d1fba3c8446f2ebb78041b260bef37bd518",
+        "fallbackSha256": "d70e9ff79cd8478a4d164d475ce68eeffbdf1f193e61a46244bfbe9c85041b28",
         "referenceFootX": 282
       },
       "hero-lu-bu": {
@@ -161,9 +161,9 @@
         "referenceEyesY": 215,
         "referenceSoleY": 404,
         "attackEyeY": 78,
-        "fallbackEyeY": 79,
+        "fallbackEyeY": 78,
         "attackSha256": "d8d9515c9546b4b185633c95ed520b82dd14cc713d9b64b0251cc83c0a1e535b",
-        "fallbackSha256": "4ccbc7c0f530e48d09abc56b9ea5e7bcbded0651a33537c649178a65933ba162",
+        "fallbackSha256": "1b01358e63fb0c3a167d5113b330fff268d9b3c2fc17a22e2072e83dc8a46fe7",
         "referenceFootX": 416
       },
       "hero-sima-yi": {
@@ -178,9 +178,9 @@
         "referenceEyesY": 206,
         "referenceSoleY": 401,
         "attackEyeY": 92,
-        "fallbackEyeY": 59,
+        "fallbackEyeY": 92,
         "attackSha256": "5ebf1604157de3116c5de1e0c5d0385106903a10c95289918b01cce6d3b62252",
-        "fallbackSha256": "2a2c21e2e03d5501b9f8aa2341a920e92f6f6c8dad8cc0579b4d8c455dd87748",
+        "fallbackSha256": "f9b1ef298eaacd46ee237cc238847ff7d4ff0ca666c931f29f8f6d5b93101570",
         "referenceFootX": 414
       },
       "hero-zhang-fei": {
@@ -195,9 +195,9 @@
         "referenceEyesY": 184,
         "referenceSoleY": 398,
         "attackEyeY": 84,
-        "fallbackEyeY": 64,
+        "fallbackEyeY": 84,
         "attackSha256": "29c61f3481a4df8d3a05b426b5a7f545d9f80f5d805172903a209f4f16fbc1e5",
-        "fallbackSha256": "b6bc9c62ca26b886e579f41107e4e121ac56f3e48545993113a7b88ea7f4aa8a",
+        "fallbackSha256": "7eeeef01cb855773c068afa11dc9e762375e7c1abf158b5953db415f680463a8",
         "referenceFootX": 405
       },
       "hero-zhou-yu": {
@@ -212,9 +212,9 @@
         "referenceEyesY": 216,
         "referenceSoleY": 400,
         "attackEyeY": 82,
-        "fallbackEyeY": 73,
+        "fallbackEyeY": 82,
         "attackSha256": "d5f8f01d2916b709e72ceb06198004e5d6c9982ee7d5f9f614ce57d03392db18",
-        "fallbackSha256": "09b7e83891b11086af40b40d97dd41228add3cf0f6f3e3ff9f3b7308b568f4fc",
+        "fallbackSha256": "4c1032cebe9c7c4ad24356e0e2954b805a94118cd7a5f81a54cb4d020a221413",
         "referenceFootX": 338
       },
       "hero-zhuge-liang": {
@@ -229,9 +229,9 @@
         "referenceEyesY": 210,
         "referenceSoleY": 399,
         "attackEyeY": 93,
-        "fallbackEyeY": 64,
+        "fallbackEyeY": 93,
         "attackSha256": "ce1a3789136412ec5c6db805d71759d3bd3c0ce3a5a2c9c2e58b87f5e15982a1",
-        "fallbackSha256": "0ca7a21a68d891b7657081ea5918de83daa9fae67e75dab546a2a3312ff2df4b",
+        "fallbackSha256": "08c00e8e011ab514f60b7f1f0afe50310048a16017e0358c73d879a5b796856d",
         "referenceFootX": 406
       }
     },

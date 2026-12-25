@@ -98,7 +98,7 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
     const hasTimer = () => drawnLabels.some(label => /^\d{2}:\d{2}$/.test(label));
     for (let offset = 100; offset <= 3700; offset += 100) {
       paintFresh(start + offset);
-      if (!versus) assert.ok(!drawnImages.some(path => path.startsWith('assets/battle/cart-enemy-')));
+      if (!versus) assert.ok(!drawnImages.some(path => path.startsWith('assets/battle/vehicles/enemy/cart-enemy-')));
       if (offset < 3700) assert.deepEqual(drawnImages.filter(path => mapPaths.has(path)), [background]);
       if (offset === 100) {
         assert.ok(sprites('/cart-ally-chassis.png'));
@@ -127,11 +127,11 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
     asset.group !== 'story' && (asset.group !== 'battle-backgrounds' || asset.path === firstMap)).map(asset => asset.path);
   assert.deepEqual([...imagePaths].sort(), shippedImages.sort());
   for (const [, path] of ELITE_ENEMY_IMAGES) assert.ok(packagedPaths.includes(wechatAssetPath(path)));
-  assert.ok(imagePaths.includes('assets/battle/coin.png'));
-  assert.ok(imagePaths.includes('assets/battle/coin-drop.png'));
+  assert.ok(imagePaths.includes('assets/battle/items/coin.png'));
+  assert.ok(imagePaths.includes('assets/battle/items/coin-drop.png'));
   for (const team of ['ally', 'enemy'] as const) {
     const layers = CART_LAYERS[team].map(({ sprite }) => `assets/battle/${SPRITES[sprite].file}`);
-    assert.deepEqual(drawnImages.filter(path => path.startsWith(`assets/battle/cart-${team}-`)), layers);
+    assert.deepEqual(drawnImages.filter(path => path.startsWith(`assets/battle/vehicles/${team}/cart-${team}-`)), layers);
     assert.ok(!imagePaths.includes(`assets/battle/cart-${team}.png`));
   }
   assert.equal(drawnImages.filter(path => path === 'assets/battle/hud/battle-digits.png').length, 28);
@@ -146,9 +146,9 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
   assert.ok(!drawnLabels.includes('开始战斗') && !drawnLabels.includes('召唤战将'));
   assert.ok(drawnImages.includes('assets/battle/hud/upgrade-lord-button.png'));
   assert.ok(drawnImages.includes('assets/battle/hud/refresh-heroes-button.png'));
-  assert.equal(drawnImages.filter(path => /\/battle\/(hero|lord)-/.test(path)).length, 4);
-  assert.ok(drawnImages.includes('assets/battle/lord-player-north.png'));
-  assert.equal(drawnImages.filter(path => path === 'assets/battle/lord-player.png').length, 1);
+  assert.equal(drawnImages.filter(path => /\/battle\/(?:hero-|characters\/lord\/lord-)/.test(path)).length, 4);
+  assert.ok(drawnImages.includes('assets/battle/characters/lord/lord-player-north.png'));
+  assert.equal(drawnImages.filter(path => path === 'assets/battle/characters/lord/lord-player.png').length, 1);
 
   const tap = (phase: Phase, index = 0) => touch(battleLayout(view()).controls(phase, undefined, false)[index].rect);
   const isHeroSprite = (path: string) => path.startsWith('assets/battle/hero-') || path.startsWith('assets/battle/atlases/hero-attacks-');
@@ -222,8 +222,8 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
   const challengeStart = runEntrance(afterVersus + 100, false, secondMap);
   assert.ok(drawnLabels.includes('03:00'));
   assert.ok(!drawnLabels.includes('开始守卫'));
-  assert.ok(drawnImages.includes('assets/battle/lord-player-north.png'));
-  assert.ok(drawnImages.includes('assets/battle/cart-ally-chassis.png'));
+  assert.ok(drawnImages.includes('assets/battle/characters/lord/lord-player-north.png'));
+  assert.ok(drawnImages.includes('assets/battle/vehicles/ally/cart-ally-chassis.png'));
   assert.ok(!drawnImages.includes('assets/battle/hud/cart-hp-enemy-base.png'));
   assert.equal(drawnImages.filter(path => path.endsWith('/hud/hero-slot.png')).length, 5);
   recruitFirst(challengeStart);
@@ -235,11 +235,11 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
   assert.ok(drawnLabels.some(label => /^\d+%$/.test(label)));
   assert.ok(drawnImages.includes('assets/battle/hud/upgrade-lord-button.png'));
   assert.ok(drawnImages.includes('assets/battle/hud/refresh-heroes-button.png'));
-  assert.ok(!drawnImages.includes('assets/battle/lord-player.png'));
+  assert.ok(!drawnImages.includes('assets/battle/characters/lord/lord-player.png'));
   calls.hide();
   paintFresh(challengeStart + 8850);
   assert.ok(drawnLabels.includes('闯关暂停'));
-  assert.ok(!drawnImages.includes('assets/battle/lord-player.png'));
+  assert.ok(!drawnImages.includes('assets/battle/characters/lord/lord-player.png'));
   assert.deepEqual(storyLoads, []);
   calls.show();
   const panel = battleLayout(view()).panel;

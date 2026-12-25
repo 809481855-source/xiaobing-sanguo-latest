@@ -34,7 +34,7 @@ export type Art = Partial<Record<Sprite, CanvasImageSource>> & {
   scientistRift?: ScientistRiftArt;
   eliteEnemies?: Partial<Record<EliteBody, CanvasImageSource> & Record<EliteAttack, AtlasImage>>;
   heroSkills?: HeroSkillArt;
-  heroUltimates?: Partial<Record<'tornado' | 'guanSpin' | 'guanOverhead' | 'guanBody' | 'guanBlade' | 'ready' | 'charge' | 'cao' | 'zhuge' | 'zhou', CanvasImageSource>>;
+  heroUltimates?: Partial<Record<'guanSpin' | 'guanBody' | 'ready' | 'charge' | 'cao' | 'zhuge' | 'zhou', CanvasImageSource>>;
   heroAttacks?: Partial<Record<HeroSprite, HeroAttackArt>>;
   troopAttacks?: Partial<Record<TroopSprite, AtlasImage>>;
   newRecruits?: Partial<Record<NewRecruitKind, AtlasImage>>;
@@ -49,12 +49,13 @@ const loadEntries = <Key extends string, Image>(entries: readonly (readonly [Key
 /** The minimum complete battlefield: bodies, movement, carts and HUD. */
 export async function loadBattleCoreArt(load: ImageLoader): Promise<Art> {
   const atlas = createAtlasLoader(load);
-  const [images, hud, recruits, walks] = await Promise.all([
+  const [images, hud, recruits, walks, heroes] = await Promise.all([
     loadEntries(BATTLE_IMAGES, load), loadEntries(HUD_IMAGES, load),
-    loadEntries(NEW_RECRUIT_SOURCES, atlas), loadEntries(NEW_RECRUIT_WALK_SOURCES, atlas),
+    loadEntries(NEW_RECRUIT_SOURCES, atlas), loadEntries(NEW_RECRUIT_WALK_SOURCES, atlas), loadEntries(HERO_ATTACK_SOURCES, atlas),
   ]);
   return { ...Object.fromEntries(images), hud: Object.fromEntries(hud),
-    newRecruits: Object.fromEntries(recruits), newRecruitWalks: Object.fromEntries(walks) };
+    newRecruits: Object.fromEntries(recruits), newRecruitWalks: Object.fromEntries(walks),
+    heroAttacks: Object.fromEntries(heroes.map(([hero, image]) => [hero, heroAttackArt(hero, image)])) };
 }
 
 /** Enrich an already usable field without allowing slow cosmetics to block a mode. */
@@ -105,6 +106,7 @@ export function streamAttackArt(art: Art, load: ImageLoader) {
   return (units: readonly Pick<Soldier, 'hero' | 'team' | 'troop' | 'recruitKind'>[]) => {
     for (const unit of units) {
       if (unit.hero) {
+        if (heroArt[unit.hero]) continue;
         const path = heroes.get(unit.hero);
         if (!path) continue;
         const { hero } = unit;

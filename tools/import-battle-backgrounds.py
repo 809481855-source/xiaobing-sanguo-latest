@@ -8,7 +8,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1] / 'assets' / 'battle'
 # Source numbering: beach, dry camp, dunes, meadow, and the default pine pass.
 FILES = ('backgrounds/coast.png', 'backgrounds/camp.png', 'backgrounds/dunes.png',
-         'backgrounds/meadow.png', 'terrain.png')
+         'backgrounds/meadow.png', 'backgrounds/trail.png')
 
 
 def import_backgrounds(folder, check_only=False):

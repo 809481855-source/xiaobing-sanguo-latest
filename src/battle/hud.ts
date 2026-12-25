@@ -1,5 +1,6 @@
 import { heroFrame } from './hero-sprite.ts';
-import { HERO_BODY_HEIGHT } from './hero-attack-atlas.ts';
+import { HERO_BODY_HEIGHT, HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, heroAtlasRenderScale, heroAttackAtlases } from './hero-attack-atlas.ts';
+import { drawAtlasCell } from './trimmed-atlas.ts';
 import { drawCartHealth } from './battle-ui.ts';
 import { HERO_NAMES } from './art.ts';
 import type { Art } from './art.ts';
@@ -94,9 +95,17 @@ function generalCard(ctx: CanvasRenderingContext2D, art: Art, ctl: Control, unit
   fill(ctx, mark, 6, pressed ? '#61762d' : '#805337');
   text(ctx, pressed ? '已选' : `${index + 1}号位`, x, mark.y + 8, 10, '#fff5d7', true);
   if (unit.hero) {
-    const { image, w, h, footX, footY, scale: bodyScale } = heroFrame(art, unit.hero);
-    const scale = bodyScale * (32 / HERO_BODY_HEIGHT);
-    if (image) ctx.drawImage(image, x - footX * scale, r.y + 65 - footY * scale, w * scale, h * scale);
+    const atlas = art.heroAttacks?.[unit.hero];
+    if (atlas?.directions.south) {
+      const { w, h, footX, footY } = HERO_ATTACK_CELL;
+      const scale = heroAtlasRenderScale(unit.hero) * (32 / HERO_BODY_HEIGHT);
+      drawAtlasCell(ctx, atlas.image, 0, HERO_ATTACK_DIRECTIONS.indexOf('south') * h, w, h,
+        x - footX * scale, r.y + 65 - footY * scale, w * scale, h * scale);
+    } else if (!heroAttackAtlases[unit.hero]) {
+      const { image, w, h, footX, footY, scale: bodyScale } = heroFrame(art, unit.hero);
+      const scale = bodyScale * (32 / HERO_BODY_HEIGHT);
+      if (image) ctx.drawImage(image, x - footX * scale, r.y + 65 - footY * scale, w * scale, h * scale);
+    }
   }
   const troop = TROOP_NAMES[unit.troop];
   text(ctx, unit.hero ? HERO_NAMES[unit.hero] : troop, x, r.y + 75, 12, '#603721', true);

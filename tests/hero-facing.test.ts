@@ -32,8 +32,8 @@ test('the eight exported Guan Yu angles are packaged as equal transparent canvas
   const portrait = heroFrame(art, 'hero-guan-yu');
   assert.equal(portrait.image, art['hero-guan-yu-south']);
   assert.equal(portrait.legacy, false);
-  assert.equal(heroFrame({}, 'hero-guan-yu', 'north').legacy, true);
-  assert.equal(heroFrame(art, 'hero-zhang-fei', 'north').legacy, true);
+  assert.equal(heroFrame({}, 'hero-guan-yu', 'north').legacy, false);
+  assert.equal(heroFrame(art, 'hero-zhang-fei', 'north').legacy, false);
 });
 
 function encounter() {

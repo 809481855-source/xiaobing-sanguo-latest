@@ -9,7 +9,7 @@ import { battleLayout } from '../src/battle/layout.ts';
 import { BattleState } from '../src/battle/state.ts';
 import { BATTLE_FORMATION } from './fixtures/battle.ts';
 
-test('draw heroes around their true feet and clip their ellipses, without clipping other art', () => {
+test('draw current transparent hero portraits at their calibrated feet without legacy clipping', () => {
   const heroes = Object.keys(STANDARD_HERO_NAMES) as HeroSprite[];
   const state = new BattleState({ ...BATTLE_FORMATION, deploymentTime: 0, generalInterval: undefined, command: undefined,
     soldiers: [
@@ -40,9 +40,9 @@ test('draw heroes around their true feet and clip their ellipses, without clippi
   for (const hero of heroes) {
     const { w, h } = SPRITES[hero];
     const [x, y] = HERO_FEET[hero];
-    assert.ok(x > 0 && x < w && y >= h - 12 && y <= h);
+    assert.deepEqual([w, h, x, y], [272, 180, 136, 148]);
     const scale = .7 * (heroSourceEyeHeight(hero)! / (y - HERO_SOURCE_BODY[hero]!.fallbackEyeY));
-    assert.deepEqual(draws.get(hero), [{ clipped: !['hero-sima-yi', 'hero-guan-yu', 'hero-zhou-yu', 'hero-zhuge-liang'].includes(hero), rect: [-x * scale, -y * scale, w * scale, h * scale] }]);
+    assert.deepEqual(draws.get(hero), [{ clipped: false, rect: [-x * scale, -y * scale, w * scale, h * scale] }]);
   }
   for (const [key, count] of [['hero-slot', 10], ['ally-guard', 1], ['lord-player-north', 1], ['lord-player', 1], [shadow, 2]] as const) {
     assert.equal(draws.get(key)?.length, count);

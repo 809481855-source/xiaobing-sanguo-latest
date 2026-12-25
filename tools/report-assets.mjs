@@ -11,14 +11,32 @@ const { files } = await inspectAssets();
 const bytes = items => items.reduce((sum, file) => sum + file.bytes, 0);
 const size = items => `${(bytes(items) / 1024).toFixed(1)} KiB`;
 const usageNames = { runtime: '发布媒体', metadata: '打包进代码的元数据', source: '保留原件／备用' };
-const groups = new Map([
-  ['battle-backgrounds', '战场背景'], ['battle', '战场切图'], ['hero-attacks', '武将八向攻击图集'], ['troop-motion', '小兵行走图集'], ['troop-attacks', '小兵八向攻击图集'], ['login', '登录图'], ['audio', '音频'],
-  ...[...new Set(files.map(file => file.group))].filter(group => !['battle-backgrounds', 'battle', 'hero-attacks', 'troop-motion', 'troop-attacks', 'login', 'audio'].includes(group)).map(group => [group, group]),
+// Classify by functional ownership rather than the broad historical battle bucket.
+const labels = new Map([
+  ['backgrounds', '战场背景'], ['vehicles', '战车'], ['lord', '主公'], ['items', '战斗物品'],
+  ['heroes', '武将原图及头像'], ['troops', '小兵原图'], ['atlases', '运行图集'],
+  ['hud', '战斗界面'], ['vfx', '技能及特效'], ['battle-other', '其他战斗资源'],
+  ['login', '登录'], ['story', '剧情'], ['audio', '音频'],
 ]);
+function category(path) {
+  if (!path.startsWith('assets/battle/')) return path.split('/')[1];
+  const sub = path.split('/')[2];
+  if (sub === 'backgrounds') return 'backgrounds';
+  if (sub === 'vehicles') return 'vehicles';
+  if (sub === 'characters') return 'lord';
+  if (sub === 'items') return 'items';
+  if (['hero-attacks', 'hero-directions', 'hero-portraits-current'].includes(sub)) return 'heroes';
+  if (['new-troops', 'troop-motion', 'troop-attacks', 'elite-enemy'].includes(sub)) return 'troops';
+  if (['atlases', 'recruit-atlases'].includes(sub)) return 'atlases';
+  if (sub === 'hud') return 'hud';
+  if (sub === 'vfx') return 'vfx';
+  return 'battle-other';
+}
+const groups = new Map([...labels, ...[...new Set(files.map(file => category(file.path)))].filter(group => !labels.has(group)).map(group => [group, group])]);
 const subset = usage => files.filter(file => file.usage === usage);
 const runtime = subset('runtime');
 const rows = [...groups].map(([group, label]) => {
-  const items = files.filter(file => file.group === group);
+  const items = files.filter(file => category(file.path) === group);
   const count = usage => items.filter(file => file.usage === usage).length;
   return `| ${label} | ${items.length} | ${size(items)} | ${count('runtime')} | ${count('metadata')} | ${count('source')} |`;
 });
@@ -43,7 +61,9 @@ ${files.filter(file => file.usage !== 'runtime').map(file => `| \`${file.path}\`
 ## 维护方式
 
 - \`src/resources.ts\` 是运行时媒体与 Web、微信、离线 HTML 的共享清单；新增场景资产时，先接入运行时，再更新清单并重建。
-- 战车以拆分图层渲染，整体范围只保留在布局数据中；小兵静态图及原始动作／特效图集保留给导出、重打包和验收使用。首页与战斗底图以同尺寸 JPEG 发布，PNG 母版不随运行包发布。
+- 战车、主公和物品分别归入 \`assets/battle/vehicles/\`、\`characters/lord/\`、\`items/\`；背景、界面、技能特效分别归入 \`backgrounds/\`、\`hud/\`、\`vfx/\`。
+- 原始动作图、运行时图集与平台优化图各有职责，不能只因未直接发布便删除；图集映射参见 \`assets/battle/trimmed-atlases.json\` 和 \`recruit-atlases.json\`，微信衍生图映射见 \`src/platform/wechat-image-variants.json\`。
+- \`preview/\` 是设计和验收材料，\`output/\` 是过程产物，不是正式运行目录；废弃方案核实引用后清理，未确认用途的协作素材不要擅自删除。
 - \`npm run assets:report -- --json\` 输出逐文件路径、分类、字节数，便于筛选和制作表格。缺失、空文件或重复的发布路径会使盘点与构建失败。
 `;
 if (args[0] === '--json') console.log(JSON.stringify({ total: files.length, bytes: bytes(files), runtime: { total: runtime.length, bytes: bytes(runtime) }, files }, null, 2));

@@ -20,7 +20,7 @@ export const GENERAL_SLOTS = TEAMS.flatMap(team => HERO_SLOT_RECTS[team].map((re
 })));
 export type Troop = typeof SOLDIERS[number];
 // Directional lord exports use a shared canvas; footX is measured on that canvas.
-const lordFrame = (name: string, footX: number) => ({ file: `${name}.png`, x: 0, y: 0, w: 200, h: 202, footX });
+const lordFrame = (name: string, footX: number) => ({ file: `characters/lord/${name}.png`, x: 0, y: 0, w: 200, h: 202, footX });
 export const LORD_PORTRAITS = {
   'lord-player': lordFrame('lord-player', 100),
   'lord-player-north': lordFrame('lord-player-north', 100),
@@ -41,7 +41,7 @@ export const SPRITES = {
   ...HERO_DIRECTION_FRAMES,
   'hero-scientist': { file: '../story/scientist-portrait.png', x: 0, y: 0, w: 100, h: 160 },
   'hero-brawler': { file: '../story/brawler-portrait.png', x: 0, y: 0, w: 144, h: 160 },
-  'lord-player-shadow': { file: 'lord-player-shadow.png', x: 0, y: 0, w: 80, h: 20 },
+  'lord-player-shadow': { file: 'characters/lord/lord-player-shadow.png', x: 0, y: 0, w: 80, h: 20 },
 };
 export type Sprite = keyof typeof SPRITES;
 export type TroopSprite = `${Team}-${Troop}`;

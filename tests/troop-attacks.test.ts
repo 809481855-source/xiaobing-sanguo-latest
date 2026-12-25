@@ -1,3 +1,4 @@
+import { NEW_RECRUITS, NEW_RECRUIT_SOURCES } from '../src/battle/new-recruits.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -124,16 +125,15 @@ test('both modes use the same eight-direction atlas and fixed foot for normal an
   }
 });
 
-test('packaging includes two palettes for all four fully directional troop types', async () => {
-  assert.deepEqual(TROOP_ATTACK_IMAGES.map(([key]) => key).sort(), [...keys].sort());
-  for (const [key, path] of TROOP_ATTACK_IMAGES) {
-    const atlas = troopAttackAtlases[key as TroopSprite];
-    assert.ok(atlas && atlas.jobs.length >= 2 && atlas.jobs.every(job => /^[0-9a-f]{32}$/.test(job)));
-    const source = `assets/battle/troop-attacks/${atlas.file}`;
-    assert.equal(path, runtimeAtlas(source));
-    const png = await readFile(new URL(`../${source}`, import.meta.url));
-    assert.equal(png.readUInt32BE(16), cell.w * cell.columns);
-    assert.equal(png.readUInt32BE(20), cell.h * ATTACK_DIRECTIONS.length);
-    assert.ok(png.includes('tRNS') || png[25] === 6);
+test('current recruit attack sheets are packaged, and retired troop sheets are not', async () => {
+  assert.deepEqual(TROOP_ATTACK_IMAGES, []);
+  assert.ok(NEW_RECRUIT_SOURCES.length >= 6);
+  for (const [kind, source] of NEW_RECRUIT_SOURCES) {
+    const png = await readFile(new URL('../' + source, import.meta.url));
+    const spec = NEW_RECRUITS[kind];
+    assert.equal(png.readUInt32BE(16), spec.cell[0] * 4, kind);
+    assert.equal(png.readUInt32BE(20), spec.cell[1] * ATTACK_DIRECTIONS.length, kind);
+    const page = await readFile(new URL('../' + runtimeAtlas(source), import.meta.url));
+    assert.ok(page.readUInt32BE(16) > 0 && page.readUInt32BE(20) > 0);
   }
 });

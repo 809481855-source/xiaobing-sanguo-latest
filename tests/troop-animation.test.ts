@@ -1,3 +1,5 @@
+import { NEW_RECRUIT_WALK_SOURCES, WALK_BY_DIRECTION } from '../src/battle/new-recruits.ts';
+import { runtimeAtlas } from '../src/battle/trimmed-atlas.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -44,13 +46,15 @@ function recorder(art: Art = { troopMotion: Object.fromEntries(SOLDIERS.map(troo
   };
 }
 
-test('both armies have cropped strips of one rest pose and a complete set of walking frames', () => {
-  for (const team of TEAMS) for (const troop of SOLDIERS) {
-    const { file, w, h } = SPRITES[`${team}-${troop}`];
-    const png = readFileSync(new URL(`../assets/battle/troop-motion/${file}`, import.meta.url));
-    assert.equal(png.readUInt32BE(16), w * (1 + WALK_FRAMES));
-    assert.equal(png.readUInt32BE(20), h);
+test('current walk sources and packed pages exist for each registered direction', () => {
+  assert.ok(NEW_RECRUIT_WALK_SOURCES.length >= 40);
+  for (const [, path] of NEW_RECRUIT_WALK_SOURCES) {
+    const source = readFileSync(new URL('../' + path, import.meta.url));
+    const page = readFileSync(new URL('../' + runtimeAtlas(path), import.meta.url));
+    assert.ok(source.readUInt32BE(16) > 0 && source.readUInt32BE(20) > 0);
+    assert.ok(page.readUInt32BE(16) > 0 && page.readUInt32BE(20) > 0);
   }
+  for (const dirs of Object.values(WALK_BY_DIRECTION)) assert.equal(Object.keys(dirs).length, 8);
 });
 
 test('both sides render legacy troops at the normalized 76.5% body height without scaling heroes', () => {

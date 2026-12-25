@@ -6,6 +6,9 @@ import { button, fill, text } from '../battle/hud.ts';
 import { clamp, NO_INSETS } from '../battle/layout.ts';
 import type { Control, Viewport } from '../battle/layout.ts';
 import { drawHeroPlaceholder } from '../battle/hero-sprite.ts';
+import { HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, heroAttackAtlases } from '../battle/hero-attack-atlas.ts';
+import type { HeroAttackArt } from '../battle/hero-attack-atlas.ts';
+import { drawAtlasCell } from '../battle/trimmed-atlas.ts';
 import { drawModeBackground } from '../battle/login.ts';
 
 export type HeroPortraits = Readonly<Partial<Record<HeroSprite, CanvasImageSource>>>;
@@ -45,7 +48,8 @@ export function heroesLayout(view: Viewport, collection: HeroCollection, portrai
 }
 
 export function drawHeroes(ctx: CanvasRenderingContext2D, view: Viewport, background: CanvasImageSource | undefined,
-  portraits: HeroPortraits, collection: HeroCollection, portraitStatus: PortraitStatus, message: string | undefined) {
+  portraits: HeroPortraits, collection: HeroCollection, portraitStatus: PortraitStatus, message: string | undefined,
+  atlases: Readonly<Partial<Record<HeroSprite, HeroAttackArt>>> = {}) {
   const layout = heroesLayout(view, collection, portraitStatus);
   const { frame: f, bar, footer, cards, back, retry, columns } = layout;
   const mid = f.x + f.w / 2;
@@ -67,7 +71,12 @@ export function drawHeroes(ctx: CanvasRenderingContext2D, view: Viewport, backgr
     const ix = r.x + portraitW / 2, iy = r.y + portraitH / 2;
     const image = portraits[hero];
     ctx.globalAlpha = owned ? 1 : .48;
-    if (image) {
+    const atlas = atlases[hero];
+    if (atlas?.directions.south) {
+      const { w, h } = HERO_ATTACK_CELL;
+      const k = Math.min(portraitW * 2.2 / w, portraitH * .98 / h);
+      drawAtlasCell(ctx, atlas.image, 0, HERO_ATTACK_DIRECTIONS.indexOf('south') * h, w, h, ix - w * k / 2, iy - h * k / 2, w * k, h * k);
+    } else if (image && !heroAttackAtlases[hero]) {
       const { w, h } = SPRITES[hero];
       const k = Math.min(portraitW * .84 / w, portraitH * .88 / h);
       ctx.drawImage(image, ix - w * k / 2, iy - h * k / 2, w * k, h * k);

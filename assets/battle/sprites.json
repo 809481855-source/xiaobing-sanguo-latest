@@ -17,299 +17,299 @@
   },
   "sprites": {
     "coin": {
-      "file": "coin.png",
+      "file": "items/coin.png",
       "x": 0,
       "y": 0,
       "w": 140,
       "h": 140
     },
     "coin-drop": {
-      "file": "coin-drop.png",
+      "file": "items/coin-drop.png",
       "x": 0,
       "y": 0,
       "w": 140,
       "h": 140
     },
     "terrain": {
-      "file": "terrain.png",
+      "file": "backgrounds/trail.png",
       "x": 0,
       "y": 0,
       "w": 720,
       "h": 1600
     },
     "cart-ally-shadow": {
-      "file": "cart-ally-shadow.png",
+      "file": "vehicles/ally/cart-ally-shadow.png",
       "x": 42,
       "y": 1381,
       "w": 275,
       "h": 205
     },
     "cart-ally-right-strut": {
-      "file": "cart-ally-right-strut.png",
+      "file": "vehicles/ally/cart-ally-right-strut.png",
       "x": 454,
       "y": 1383,
       "w": 74,
       "h": 148
     },
     "cart-ally-left-armor": {
-      "file": "cart-ally-left-armor.png",
+      "file": "vehicles/ally/cart-ally-left-armor.png",
       "x": 174,
       "y": 1330,
       "w": 98,
       "h": 136
     },
     "cart-ally-chassis": {
-      "file": "cart-ally-chassis.png",
+      "file": "vehicles/ally/cart-ally-chassis.png",
       "x": 237,
       "y": 1313,
       "w": 241,
       "h": 186
     },
     "cart-ally-axle": {
-      "file": "cart-ally-axle.png",
+      "file": "vehicles/ally/cart-ally-axle.png",
       "x": 309,
       "y": 1485,
       "w": 95,
       "h": 88
     },
     "cart-ally-decorative-wheel": {
-      "file": "cart-ally-decorative-wheel.png",
+      "file": "vehicles/ally/cart-ally-decorative-wheel.png",
       "x": 196,
       "y": 1413,
       "w": 67,
       "h": 97
     },
     "cart-ally-left-wheel": {
-      "file": "cart-ally-left-wheel.png",
+      "file": "vehicles/ally/cart-ally-left-wheel.png",
       "x": 248,
       "y": 1495,
       "w": 71,
       "h": 85
     },
     "cart-ally-right-wheel": {
-      "file": "cart-ally-right-wheel.png",
+      "file": "vehicles/ally/cart-ally-right-wheel.png",
       "x": 397,
       "y": 1495,
       "w": 70,
       "h": 85
     },
     "cart-ally-spike": {
-      "file": "cart-ally-spike.png",
+      "file": "vehicles/ally/cart-ally-spike.png",
       "x": 190,
       "y": 1271,
       "w": 42,
       "h": 80
     },
     "cart-ally-floor": {
-      "file": "cart-ally-floor.png",
+      "file": "vehicles/ally/cart-ally-floor.png",
       "x": 288,
       "y": 1444,
       "w": 139,
       "h": 50
     },
     "cart-ally-lord-platform": {
-      "file": "cart-ally-lord-platform.png",
+      "file": "vehicles/ally/cart-ally-lord-platform.png",
       "x": 242,
       "y": 1215,
       "w": 228,
       "h": 164
     },
     "cart-ally-mace": {
-      "file": "cart-ally-mace.png",
+      "file": "vehicles/ally/cart-ally-mace.png",
       "x": 436,
       "y": 1288,
       "w": 124,
       "h": 118
     },
     "cart-ally-left-wing": {
-      "file": "cart-ally-left-wing.png",
+      "file": "vehicles/ally/cart-ally-left-wing.png",
       "x": 256,
       "y": 1390,
       "w": 35,
       "h": 36
     },
     "cart-ally-right-wing": {
-      "file": "cart-ally-right-wing.png",
+      "file": "vehicles/ally/cart-ally-right-wing.png",
       "x": 425,
       "y": 1390,
       "w": 36,
       "h": 37
     },
     "cart-ally-left-cannon": {
-      "file": "cart-ally-left-cannon.png",
+      "file": "vehicles/ally/cart-ally-left-cannon.png",
       "x": 289,
       "y": 1331,
       "w": 53,
       "h": 135
     },
     "cart-ally-right-cannon": {
-      "file": "cart-ally-right-cannon.png",
+      "file": "vehicles/ally/cart-ally-right-cannon.png",
       "x": 375,
       "y": 1331,
       "w": 53,
       "h": 134
     },
     "cart-enemy-shadow": {
-      "file": "cart-enemy-shadow.png",
+      "file": "vehicles/enemy/cart-enemy-shadow.png",
       "x": 99,
       "y": 246,
       "w": 252,
       "h": 159
     },
     "cart-enemy-floor": {
-      "file": "cart-enemy-floor.png",
+      "file": "vehicles/enemy/cart-enemy-floor.png",
       "x": 277,
       "y": 211,
       "w": 162,
       "h": 75
     },
     "cart-enemy-chassis": {
-      "file": "cart-enemy-chassis.png",
+      "file": "vehicles/enemy/cart-enemy-chassis.png",
       "x": 253,
       "y": 158,
       "w": 201,
       "h": 74
     },
     "cart-enemy-rear-frame": {
-      "file": "cart-enemy-rear-frame.png",
+      "file": "vehicles/enemy/cart-enemy-rear-frame.png",
       "x": 228,
       "y": 246,
       "w": 262,
       "h": 143
     },
     "cart-enemy-front-armor": {
-      "file": "cart-enemy-front-armor.png",
+      "file": "vehicles/enemy/cart-enemy-front-armor.png",
       "x": 300,
       "y": 330,
       "w": 117,
       "h": 81
     },
     "cart-enemy-right-bow": {
-      "file": "cart-enemy-right-bow.png",
+      "file": "vehicles/enemy/cart-enemy-right-bow.png",
       "x": 410,
       "y": 230,
       "w": 35,
       "h": 34
     },
     "cart-enemy-left-bow": {
-      "file": "cart-enemy-left-bow.png",
+      "file": "vehicles/enemy/cart-enemy-left-bow.png",
       "x": 270,
       "y": 229,
       "w": 60,
       "h": 36
     },
     "cart-enemy-gear": {
-      "file": "cart-enemy-gear.png",
+      "file": "vehicles/enemy/cart-enemy-gear.png",
       "x": 451,
       "y": 157,
       "w": 73,
       "h": 78
     },
     "cart-enemy-left-cannon": {
-      "file": "cart-enemy-left-cannon.png",
+      "file": "vehicles/enemy/cart-enemy-left-cannon.png",
       "x": 182,
       "y": 144,
       "w": 75,
       "h": 89
     },
     "cart-enemy-chimneys": {
-      "file": "cart-enemy-chimneys.png",
+      "file": "vehicles/enemy/cart-enemy-chimneys.png",
       "x": 304,
       "y": 71,
       "w": 105,
       "h": 46
     },
     "cart-enemy-lord-platform": {
-      "file": "cart-enemy-lord-platform.png",
+      "file": "vehicles/enemy/cart-enemy-lord-platform.png",
       "x": 271,
       "y": 93,
       "w": 171,
       "h": 125
     },
     "cart-enemy-front-housing": {
-      "file": "cart-enemy-front-housing.png",
+      "file": "vehicles/enemy/cart-enemy-front-housing.png",
       "x": 294,
       "y": 206,
       "w": 128,
       "h": 122
     },
     "cart-enemy-tank": {
-      "file": "cart-enemy-tank.png",
+      "file": "vehicles/enemy/cart-enemy-tank.png",
       "x": 204,
       "y": 278,
       "w": 89,
       "h": 119
     },
     "cart-enemy-shield": {
-      "file": "cart-enemy-shield.png",
+      "file": "vehicles/enemy/cart-enemy-shield.png",
       "x": 419,
       "y": 283,
       "w": 106,
       "h": 112
     },
     "hero-zhuge-liang": {
-      "file": "hero-zhuge-liang.png",
+      "file": "hero-portraits-current/hero-zhuge-liang.png",
       "x": 305,
       "y": 1185,
-      "w": 109,
-      "h": 136,
+      "w": 272,
+      "h": 180,
       "sourceSha256": "8912cc8a5d8d8bcd92334a04f2973593ed76243f7b37e71557448850d4ea8b6b"
     },
     "hero-cao-cao": {
-      "file": "hero-cao-cao.png",
+      "file": "hero-portraits-current/hero-cao-cao.png",
       "x": 299,
       "y": 1183,
-      "w": 121,
-      "h": 138
+      "w": 272,
+      "h": 180
     },
     "hero-diao-chan": {
-      "file": "hero-diao-chan.png",
+      "file": "hero-portraits-current/hero-diao-chan.png",
       "x": 300,
       "y": 1180,
-      "w": 120,
-      "h": 141
+      "w": 272,
+      "h": 180
     },
     "hero-guan-yu": {
-      "file": "hero-guan-yu.png",
+      "file": "hero-portraits-current/hero-guan-yu.png",
       "x": 297,
       "y": 1173,
-      "w": 125,
-      "h": 148
+      "w": 272,
+      "h": 180
     },
     "hero-liu-bei": {
-      "file": "hero-liu-bei.png",
+      "file": "hero-portraits-current/hero-liu-bei.png",
       "x": 293,
       "y": 1172,
-      "w": 134,
-      "h": 149
+      "w": 272,
+      "h": 180
     },
     "hero-lu-bu": {
-      "file": "hero-lu-bu.png",
+      "file": "hero-portraits-current/hero-lu-bu.png",
       "x": 283,
       "y": 1168,
-      "w": 153,
-      "h": 153
+      "w": 272,
+      "h": 180
     },
     "hero-sima-yi": {
-      "file": "hero-sima-yi.png",
+      "file": "hero-portraits-current/hero-sima-yi.png",
       "x": 300,
       "y": 1184,
-      "w": 120,
-      "h": 137
+      "w": 272,
+      "h": 180
     },
     "hero-zhang-fei": {
-      "file": "hero-zhang-fei.png",
+      "file": "hero-portraits-current/hero-zhang-fei.png",
       "x": 295,
       "y": 1181,
-      "w": 129,
-      "h": 140
+      "w": 272,
+      "h": 180
     },
     "hero-zhou-yu": {
-      "file": "hero-zhou-yu.png",
+      "file": "hero-portraits-current/hero-zhou-yu.png",
       "x": 298,
       "y": 1170,
-      "w": 125,
-      "h": 151,
+      "w": 272,
+      "h": 180,
       "sourceSha256": "91579062d133da7dd085e4224a0654cd7d6a56c92206db6bf974984c4f2734c7"
     },
     "ally-cavalry": {

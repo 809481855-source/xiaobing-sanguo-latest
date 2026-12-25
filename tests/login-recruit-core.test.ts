@@ -39,3 +39,15 @@ test('both teams use new artwork even for a soldier without an explicit recruit 
     const frame=newRecruitFrame(art,unit,1);assert.ok(frame);assert.equal(frame.kind,kind);assert.equal(atlasImageSource(frame.image),img);
   }
 });
+
+test('all current hero atlases are ready before recruitment cards can be shown', async () => {
+  const { HERO_ATTACK_SOURCES } = await import('../src/resources.ts');
+  const { atlasImageSource } = await import('../src/battle/trimmed-atlas.ts');
+  const first=runtimeAtlas(HERO_ATTACK_SOURCES.find(([hero])=>hero==='hero-cao-cao')![1]);
+  let release!:()=>void; let settled=false;
+  const held=new Promise<CanvasImageSource>(resolve=>{release=()=>resolve(img)});
+  const loading=loadBattleCoreArt(async path=>path===first?held:img).then(art=>{settled=true;return art});
+  await flush();assert.equal(settled,false,'do not reveal a legacy hero while its current atlas loads');release();
+  const art=await loading;
+  for(const [hero] of HERO_ATTACK_SOURCES){assert.ok(art.heroAttacks?.[hero],hero);assert.equal(atlasImageSource(art.heroAttacks![hero]!.image),img);}
+});

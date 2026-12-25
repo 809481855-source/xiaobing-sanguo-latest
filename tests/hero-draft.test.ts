@@ -35,9 +35,9 @@ test('Liu Bei and Cao Cao can deploy alongside the independent player avatar', (
   assert.deepEqual(state.alliedGenerals.slice(0, 2).map(unit => unit.hero), ['hero-liu-bei', 'hero-cao-cao']);
   const playerSprite = LORDS.ally.sprite;
   const files = new Map(BATTLE_IMAGES);
-  assert.equal(files.get(playerSprite), 'assets/battle/lord-player.png');
-  assert.equal(files.get(LORDS.ally.shadow), 'assets/battle/lord-player-shadow.png');
-  assert.equal(files.get('hero-liu-bei'), 'assets/battle/hero-liu-bei.png');
+  assert.equal(files.get(playerSprite), 'assets/battle/characters/lord/lord-player.png');
+  assert.equal(files.get(LORDS.ally.shadow), 'assets/battle/characters/lord/lord-player-shadow.png');
+  assert.equal(files.get('hero-liu-bei'), 'assets/battle/hero-portraits-current/hero-liu-bei.png');
   state.action('start');
   assert.equal(state.combat.soldiers.length, 0);
   for (let i = 0; i < 3; i++) state.advance(.25);

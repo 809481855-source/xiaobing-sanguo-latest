@@ -98,7 +98,7 @@ test('the WeChat build places battle files in its declared subpackage, not the m
   });
   const backgroundPaths = new Set<string>(BATTLE_BACKGROUNDS.map(({ path }) => path));
   const entries = RUNTIME_RESOURCES.filter(({ path }) =>
-    backgroundPaths.has(path) || path === 'assets/battle/coin.png' || path === LOGIN_IMAGES[0] || path === audioPath('camp') || path === PORTAL_ART.machine);
+    backgroundPaths.has(path) || path === 'assets/battle/items/coin.png' || path === LOGIN_IMAGES[0] || path === audioPath('camp') || path === PORTAL_ART.machine);
   assert.equal(entries.length, BATTLE_BACKGROUNDS.length + 4);
   const expectedBytes = new Map<string, Buffer>();
   for (const { path } of entries) {

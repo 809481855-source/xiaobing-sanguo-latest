@@ -94,12 +94,12 @@ test('a skipped Canvas paint does not skip or batch the fixed battle ticks', asy
 });
 
 
-test('online mode selection works before the login image and does not wait for attack atlases', async () => {
+test('online mode selection waits for current hero atlases but not retired troop atlases', async () => {
   const image = {} as CanvasImageSource;
   const requests: string[] = [];
   const callbacks: ((time: number) => void)[] = [];
   let phase: string | undefined;
-  const outlets = new Set([...HERO_ATTACK_IMAGES, ...TROOP_ATTACK_IMAGES].map(([, path]) => path));
+  const outlets = new Set(TROOP_ATTACK_IMAGES.map(([, path]) => path));
   const context = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) },
     { get: (target, key) => key in target ? Reflect.get(target, key) : () => {} }) as unknown as CanvasRenderingContext2D;
   const game = new BattleGame({
@@ -122,6 +122,7 @@ test('online mode selection works before the login image and does not wait for a
   assert.equal(phase, 'ready');
   assert.equal(requests.filter(path => BATTLE_BACKGROUNDS.some(map => map.path === path)).length, 1);
   assert.ok(!requests.some(path => outlets.has(path)));
+  for (const [, path] of HERO_ATTACK_IMAGES) assert.ok(requests.includes(path), path);
   assert.ok(!requests.includes(LOGIN_IMAGES[0]));
   game.act('start');
   for (let frame = 0; frame < 220; frame++) callbacks.shift()?.(frame * 17);

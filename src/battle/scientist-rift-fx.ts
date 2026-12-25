@@ -1,4 +1,4 @@
-﻿import bank from '../../assets/story/scientist-rift.json' with { type: 'json' };
+import bank from '../../assets/story/scientist-rift.json' with { type: 'json' };
 import type { Art } from './art.ts';
 import { SPRITES } from './catalog.ts';
 import { newRecruitFrame, recruitVisualScale } from './new-recruits.ts';
@@ -55,7 +55,7 @@ function troop(ctx: CanvasRenderingContext2D, art: Art, unit: NonNullable<RiftIn
   ctx.save(); ctx.globalAlpha *= opacity;
   if (f) {
     const a = recruit?.cell ?? TROOP_ATTACK_CELL;
-    const s = TROOP_RENDER_SCALE * bodyScale * (recruit ? recruitVisualScale(unit.recruitKind) : 1);
+    const s = TROOP_RENDER_SCALE * bodyScale * (recruit ? recruitVisualScale(recruit.kind) : 1);
     drawAtlasCell(ctx, f.image, f.sourceX, f.sourceY, a.w, a.h, p.x - a.footX * s, p.y - (a.footY - 17) * s, a.w * s, a.h * s, false);
   } else {
     const key = `${unit.team}-${unit.troop}` as const;

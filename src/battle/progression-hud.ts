@@ -3,7 +3,7 @@ import { HERO_NAMES, HUD_SPRITES } from './catalog.ts';
 import type { HudSprite } from './catalog.ts';
 import { HERO_CARD_ACTIONS, HERO_QUALITY, HERO_REFRESH_COST, LORD_UPGRADE_COST } from './combat/player-progression.ts';
 import type { PlayerProgression } from './combat/player-progression.ts';
-import { HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, heroAtlasRenderScale } from './hero-attack-atlas.ts';
+import { HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, heroAtlasRenderScale, heroAttackAtlases } from './hero-attack-atlas.ts';
 import { drawHeroPlaceholder, heroFrame } from './hero-sprite.ts';
 import { drawAtlasCell } from './trimmed-atlas.ts';
 import { text } from './hud.ts';
@@ -123,8 +123,8 @@ export function drawProgressionHud(ctx: CanvasRenderingContext2D, art: Art, view
         const { w, h, footX, footY } = HERO_ATTACK_CELL;
         const k = s * CARD_PORTRAIT_SCALE * heroAtlasRenderScale(offer.hero);
         drawAtlasCell(ctx, atlas.image, 0, FRONT_IDLE_Y, w, h, x - footX * k, baseline - footY * k, w * k, h * k);
-      } else {
-        // Opening cards can appear before any hero attack atlas streams in on Web.
+      } else if (!heroAttackAtlases[offer.hero]) {
+        // Story-only heroes have their own portraits and no standard attack atlas.
         const { image, footX, footY, scale, w, h } = heroFrame(art, offer.hero);
         const k = s * CARD_PORTRAIT_SCALE * scale;
         // Long weapons on legacy portraits may extend off center. Nudge the

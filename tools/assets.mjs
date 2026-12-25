@@ -16,7 +16,7 @@ const wechatLosslessPngs = new Set([
 ]);
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const metadata = new Set(['assets/battle/sprites.json', 'assets/battle/hero-directions/guan-yu/manifest.json', 'assets/audio/manifest.json', 'assets/battle/hero-attacks/manifest.json', 'assets/battle/troop-attacks/manifest.json', 'assets/battle/trimmed-atlases.json', 'assets/battle/recruit-atlases.json', 'assets/battle/hero-metrics.json', 'assets/battle/hud/manifest.json', 'assets/battle/hud/battle-start.json', 'assets/battle/vfx/cao-cao-vfx.json', 'assets/battle/vfx/liu-bei-cross.json', 'assets/battle/vfx/hero-burst-hit-masks.json', 'assets/battle/vfx/hero-skill-sequences.json', 'assets/battle/vfx/hero-skill-enhanced.json', 'assets/battle/vfx/hero-skill-flight-loops.json']);
+const metadata = new Set(['assets/battle/sprites.json', 'assets/battle/hero-directions/guan-yu/manifest.json', 'assets/audio/manifest.json', 'assets/battle/hero-attacks/manifest.json', 'assets/battle/trimmed-atlases.json', 'assets/battle/recruit-atlases.json', 'assets/battle/hero-metrics.json', 'assets/battle/hud/manifest.json', 'assets/battle/hud/battle-start.json', 'assets/battle/vfx/cao-cao-vfx.json', 'assets/battle/vfx/liu-bei-cross.json', 'assets/battle/vfx/hero-burst-hit-masks.json', 'assets/battle/vfx/hero-skill-sequences.json', 'assets/battle/vfx/hero-skill-enhanced.json', 'assets/battle/vfx/hero-skill-flight-loops.json']);
 
 export async function inspectAssets(root = projectRoot, index = RUNTIME_RESOURCES) {
   const runtime = new Map();

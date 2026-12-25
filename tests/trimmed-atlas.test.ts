@@ -118,7 +118,7 @@ print(json.dumps({"format": im.format, "size": list(im.size), "bytes": len(rgba.
 });
 
 test('shared page loads only once, retries on failure, and keeps separate clip views', async () => {
-  const paths = ['troop-attacks/ally-archer.png', 'troop-attacks/ally-guard.png'].map(p => prefix + p);
+  const paths = ['hero-attacks/cao-cao.png', 'hero-attacks/diao-chan.png'].map(p => prefix + p);
   assert.equal(runtimeAtlas(paths[0]), runtimeAtlas(paths[1]));
   const page = {} as CanvasImageSource;
   let requests = 0;
@@ -136,8 +136,8 @@ test('shared page loads only once, retries on failure, and keeps separate clip v
   assert.equal(atlasImageSource(guard), page);
   const draw: number[][] = [];
   const ctx = { drawImage(_image: CanvasImageSource, ...args: number[]) { draw.push(args); } } as unknown as CanvasRenderingContext2D;
-  drawAtlasCell(ctx, archer, 0, 0, 184, 152, 0, 0, 184, 152);
-  drawAtlasCell(ctx, guard, 0, 0, 184, 152, 0, 0, 184, 152);
+  drawAtlasCell(ctx, archer, 0, 0, 272, 180, 0, 0, 272, 180);
+  drawAtlasCell(ctx, guard, 0, 0, 272, 180, 0, 0, 272, 180);
   assert.equal(draw.length, 2);
   assert.notDeepEqual(draw[0].slice(0, 4), draw[1].slice(0, 4));
 });

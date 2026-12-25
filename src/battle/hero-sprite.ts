@@ -9,7 +9,7 @@ import type { Soldier } from './combat/model.ts';
 import { SCIENTIST_BODY, SCIENTIST_DIRECTIONS } from './scientist-anatomy.ts';
 import { facingToward } from './directional-actor.ts';
 import { HERO_ARRIVAL_POSE_TIME, STRIKE_TIME } from './combat/config.ts';
-import { GUAN_YU_HEAD_Y, HERO_ATLAS_SCALE, HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, HERO_BODY_HEIGHT, HERO_PORTRAIT_HEAD_Y, heroAtlasRenderScale, heroFallbackRenderScale } from './hero-attack-atlas.ts';
+import { GUAN_YU_HEAD_Y, HERO_ATLAS_SCALE, HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, HERO_BODY_HEIGHT, HERO_PORTRAIT_HEAD_Y, heroAtlasRenderScale, heroFallbackRenderScale, heroAttackAtlases } from './hero-attack-atlas.ts';
 import type { HeroAttackFacing as HeroFacing } from './hero-attack-atlas.ts';
 import type { AtlasImage } from './trimmed-atlas.ts';
 
@@ -68,14 +68,14 @@ export function heroAttackColumn(unit: Soldier, time: number): number {
 }
 
 export function heroCombatFrame(art: Art, hero: HeroSprite, unit: Soldier, time: number, inBattle: boolean, authoredPose?: { facing: HeroFacing; column: number }): HeroFrame {
-  if (!inBattle) return hero === 'hero-scientist' && !art[hero]
-    ? scientistFacingFrame(art, 1, 'south') ?? heroFrame(art, hero) : heroFrame(art, hero);
+  if (!inBattle && hero === 'hero-scientist') return scientistFacingFrame(art, 1, 'south') ?? heroFrame(art, hero);
+  if (!inBattle && hero === 'hero-brawler') return heroFrame(art, hero);
   if (hero === 'hero-brawler') return brawlerCombatFrame(art, unit, time) ?? heroFrame(art, hero);
   if (hero === 'hero-scientist') return scientistCrushFrame(art, 1, unit, time) ?? scientistFrame(art, 1, unit, time) ?? heroFrame(art, hero);
-  const facing = authoredPose?.facing ?? heroBattleFacing(unit, time);
+  const facing = authoredPose?.facing ?? (inBattle ? heroBattleFacing(unit, time) : 'south');
   const atlas = art.heroAttacks?.[hero];
   if (!atlas?.directions[facing]) return heroFrame(art, hero, facing);
-  const column = authoredPose?.column ?? heroAttackColumn(unit, time);
+  const column = authoredPose?.column ?? (inBattle ? heroAttackColumn(unit, time) : 0);
   // All poses of this hero keep one mother-sheet scale and foot anchor;
   // a turn changes only the source row, never the destination rectangle.
   return {
@@ -97,7 +97,7 @@ export function heroFrame(art: Art, hero: HeroSprite, facing: HeroFacing = 'sout
   }
   const [footX, footY] = HERO_FEET[hero];
   const topY = HERO_PORTRAIT_HEAD_Y[hero];
-  return { ...SPRITES[hero], image: art[hero], footX, footY, topY, scale: heroFallbackRenderScale(hero, footY, topY), legacy: true };
+  return { ...SPRITES[hero], image: art[hero], footX, footY, topY, scale: heroFallbackRenderScale(hero, footY, topY), legacy: !heroAttackAtlases[hero] };
 }
 
 /** One authored still per direction from the supplied character sheets; no attack cels yet. */
@@ -196,15 +196,15 @@ function scientistSheetCell(image: CanvasImageSource, index: number): HeroFrame 
 export const HERO_FEET = {
   'hero-scientist': [50, 156],
   'hero-brawler': [72, 156],
-  'hero-cao-cao': [62, 130],
-  'hero-diao-chan': [61, 133],
-  'hero-guan-yu': [67, 139],
-  'hero-liu-bei': [67, 138],
-  'hero-lu-bu': [61, 144],
-  'hero-sima-yi': [56, 136],
-  'hero-zhang-fei': [58, 131],
-  'hero-zhou-yu': [63, 142],
-  'hero-zhuge-liang': [56, 128],
+  'hero-cao-cao': [136, 148],
+  'hero-diao-chan': [136, 148],
+  'hero-guan-yu': [136, 148],
+  'hero-liu-bei': [136, 148],
+  'hero-lu-bu': [136, 148],
+  'hero-sima-yi': [136, 148],
+  'hero-zhang-fei': [136, 148],
+  'hero-zhou-yu': [136, 148],
+  'hero-zhuge-liang': [136, 148],
 } as const satisfies Record<HeroSprite, readonly [x: number, y: number]>;
 
 type Outline = readonly (readonly [x: number, y: number])[];

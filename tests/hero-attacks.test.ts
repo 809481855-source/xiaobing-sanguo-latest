@@ -52,7 +52,7 @@ test('all heroes switch only the source cel across eight turns and four attack p
       assert.deepEqual([frame.w, frame.h, frame.footX, frame.footY, frame.scale],
         [cell.w, cell.h, cell.footX, cell.footY, heroAtlasRenderScale(hero)]);
     }
-    assert.equal(heroCombatFrame(directionalArt, hero, unit, time, false).source, undefined);
+    assert.deepEqual(heroCombatFrame(directionalArt, hero, unit, time, false).source, { x: 0, y: HERO_ATTACK_DIRECTIONS.indexOf('south') * cell.h });
   }
 });
 
@@ -280,7 +280,7 @@ test('source body landmarks are tied to the atlas and fallback art they were mea
     assert.ok(marks.referenceEyesY >= marks.referenceFrontBox[1] && marks.referenceSoleY <= marks.referenceFrontBox[3]);
     const path = heroAttackAtlases[hero]!.file;
     for (const [asset, hash] of [
-      [`hero-attacks/${path}`, marks.attackSha256], [`${hero}.png`, marks.fallbackSha256],
+      [`hero-attacks/${path}`, marks.attackSha256], [`hero-portraits-current/${hero}.png`, marks.fallbackSha256],
     ]) {
       const bytes = await readFile(new URL(`../assets/battle/${asset}`, import.meta.url));
       assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, `${hero}: remeasure size if the source art changes`);
