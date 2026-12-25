@@ -26,16 +26,39 @@ export function createBattlePreloader(start: () => Promise<void>) {
   };
 }
 
-/** Start optional web audio independently so a slow sound download cannot block gameplay. */
-export async function preloadWebAudio(loadAudio: (path: string) => Promise<void>) {
+/** Keep audio independent of the entry gate, but reserve bandwidth for battle preparation. */
+export async function preloadWebAudio(loadAudio: (path: string) => Promise<void>, parallel = 2) {
   const audio = RUNTIME_RESOURCES.filter(item => item.group === 'audio');
-  await Promise.allSettled(audio.map(async item => {
-    try { await loadAudio(item.path); }
-    catch (error) {
-      console.warn('声音资源加载失败，正在重试', item.path, error);
-      await loadAudio(item.path);
+  let next = 0;
+  const worker = async () => {
+    while (next < audio.length) {
+      const item = audio[next++];
+      try { await loadAudio(item.path); }
+      catch (error) {
+        console.warn('声音资源加载失败，正在重试', item.path, error);
+        try { await loadAudio(item.path); }
+        catch (retryError) { console.warn('声音资源暂不可用', item.path, retryError); }
+      }
     }
-  }));
+  };
+  await Promise.all(Array.from({ length: Math.min(Math.max(1, parallel), audio.length) }, worker));
+}
+
+/** Warm remaining runtime images gradually; required battle art is prepared separately. */
+export async function preloadWebBackgroundImages(loadImage: ImageLoader,
+  yieldToGame: () => Promise<void> = () => new Promise(resolve => setTimeout(resolve, 120))) {
+  const paths = [...new Set(RUNTIME_RESOURCES.filter(item => item.mime.startsWith('image/') && item.group !== 'login')
+    .map(item => item.path))];
+  const failed: string[] = [];
+  for (const path of paths) {
+    await yieldToGame();
+    try { await loadImage(path); }
+    catch {
+      // A foreground request may retry a failed image through the shared loader.
+      failed.push(path);
+    }
+  }
+  return failed;
 }
 
 /** Retry failed work without discarding completed resources. */

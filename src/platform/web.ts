@@ -6,7 +6,7 @@ import { createWebAudio } from './web-audio.ts';
 import { PREVIEW_VIEW, previewControlStyle, previewPauseControlStyle, setupWebPreview } from './web-preview.ts';
 import { webResources } from './web-images.ts';
 import { createImageLoader } from '../battle/image-loader.ts';
-import { preloadWebAudio, preloadWebEntry, retryStartup } from './startup-preload.ts';
+import { preloadWebAudio, preloadWebBackgroundImages, preloadWebEntry, retryStartup } from './startup-preload.ts';
 
 document.querySelector<HTMLElement>('#startup-loading')!.dataset.booted = 'true';
 const root = document.querySelector<HTMLElement>('#battle')!;
@@ -127,7 +127,9 @@ async function start() {
   updateProgress(100, '加载完成');
   overlay.hidden = true;
   if (sound) void preloadWebAudio(path => resources.loadAudio(path, sound.prepare)).finally(() => sound.finishPreload());
-  if (!artOnly) void game.preloadBattleArt().catch(() => { /* Mode selection can retry. */ });
+  if (!artOnly) void game.preloadBattle().then(() => preloadWebBackgroundImages(images))
+    .then(failed => { if (failed.length) console.warn('后台资源预加载未完成，使用时将重试', failed); })
+    .catch(() => { /* Mode selection can retry core art or the first map. */ });
 }
 
 Promise.resolve().then(start).then(() => { loading.hidden = true; root.dataset.loaded = 'true'; }).catch(error => {

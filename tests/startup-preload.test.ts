@@ -165,7 +165,8 @@ test('Web loading and battle retry messages remain readable Chinese', async () =
   const web = await readFile(new URL('../src/platform/web.ts', import.meta.url), 'utf8');
   assert.ok(web.includes('正在加载首页图片'));
   const game = await readFile(new URL('../src/battle/game.ts', import.meta.url), 'utf8');
-  assert.ok(web.includes('game.preloadBattleArt()'));
+  assert.ok(web.includes('game.preloadBattle()'));
+  assert.ok(web.includes('preloadWebBackgroundImages(images)'));
   assert.ok(game.includes('战场加载失败，请点击模式重试'));
   assert.doesNotMatch(game, /\?{3,}|\uFFFD/);
   assert.doesNotMatch(web, /\?{3,}|\uFFFD/);

@@ -11,7 +11,7 @@ test('web battle preparation does not wait for slow or unavailable audio', async
   let audioFromBattle = 0;
   await preloadRuntime(async () => ({} as CanvasImageSource), async () => { audioFromBattle++; await gate; }, () => {}, { excludeAudio: true });
   assert.equal(audioFromBattle, 0);
-  assert.equal(requested.length, RUNTIME_RESOURCES.filter(item => item.group === 'audio').length);
+  assert.equal(requested.length, 2, 'background audio must not occupy all connections');
   release(); await sounds;
 });
 
