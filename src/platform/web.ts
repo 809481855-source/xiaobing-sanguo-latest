@@ -37,7 +37,7 @@ async function start() {
   const sound = artOnly ? undefined : createWebAudio(undefined, { requireTrustedGesture: true });
   const input = <T>(event: Event, action: () => T) => sound ? sound.withGesture(event, action) : action();
   const game = new BattleGame({
-    surface: canvas, context, artOnly, progressiveArt: !artOnly, audio: sound?.audio,
+    surface: canvas, context, artOnly, progressiveArt: !artOnly, requireLoginArt: true, audio: sound?.audio,
     storyBossHp: storyBossHp?.current,
     storySave: { load: () => window.localStorage.getItem(STORY_SAVE_KEY) === '1', unlock: () => window.localStorage.setItem(STORY_SAVE_KEY, '1') },
     heroSave: {

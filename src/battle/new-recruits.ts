@@ -74,8 +74,8 @@ export const NEW_RECRUIT_SOURCES = (Object.keys(NEW_RECRUITS) as NewRecruitKind[
 
 /** Keep the same new soldier and pivot through entry, movement, attack and fall. */
 export function newRecruitFrame(art: Art, unit: Soldier, time: number) {
-  const kind = unit.recruitKind;
-  if (!kind) return;
+  const kind = unit.recruitKind ?? (unit.troop === 'cavalry' ? 'troop5' : unit.troop === 'archer' ? 'troop4'
+    : unit.troop === 'lancer' ? 'troop1' : 'troop3');
   const image = art.newRecruits?.[kind];
   if (!image) return;
   const spec = NEW_RECRUITS[kind];
@@ -90,6 +90,6 @@ export function newRecruitFrame(art: Art, unit: Soldier, time: number) {
   const walking = troopVisuallyWalking(unit, time);
   const walkKey = WALK_BY_DIRECTION[kind]?.[ATTACK_DIRECTIONS[row]];
   const walk = walking && walkKey ? art.newRecruitWalks?.[walkKey] : undefined;
-  if (walk) return { image: walk, cell, sourceX: (Math.floor((unit.walkDistance ?? 0) / 8) % 4) * cell.w, sourceY: 0 };
-  return { image, cell, sourceX: col * cell.w, sourceY: row * cell.h };
+  if (walk) return { kind, image: walk, cell, sourceX: (Math.floor((unit.walkDistance ?? 0) / 8) % 4) * cell.w, sourceY: 0 };
+  return { kind, image, cell, sourceX: col * cell.w, sourceY: row * cell.h };
 }

@@ -48,6 +48,8 @@ export type GameOptions = {
   prepareBattleAssets?: () => Promise<void>;
   /** Online web opens immediately and streams rich attack art once units are on the field. */
   progressiveArt?: boolean;
+  /** Web entry must show the actual login composite before enabling controls. */
+  requireLoginArt?: boolean;
   onControls?: (controls: Control[], phase: ScreenPhase) => void;
   hitStampBudget?: number;
   artOnly?: boolean;
@@ -135,7 +137,7 @@ export class BattleGame {
       await this.preloadBattle();
       this.applyBackground();
     }
-    else if (this.options.progressiveArt) this.warmIntroArt();
+    else if (this.options.progressiveArt && !this.options.requireLoginArt) this.warmIntroArt();
     else this.loginImages = await Promise.all(LOGIN_IMAGES.map(this.loadImage));
     this.loginReady = true;
     this.controlsChanged();

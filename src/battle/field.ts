@@ -324,8 +324,8 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       : caoReleased ? { facing:caoReleased.facing, column:t-caoReleased.startedAt<CAO_ULTIMATE.muzzleTime ? 2 : 3 } : undefined;
     const frame = hero ? heroCombatFrame(art, hero, unit, t, inBattle, authoredPose) : undefined;
     const newFrame = !hero ? newRecruitFrame(art, unit, t) : undefined;
-    const troopFrame = newFrame ?? (!hero && inBattle ? troopBattleFrame(art, unit, t) : undefined);
-    const spriteScale = frame ? GENERAL_SCALE * frame.scale : bodyScale * (troopFrame ? TROOP_RENDER_SCALE * (newFrame ? recruitVisualScale(unit.recruitKind) : 1) : troopLegacyScale(unit.troop));
+    const troopFrame = newFrame ?? (!hero && !art.newRecruits && inBattle ? troopBattleFrame(art, unit, t) : undefined);
+    const spriteScale = frame ? GENERAL_SCALE * frame.scale : bodyScale * (troopFrame ? TROOP_RENDER_SCALE * (newFrame ? recruitVisualScale(newFrame.kind) : 1) : troopLegacyScale(unit.troop));
     const heightAboveFeet = frame ? (frame.footY - frame.topY) * spriteScale
       : air && newFrame ? (newFrame.cell.footY - 16) * spriteScale : TROOP_BODY_HEIGHT * (troopFrame ? spriteScale : TROOP_RENDER_SCALE * bodyScale);
     if (hero && unit.entry && footY - heightAboveFeet - 3 > bottom) return;
@@ -398,12 +398,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       }
       if (unit.hp && !state.combat.result) drawAttackCharge(ctx, unit, t, 'front', { x, y: spriteY }, art.heroSkills);
     } else if (motion) {
-      const eliteArt = !newFrame && state.eliteEnemyEffects && unit.team === 'enemy' && unit.elite ? art.eliteEnemies : undefined;
+      const eliteArt = !art.newRecruits && !newFrame && state.eliteEnemyEffects && unit.team === 'enemy' && unit.elite ? art.eliteEnemies : undefined;
       const eliteAttack = troopFrame ? eliteArt?.[`attacks-${unit.troop}`] : undefined;
       const eliteMotion = !troopFrame ? eliteArt?.[`motion-${unit.troop}`] : undefined;
       const eliteBody = eliteAttack ?? eliteMotion;
-      const atlas = eliteMotion ?? art.troopMotion?.[troopKey];
-      const image = atlas ?? art[troopKey];
+      const atlas = art.newRecruits ? undefined : eliteMotion ?? art.troopMotion?.[troopKey];
+      const image = art.newRecruits ? undefined : atlas ?? art[troopKey];
       const { w, h } = SPRITES[troopKey];
       const legacyFootY = TROOP_LEGACY_BODY[unit.troop].footY;
       ctx.globalAlpha = alpha;

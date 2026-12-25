@@ -48,10 +48,13 @@ const loadEntries = <Key extends string, Image>(entries: readonly (readonly [Key
 
 /** The minimum complete battlefield: bodies, movement, carts and HUD. */
 export async function loadBattleCoreArt(load: ImageLoader): Promise<Art> {
-  const [images, motion, hud] = await Promise.all([
-    loadEntries(BATTLE_IMAGES, load), loadEntries(TROOP_IMAGES, load), loadEntries(HUD_IMAGES, load),
+  const atlas = createAtlasLoader(load);
+  const [images, hud, recruits, walks] = await Promise.all([
+    loadEntries(BATTLE_IMAGES, load), loadEntries(HUD_IMAGES, load),
+    loadEntries(NEW_RECRUIT_SOURCES, atlas), loadEntries(NEW_RECRUIT_WALK_SOURCES, atlas),
   ]);
-  return { ...Object.fromEntries(images), troopMotion: Object.fromEntries(motion), hud: Object.fromEntries(hud) };
+  return { ...Object.fromEntries(images), hud: Object.fromEntries(hud),
+    newRecruits: Object.fromEntries(recruits), newRecruitWalks: Object.fromEntries(walks) };
 }
 
 /** Enrich an already usable field without allowing slow cosmetics to block a mode. */
@@ -66,14 +69,6 @@ export function streamBattleEnhancements(art: Art, load: ImageLoader, onReady: (
     schedule(path, atlas, image => { (art.heroSkills ??= {})[key] = image; });
   for (const [key, path] of HERO_ULTIMATE_IMAGES)
     schedule(path, load, image => { (art.heroUltimates ??= {})[key] = image; });
-  for (const [key, path] of ELITE_BODY_IMAGES)
-    schedule(path, load, image => { (art.eliteEnemies ??= {})[key] = image; });
-  for (const [key, path] of ELITE_ATTACK_SOURCES)
-    schedule(path, atlas, image => { (art.eliteEnemies ??= {})[key] = image; });
-  for (const [key, path] of NEW_RECRUIT_SOURCES)
-    schedule(path, atlas, image => { (art.newRecruits ??= {})[key] = image; });
-  for (const [key, path] of NEW_RECRUIT_WALK_SOURCES)
-    schedule(path, atlas, image => { (art.newRecruitWalks ??= {})[key] = image; });
 }
 
 export async function loadBattleBaseArt(load: ImageLoader): Promise<Art> {
@@ -107,7 +102,7 @@ export function streamAttackArt(art: Art, load: ImageLoader) {
   const heroArt = art.heroAttacks ??= {};
   const troopArt = art.troopAttacks ??= {};
   // The renderer already handles a missing atlas; a failed enhancement must not stop a match.
-  return (units: readonly Pick<Soldier, 'hero' | 'team' | 'troop'>[]) => {
+  return (units: readonly Pick<Soldier, 'hero' | 'team' | 'troop' | 'recruitKind'>[]) => {
     for (const unit of units) {
       if (unit.hero) {
         const path = heroes.get(unit.hero);
@@ -116,6 +111,7 @@ export function streamAttackArt(art: Art, load: ImageLoader) {
         heroes.delete(hero);
         void loadAtlas(path).then(image => { heroArt[hero] = heroAttackArt(hero, image); }, () => {});
       } else {
+        if (unit.recruitKind || art.newRecruits) continue; // New recruit art covers every soldier.
         const key = `${unit.team}-${unit.troop}` as const;
         const path = troops.get(key);
         if (!path) continue;

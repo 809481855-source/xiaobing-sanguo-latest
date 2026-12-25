@@ -127,8 +127,8 @@ test('online mode selection works before the login image and does not wait for a
   for (let frame = 0; frame < 220; frame++) callbacks.shift()?.(frame * 17);
   await flush();
   assert.equal(phase, 'running');
-  assert.ok(requests.some(path => outlets.has(path)));
-  assert.ok(requests.filter(path => outlets.has(path)).length < outlets.size);
+  const retiredTroopPages = new Set(TROOP_ATTACK_IMAGES.map(([, path]) => path));
+  assert.ok(!requests.some(path => retiredTroopPages.has(path)), 'new recruits never fetch retired troop attacks');
 });
 
 test('streamed atlases arrive independently and are requested only once per unit kind', async () => {
@@ -147,11 +147,12 @@ test('streamed atlases arrive independently and are requested only once per unit
   stream(units);
   stream(units);
   await flush();
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 1, 'only the hero attack atlas is requested');
   assert.ok(requests.every(path => !path.includes('/vfx/')));
   assert.equal(atlasImageSource(art.heroSkills?.jade!), image);
   assert.equal(atlasImageSource(art.heroAttacks?.['hero-guan-yu']?.image!), image);
-  assert.equal(atlasImageSource(art.troopAttacks?.['enemy-archer']!), image);
+  assert.equal(art.troopAttacks?.['enemy-archer'], undefined, 'retired troop atlas is not requested');
+  assert.ok(art.newRecruits?.troop4, 'new archer artwork is already available');
 });
 
 
