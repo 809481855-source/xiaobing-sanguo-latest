@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body {
+  display: grid; grid-template-rows: minmax(0, 1fr);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: #211713; color: #f2e3d7; font-family: system-ui, sans-serif;
+}
+#preview-viewport:focus-visible { outline: 2px solid #f0c991; outline-offset: -2px; }
+#preview-viewport { position: relative; overflow: hidden; overscroll-behavior: contain; }
+#preview-stage { display: grid; place-items: center; min-width: 100%; min-height: 100%; width: max-content; }
+#preview-frame { position: relative; overflow: hidden; }
+#battle {
+  width: 100%; height: 100%; position: absolute; left: 0; top: 0; overflow: hidden;
+  background: #ffbc80; color: #6b4029;
+}
+#battle-canvas, #battle-controls { position: absolute; inset: 0; width: 100%; height: 100%; }
+#battle-controls { pointer-events: none; }
+#battle-controls button {
+  position: absolute; padding: 0; margin: 0; appearance: none;
+  background: transparent; color: transparent; border: 0; border-radius: 11px;
+  pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+#battle-controls button:not(:disabled):active {
+  background: rgba(47, 25, 13, .17);
+  box-shadow: inset 0 1px 4px rgba(47, 25, 13, .3);
+}
+#battle-controls input[type="range"] {
+  position: absolute; padding: 0; margin: 0; appearance: none; border: 0; border-radius: 8px;
+  background: transparent; cursor: ew-resize; pointer-events: auto; touch-action: none;
+}
+#battle-controls input[type="range"]::-webkit-slider-runnable-track { background: transparent; }
+#battle-controls input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 28px; background: transparent; }
+#battle-controls input[type="range"]::-moz-range-track { background: transparent; }
+#battle-controls input[type="range"]::-moz-range-thumb { width: 16px; height: 28px; border: 0; background: transparent; }
+#battle-controls input[type="range"]:focus-visible { outline: 2px solid #654028; outline-offset: -3px; }
+#battle-controls button:focus-visible { outline: 3px solid #654028; outline-offset: 3px; }
+#battle-status, noscript {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  margin: 0; width: max-content; max-width: 90%; text-align: center; font-weight: 700;
+}

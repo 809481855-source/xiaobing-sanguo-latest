@@ -1,0 +1,13 @@
+﻿# 小兵三国 · 音乐署名 / Music credits
+
+Original music for 小兵三国. These scores are not excerpts from existing music.
+- Login, menu, settings and preparation: 《营门听风》 / Wind Over the Camp Gate (3/4 at 116 BPM, 16 bars).
+- Battle: 《旌旗过关》 / Flags on the Pass (4/4 at 132 BPM, 16 bars).
+
+Instrument recordings: Versilian Community Sample Library (VCSL), Versilian Studios and contributors, released under CC0 1.0 Universal.
+- Source: https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+- License: https://creativecommons.org/publicdomain/zero/1.0/
+- Instruments: Dan Tranh zither, baroque alto recorder, and frame drums. Source files, derived sample hashes, and a copy of CC0 are in `tools/music-samples/` in the source repository.
+- Individual notes were trimmed, downmixed and repitched for the new score; arrangements, leveling and reflections are baked into two 22.05 kHz mono PCM16 WAV loops. No instrument samples are loaded separately by the game.
+
+All other effects retain their existing separate project assets.

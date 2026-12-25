@@ -1,0 +1,166 @@
+{
+  "directions": [
+    "north",
+    "north-east",
+    "east",
+    "south-east",
+    "south",
+    "south-west",
+    "west",
+    "north-west"
+  ],
+  "units": {
+    "troop1": {
+      "name": "草帽盾兵",
+      "airborne": false,
+      "image": "assets/battle/new-troops/troop1.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/troop1-walk-north.png",
+        "north-east": "assets/battle/new-troops/troop1-walk-north-east.png",
+        "east": "assets/battle/new-troops/troop1-walk-east.png",
+        "south-east": "assets/battle/new-troops/troop1-walk-south-east.png",
+        "south": "assets/battle/new-troops/troop1-walk-south.png",
+        "south-west": "assets/battle/new-troops/troop1-walk-south-west.png",
+        "west": "assets/battle/new-troops/troop1-walk-west.png",
+        "north-west": "assets/battle/new-troops/troop1-walk-north-west.png"
+      }
+    },
+    "troop2": {
+      "name": "孔明灯弹弓兵",
+      "airborne": true,
+      "image": "assets/battle/new-troops/troop2.png",
+      "cell": [
+        184,
+        168
+      ],
+      "foot": [
+        92,
+        142
+      ],
+      "walks": {}
+    },
+    "troop3": {
+      "name": "紫衣兵",
+      "airborne": false,
+      "image": "assets/battle/new-troops/troop3.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/troop3-walk-north.png",
+        "north-east": "assets/battle/new-troops/troop3-walk-north-east.png",
+        "east": "assets/battle/new-troops/troop3-walk-east.png",
+        "south-east": "assets/battle/new-troops/troop3-walk-south-east.png",
+        "south": "assets/battle/new-troops/troop3-walk-south.png",
+        "south-west": "assets/battle/new-troops/troop3-walk-south-west.png",
+        "west": "assets/battle/new-troops/troop3-walk-west.png",
+        "north-west": "assets/battle/new-troops/troop3-walk-north-west.png"
+      }
+    },
+    "troop4": {
+      "name": "弩兵",
+      "airborne": false,
+      "image": "assets/battle/new-troops/troop4.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/troop4-walk-north.png",
+        "north-east": "assets/battle/new-troops/troop4-walk-north-east-repair-20261221.png",
+        "east": "assets/battle/new-troops/troop4-walk-east.png",
+        "south-east": "assets/battle/new-troops/troop4-walk-south-east-repair-20261221.png",
+        "south": "assets/battle/new-troops/troop4-walk-south-repair-single-20261221.png",
+        "south-west": "assets/battle/new-troops/troop4-walk-south-west-repair-20261221.png",
+        "west": "assets/battle/new-troops/troop4-walk-west-repair-20261221.png",
+        "north-west": "assets/battle/new-troops/troop4-walk-north-west-repair-20261221.png"
+      }
+    },
+    "troop5": {
+      "name": "骑兵",
+      "airborne": false,
+      "image": "assets/battle/new-troops/troop5.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/troop5-walk-north.png",
+        "north-east": "assets/battle/new-troops/troop5-walk-north-east.png",
+        "east": "assets/battle/new-troops/troop5-walk-east.png",
+        "south-east": "assets/battle/new-troops/troop5-walk-south-east.png",
+        "south": "assets/battle/new-troops/troop5-walk-south.png",
+        "south-west": "assets/battle/new-troops/troop5-walk-south-west.png",
+        "west": "assets/battle/new-troops/troop5-walk-west.png",
+        "north-west": "assets/battle/new-troops/troop5-walk-north-west.png"
+      }
+    },
+    "elite1": {
+      "name": "盾剑精英",
+      "airborne": false,
+      "image": "assets/battle/new-troops/elite1.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/elite1-walk-north.png",
+        "north-east": "assets/battle/new-troops/elite1-walk-north-east.png",
+        "east": "assets/battle/new-troops/elite1-walk-east.png",
+        "south-east": "assets/battle/new-troops/elite1-walk-south-east.png",
+        "south": "assets/battle/new-troops/elite1-walk-south.png",
+        "south-west": "assets/battle/new-troops/elite1-walk-south-west.png",
+        "west": "assets/battle/new-troops/elite1-walk-west.png",
+        "north-west": "assets/battle/new-troops/elite1-walk-north-west.png"
+      }
+    },
+    "elite2": {
+      "name": "盾矛精英",
+      "airborne": false,
+      "image": "assets/battle/new-troops/elite2.png",
+      "cell": [
+        184,
+        152
+      ],
+      "foot": [
+        92,
+        126
+      ],
+      "walks": {
+        "north": "assets/battle/new-troops/elite2-walk-north.png",
+        "north-east": "assets/battle/new-troops/elite2-walk-north-east.png",
+        "east": "assets/battle/new-troops/elite2-walk-east.png",
+        "south-east": "assets/battle/new-troops/elite2-walk-south-east.png",
+        "south": "assets/battle/new-troops/elite2-walk-south.png",
+        "south-west": "assets/battle/new-troops/elite2-walk-south-west.png",
+        "west": "assets/battle/new-troops/elite2-walk-west.png",
+        "north-west": "assets/battle/new-troops/elite2-walk-north-west.png"
+      }
+    }
+  }
+}
