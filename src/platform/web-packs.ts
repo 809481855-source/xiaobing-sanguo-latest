@@ -20,6 +20,14 @@ export function unpackWebPack(data: ArrayBuffer) {
   return items;
 }
 
+/** Public H5 packs are content-addressed, so the CDN branch cache cannot return a different version. */
+export function publicPackMirror(location: Pick<Location, 'hostname' | 'pathname'> | null, index: PackIndex) {
+  if (location?.hostname !== '809481855-source.github.io' ||
+      !location.pathname.startsWith('/xiaobing-sanguo-latest/') ||
+      !Object.values(index).every(file => /^battle-assets-[a-f0-9]{16}\.bin$/.test(file))) return undefined;
+  return 'https://cdn.jsdelivr.net/gh/809481855-source/xiaobing-sanguo-latest@gh-pages/';
+}
+
 /** Prefer the origin on a warm cache; cancel the slower route as soon as one succeeds. */
 export async function raceWebAsset<T>(file: string, read: (url: string, signal: AbortSignal) => Promise<T>,
   timeoutMs: number, mirror?: string, mirrorDelayMs = MIRROR_DELAY_MS): Promise<T> {

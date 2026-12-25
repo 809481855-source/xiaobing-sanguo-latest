@@ -5,7 +5,7 @@ import type { ImageLoader } from '../battle/image-loader.ts';
 const STARTUP_RESOURCES = RUNTIME_RESOURCES.filter(item => item.group !== 'battle-backgrounds' && item.group !== 'story');
 
 type StartupOptions = { prepareFirstMap?: () => Promise<void>; prioritizeEntry?: boolean; parallel?: number;
-  retry?: (error: unknown, attempt: number) => void; retryDelay?: (attempt: number) => Promise<void> };
+  retry?: (error: unknown, attempt: number) => void; retryDelay?: (attempt: number) => Promise<void>; excludeAudio?: boolean };
 
 /** Load only the login artwork before exposing Web entry. */
 export async function preloadWebEntry(loadImage: ImageLoader, progress: (done: number, total: number) => void) {
@@ -26,6 +26,18 @@ export function createBattlePreloader(start: () => Promise<void>) {
   };
 }
 
+/** Start optional web audio independently so a slow sound download cannot block gameplay. */
+export async function preloadWebAudio(loadAudio: (path: string) => Promise<void>) {
+  const audio = RUNTIME_RESOURCES.filter(item => item.group === 'audio');
+  await Promise.allSettled(audio.map(async item => {
+    try { await loadAudio(item.path); }
+    catch (error) {
+      console.warn('?????????????', item.path, error);
+      await loadAudio(item.path);
+    }
+  }));
+}
+
 /** Retry failed work without discarding completed resources. */
 export async function retryStartup<T>(task: () => Promise<T>, onRetry: (error: unknown, attempt: number) => void,
   delay: (attempt: number) => Promise<void> = attempt => new Promise(resolve => setTimeout(resolve, Math.min(1000 * 2 ** Math.min(attempt - 1, 4), 15000)))): Promise<T> {
@@ -39,8 +51,8 @@ type StartupTask = { stage: 'login' | 'battle' | 'map'; load: () => Promise<unkn
 /** Wait for shared runtime assets and, when supplied, a prepared first map. Story assets are scoped to mode entry. */
 export async function preloadRuntime(loadImage: ImageLoader, loadAudio: (path: string) => Promise<void>,
   progress: (done: number, total: number, waitingFor: StartupTask['stage'] | undefined) => void,
-  { prepareFirstMap, prioritizeEntry, parallel = 4, retry, retryDelay }: StartupOptions = {}) {
-  const items: StartupTask[] = STARTUP_RESOURCES.map(item => ({
+  { prepareFirstMap, prioritizeEntry, parallel = 4, retry, retryDelay, excludeAudio = false }: StartupOptions = {}) {
+  const items: StartupTask[] = STARTUP_RESOURCES.filter(item => !excludeAudio || item.group !== 'audio').map(item => ({
     stage: item.group === 'login' ? 'login' : 'battle',
     load: () => item.mime.startsWith('image/') ? loadImage(item.path) : loadAudio(item.path),
   }));

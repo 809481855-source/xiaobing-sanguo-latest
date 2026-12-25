@@ -1,7 +1,7 @@
 import { BATTLE_BACKGROUNDS } from '../battle/background-catalog.ts';
 import { audioBank, audioPath } from '../resources.ts';
 import { readGameWav } from './game-wav.ts';
-import { createWebPackLoader, raceWebAsset } from './web-packs.ts';
+import { createWebPackLoader, publicPackMirror, raceWebAsset } from './web-packs.ts';
 ﻿import variants from '../../web/optimized/manifest.json' with { type: 'json' };
 
 function readImage(path: string, lowPriority = false, signal?: AbortSignal): Promise<HTMLImageElement> {
@@ -38,7 +38,8 @@ export function webResources(doc: Document) {
     node => [node.dataset.battleResource!, node] as const));
   const packed = doc.querySelector('#startup-asset-packs')?.textContent;
   const mirror = doc.querySelector<HTMLMetaElement>('meta[name="battle-assets-mirror"]')?.content;
-  const loadPacked = createWebPackLoader(packed ? JSON.parse(packed) : {}, { mirror });
+  const packIndex = packed ? JSON.parse(packed) : {};
+  const loadPacked = createWebPackLoader(packIndex, { mirror: mirror ?? publicPackMirror(doc.location, packIndex) });
   return {
     offline: embedded.size !== 0,
     async loadAudio(path: string, prepare: (path: string, pcm: DataView) => void) {
@@ -63,7 +64,7 @@ export function webResources(doc: Document) {
         }
         pcm ??= await raceWebAsset(path, read, 12_000, mirror);
         prepare(path, pcm);
-      } catch { /* An optional sound cannot prevent the game from starting. */ }
+      } catch (error) { console.warn(`Audio load failed: ${path}`, error); throw error; }
     },
     async loadImage(path: string): Promise<HTMLImageElement> {
       if (embedded.size) {
@@ -85,10 +86,10 @@ export function webResources(doc: Document) {
       }
       const variant = (variants as Partial<Record<string, { file: string }>>)[path];
       if (variant) {
-        try { return await readImage(`optimized/${variant.file}`, lowPriority); }
+        try { return await raceWebAsset(`optimized/${variant.file}`, (url, signal) => readImage(url, lowPriority, signal), 22_000, mirror); }
         catch { /* Older WebViews or a missing variant can use the original PNG. */ }
       }
-      return readImage(path, lowPriority);
+      return raceWebAsset(path, (url, signal) => readImage(url, lowPriority, signal), 22_000, mirror);
     },
   };
 }
