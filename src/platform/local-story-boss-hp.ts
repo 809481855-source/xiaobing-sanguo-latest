@@ -6,6 +6,7 @@ const FIELDS = [
   ['scientistFirst', '第一关 · 科学怪人（第一形态）'],
   ['scientistSecond', '第一关 · 科学怪人（第二形态）'],
   ['brawler', '第二关 · 狂拳怪人'],
+  ['demonLubu', '第三关 · 魔化吕布'],
 ] as const satisfies readonly (readonly [StoryBossHpKey, string])[];
 
 /** Deliberately unavailable in hosted builds and the WeChat runtime. */

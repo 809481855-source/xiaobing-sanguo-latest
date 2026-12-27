@@ -2,7 +2,7 @@
 import test from 'node:test';
 import { ChallengeCombat } from '../src/challenge/combat.ts';
 import { ChallengeState } from '../src/challenge/state.ts';
-import { StoryCombat, LAB_EPISODE } from '../src/story/episode.ts';
+import { StoryCombat, LAB_EPISODE, BRAWLER_EPISODE, DEMON_LUBU_EPISODE } from '../src/story/episode.ts';
 import { troopVisuallyWalking } from '../src/battle/combat/troop-presentation.ts';
 import { damageAfterDefense } from '../src/battle/combat/damage.ts';
 import { drawAirdropBalloon } from '../src/battle/challenge-airdrop-fx.ts';
@@ -46,12 +46,22 @@ test('airdrop movement and landing pop use paused combat time', () => {
   assert.ok(target.y > before[1]);
 });
 
-test('story waves retain their original entrance, not the challenge airdrop', () => {
-  const combat = new StoryCombat([], () => .5, false, LAB_EPISODE, []);
-  stepTo(combat, 2);
-  const enemy = combat.soldiers.find(u => u.team === 'enemy' && u.entry);
-  assert.ok(enemy);
-  assert.equal(enemy.entry?.airdrop, undefined);
+test('chapter-three soldiers descend by balloon; earlier story entrances remain unchanged', () => {
+  for (const episode of [LAB_EPISODE, BRAWLER_EPISODE, DEMON_LUBU_EPISODE]) {
+    const combat = new StoryCombat([], () => .5, false, episode, []);
+    stepTo(combat, 2);
+    const enemies = combat.soldiers.filter(u => u.team === 'enemy' && u.entry);
+    assert.ok(enemies.length > 0, episode.id);
+    assert.ok(enemies.every(u => !!u.entry?.airdrop === (episode.id === 'demon-lubu')), episode.id);
+    if (episode.id !== 'demon-lubu') continue;
+    const ground = enemies.find(u => !u.airborne)!;
+    assert.ok(ground);
+    assert.equal(troopVisuallyWalking(ground, combat.elapsed), false);
+    const landing = ground.entry!.airdrop!;
+    stepTo(combat, landing.startedAt + landing.duration);
+    assert.equal(ground.entry, undefined);
+    assert.ok(ground.airdropLandedAt !== undefined);
+  }
 });
 
 test('only ground airdrop soldiers draw a balloon, then a short pop after landing', () => {

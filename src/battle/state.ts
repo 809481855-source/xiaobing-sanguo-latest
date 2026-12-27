@@ -1,3 +1,4 @@
+import { trailingTroopHp } from './combat/damage.ts';
 import { heroCueLife } from './combat/hero-projectile.ts';
 import { COIN_TIME, CART_DEBRIS_TIME, COMBAT_STEP, MUZZLE_SMOKE_TIME, SHELL_IMPACT_TIME, TROOP_FALL_TIME } from './combat/config.ts';
 import { FIELD_ORDERS, ORDER_VOLLEY } from './combat/level.ts';
@@ -88,7 +89,9 @@ export class BattleState {
     if (this.phase === 'running') return true;
     if (!this.combat.result) return false;
     const now = this.debrisTime;
-    return (this.combat.projectiles.length > 0 && now < this.elapsed + PROJECTILE_FADE_TIME) ||
+    return Object.values(this.combat.carts).some(cart => trailingTroopHp(cart, now) > cart.hp) ||
+      this.combat.soldiers.some(unit => trailingTroopHp(unit, now) > unit.hp) ||
+      (this.combat.projectiles.length > 0 && now < this.elapsed + PROJECTILE_FADE_TIME) ||
       Object.values(this.combat.carts).some(cart => cart.debris.some(part => now < part.at + CART_DEBRIS_TIME) ||
         (cart.cannon?.flash !== undefined && now < cart.cannon.flash.at + MUZZLE_SMOKE_TIME)) ||
       Object.values(this.combat.commanders ?? {}).some(commander => {

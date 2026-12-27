@@ -1,5 +1,6 @@
 import type { LordPortrait, Team } from './catalog.ts';
 import type { Cannon, Pos } from './combat/model.ts';
+import { ATTACK_DIRECTIONS, facingToward } from './directional-actor.ts';
 import type { Phase } from './layout.ts';
 
 type CombatAngle = 'left' | 'center' | 'right';
@@ -29,6 +30,21 @@ export function lordRestSprite(team: Team, phase: Phase): LordPortrait {
 function ease(value: number) {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);
+}
+
+/** Art only. The shot's snapshot keeps the direction stable until recovery ends. */
+export function lordAttackFrame(anchor: Pos, phase: Phase, cannon: Cannon | undefined, aimTarget: Pos | undefined, time: number) {
+  if (!lordInCombat(phase) || !cannon) return;
+  const age = cannon.flash ? time - cannon.flash.at : Infinity;
+  const afterShot = age >= 0 && age < HOLD_AFTER_SHOT + RETURN_TIME && cannon.shotTarget !== undefined;
+  const aim = cannon.aim;
+  const target = afterShot ? cannon.shotTarget : aim ? aimTarget : undefined;
+  const direction = facingToward(anchor, target);
+  if (direction === 'idle') return;
+  const row = ATTACK_DIRECTIONS.indexOf(direction);
+  const column = afterShot ? age < HOLD_AFTER_SHOT ? 2 : 3
+    : aim && time >= aim.fireAt - Math.min(STEP_IN, cannon.stats.windup) ? 1 : 0;
+  return { row, column };
 }
 
 /** Only the presentation changes: neither the cart nor any weapon/hitbox moves with the portrait. */

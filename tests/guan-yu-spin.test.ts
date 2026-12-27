@@ -56,3 +56,29 @@ test('Guan ultimate damages heroes and both story bosses without knockup while o
     assert.equal(!!impacts.find(hit=>hit.targetId===unit.id)?.tornado,unit.id==='soldier');
   }
 });
+
+
+test('Guan spin hits each enemy every 0.25s, without changing movement speed or contact damage', () => {
+  assert.equal(GUAN_SPIN.hitInterval, .25);
+  assert.equal(GUAN_SPIN.speed, 210); assert.equal(GUAN_SPIN.returnSpeed, 360);
+  assert.equal(GUAN_SPIN.duration, 6); assert.equal(GUAN_SPIN.damage, 50);
+  const board=new BattleRoster({soldiers:[
+    {id:'guan',hero:'hero-guan-yu',troop:'guard',x:360,y:800,team:'ally'},
+    {id:'enemy',hero:'hero-cao-cao',troop:'guard',x:360,y:800,team:'enemy',maxHp:10000},
+    {id:'friend',troop:'guard',x:360,y:800,team:'ally',maxHp:10000},
+  ],carts:{ally:{...formation.carts.ally,cannon:undefined}}},()=>.5);
+  const hero=board.teams.ally[0], enemy=board.teams.enemy[0], spin=makeGuanSpin(hero,1);
+  enemy.radius=2000; // Keep the target continuously in contact while the hero roams.
+  const times:number[]=[];
+  for(let tick=61;tick<=420;tick++) {
+    const result=updateGuanSpin(board,hero,spin,tick/60,ARENA);
+    for(const hit of result.damage) {
+      assert.equal(hit.target,enemy); assert.equal(hit.amount,50);
+      assert.equal(hit.knockup,undefined); assert.equal(hit.knockback,undefined);
+      times.push(spin.hitAt.get(enemy.id)!);
+    }
+  }
+  assert.equal(times.length,24,'six seconds of continuous contact at four hits/second');
+  for(let i=1;i<times.length;i++) assert.ok(Math.abs(times[i]-times[i-1]-.25)<1e-7);
+  assert.equal(updateGuanSpin(board,hero,spin,7.1,ARENA).damage.length,0,'return never attacks');
+});

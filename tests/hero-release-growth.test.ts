@@ -1,8 +1,9 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawCaoWave } from '../src/battle/cao-ultimate-fx.ts';
+import { drawCaoWave, drawCaoCharge, caoChargeTip, caoWindupColumn, caoUltimateMaskAlpha } from '../src/battle/cao-ultimate-fx.ts';
 import { drawGuanYuFlight } from '../src/battle/guan-yu-normal-fx.ts';
-import { CAO_ULTIMATE } from '../src/battle/combat/cao-cao-ultimate.ts';
+import { ATTACK_DIRECTIONS } from '../src/battle/directional-actor.ts';
+import { CAO_ULTIMATE, caoWeaponSocket } from '../src/battle/combat/cao-cao-ultimate.ts';
 
 function capture() {
   const draws: number[][] = [], translations: number[][] = [];
@@ -36,4 +37,37 @@ for (const stage of ['small','big'] as const) test(`Guan ${stage} flight grows f
   }
   assert.ok(sizes[0]<sizes[1] && sizes[1]<sizes[2]);
   assert.equal(sizes[2],sizes[3]);
+});
+
+
+test('Cao compact charge is pinned to each windup sword and only moves to the release socket with pose 2', () => {
+  const foot={x:360,y:900}, art={} as CanvasImageSource;
+  assert.equal(caoWindupColumn(.13),0); assert.equal(caoWindupColumn(.14),1);
+  assert.equal(caoWindupColumn(.77),1); assert.equal(caoWindupColumn(.78),2);
+  for(const facing of ATTACK_DIRECTIONS) {
+    const aim={facing,dirX:1,dirY:0};
+    const {ctx,draws,translations}=capture(); drawCaoCharge(ctx,art,foot,aim,.5/CAO_ULTIMATE.charge);
+    const tip=caoChargeTip(foot,facing,.5);
+    assert.deepEqual(translations[0],[tip.x,tip.y]);
+    assert.ok(draws[0][6]>=18 && draws[0][6]<=30, 'glint stays compact');
+    assert.deepEqual(caoChargeTip(foot,facing,.8),caoWeaponSocket(foot,facing,true));
+  }
+});
+test('Cao-only mask fades with battle time, freezes while paused and clears on settlement', () => {
+  const key={}; assert.equal(caoUltimateMaskAlpha(key,10,[10],false),0);
+  const mid=caoUltimateMaskAlpha(key,10.1,[10],false); assert.ok(mid>0 && mid<.6);
+  assert.equal(caoUltimateMaskAlpha(key,10.1,[10],false),mid);
+  assert.equal(caoUltimateMaskAlpha(key,10.2,[10],false),.6);
+  assert.equal(caoUltimateMaskAlpha(key,10.3,[],true),.6);
+  const fading=caoUltimateMaskAlpha(key,10.4,[],false); assert.ok(fading>0 && fading<.6);
+  assert.equal(caoUltimateMaskAlpha(key,10.6,[],false),0);
+  assert.equal(caoUltimateMaskAlpha(key,11,[11],false,true),0);
+});
+test('growing blade never trails behind the release socket during its initial expansion', () => {
+  const wave={origin:{x:400,y:600},dirX:1,dirY:0,facing:'east' as const,startedAt:10,sourceHeroId:'cao'};
+  for(const age of [0,.016,.04,.08,.12,.18]) {
+    const {ctx,draws,translations}=capture();drawCaoWave(ctx,{} as CanvasImageSource,wave,10+age);
+    const tail=translations[0][0]+translations[1][0]+draws[0][4];
+    assert.ok(tail>=wave.origin.x-1e-8, `tail behind weapon at ${age}`);
+  }
 });

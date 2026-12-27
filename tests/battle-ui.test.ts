@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { HERO_NAMES, HUD_DIGITS, HUD_SPRITES } from '../src/battle/art.ts';
 import type { Art } from '../src/battle/art.ts';
-import { damageNumberStyle, drawCartHealth, drawDamageNumber, drawTroopHealth } from '../src/battle/battle-ui.ts';
+import { damageNumberStyle, drawCartHealth, drawDamageNumber, drawGeneralHealth, drawTroopHealth } from '../src/battle/battle-ui.ts';
 import { COMBAT_STEP, HP_LOSS_DRAIN, HP_LOSS_HOLD } from '../src/battle/combat/config.ts';
 import { applyDamage, trailingTroopHp } from '../src/battle/combat/damage.ts';
 import type { Impact } from '../src/battle/combat/model.ts';
@@ -136,7 +136,7 @@ test('damage glyphs and critical icons stay inside the viewport on all four edge
   }
 });
 
-test('hits retain real damage and refresh the white loss bar from its current length', () => {
+test('hits show only the latest real damage as a white segment', () => {
   const { draw, art, ctx } = recorder();
   const sim = new CombatSimulation({ carts: BATTLE_FORMATION.carts, soldiers: [{ id: 'unit', troop: 'guard', team: 'enemy', x: 200, y: 800, maxHp: 100 }] });
   const [unit] = sim.soldiers;
@@ -147,16 +147,20 @@ test('hits retain real damage and refresh the white loss bar from its current le
   assert.equal(unit.hp, 80);
   assert.ok(!sim.impacts[0].critical);
   drawTroopHealth(ctx, art, unit, 200, 740, 1);
-  assert.deepEqual(draw.map(({ key }) => key), ['troop-hp-base', 'troop-hp-loss', 'troop-hp-enemy']);
+  assert.deepEqual(draw.map(({ key }) => key), ['troop-hp-base', 'troop-hp-enemy', 'troop-hp-loss']);
   assert.deepEqual(draw[0].args.slice(4), [177, 740, 46, 12]);
-  assert.deepEqual(draw[1].args.slice(4), [179, 742, 42, 8]);
+  assert.ok(Math.abs(draw[2].args[4] - (179 + 42 * .8)) < 1e-8);
+  assert.ok(Math.abs(draw[2].args[6] - 42 * .2) < 1e-8);
   const next = 1 + HP_LOSS_HOLD + HP_LOSS_DRAIN / 2;
   assert.ok(Math.abs(trailingTroopHp(unit, next) - 90) < 1e-9);
   hit(next, 'jade');
   assert.equal(unit.hp, 60);
   assert.equal(sim.impacts[1].damage, 20);
   assert.equal(sim.impacts[1].critical, true);
-  assert.ok(Math.abs(trailingTroopHp(unit, next) - 90) < 1e-9);
+  assert.equal(trailingTroopHp(unit, next), 80);
+  draw.length = 0;
+  drawTroopHealth(ctx, art, unit, 200, 740, next);
+  assert.ok(Math.abs(draw[2].args[6] - 42 * .2) < 1e-8);
   draw.length = 0;
   drawTroopHealth(ctx, art, unit, 200, 740, next + 1);
   assert.deepEqual(draw.map(({ key }) => key), ['troop-hp-base', 'troop-hp-enemy']);
@@ -176,8 +180,8 @@ test('only elite enemies use the independent 92-unit health bar for both live HP
   drawTroopHealth(ctx, art, ally, 200, 740, 1);
   assert.deepEqual(draw.map(({ key, args }) => [key, args.slice(4)]), [
     ['troop-hp-base', [154, 740, 92, 12]],
-    ['troop-hp-loss', [156, 742, 88, 8]],
     ['troop-hp-enemy', [156, 742, 44, 8]],
+    ['troop-hp-loss', [200, 742, 44, 8]],
     ['troop-hp-base', [177, 740, 46, 12]],
     ['troop-hp-ally', [179, 742, 42, 8]],
   ]);
@@ -349,4 +353,47 @@ test('hero team marker uses distinct shapes and colours without changing names',
   drawHeroTeamMarker(ctx, 'enemy', 10, 10);
   assert.deepEqual(shapes, ['circle', 'diamond']);
   assert.deepEqual(colours, ['#8ee8ff', '#ff9575']);
+});
+
+test('heroes and carts show only the actual latest hit, including lethal damage', () => {
+  const sim = new CombatSimulation({ carts: BATTLE_FORMATION.carts, soldiers: [
+    { id: 'hero', troop: 'guard', team: 'ally', hero: 'hero-guan-yu', x: 200, y: 800, maxHp: 100 },
+  ] });
+  const hero = sim.soldiers[0], cart = sim.carts.enemy;
+  const hit = (target: typeof hero | typeof cart, amount: number, time: number) => applyDamage([
+    { target, amount, team: target.team === 'ally' ? 'enemy' : 'ally', kind: 'melee' },
+  ], sim.impacts, sim.deaths, sim.shellMisses, time, () => .5);
+  hero.hp = 100; hero.maxHp = 100; hit(hero, 20, 1); hit(hero, 500, 1.1);
+  assert.equal(hero.hp, 0); assert.equal(trailingTroopHp(hero, 1.1), 80);
+  const { draw, art, ctx } = recorder();
+  drawGeneralHealth(ctx, art, 'ally', 200, 100, hero.hp, hero.maxHp, trailingTroopHp(hero, 1.1));
+  let loss = draw.find(x => x.key === 'troop-hp-loss')!;
+  assert.ok(Math.abs(loss.args[6] - 66 * .8) < 1e-8);
+  draw.length = 0;
+  cart.hp = 100; cart.maxHp = 100; hit(cart, 25, 1);
+  drawCartHealth(ctx, art, 'enemy', { x: 0, y: 0, w: 214, h: 18 }, cart.hp, cart.maxHp, 'enemy', trailingTroopHp(cart, 1));
+  loss = draw.find(x => x.key === 'troop-hp-loss')!;
+  assert.ok(Math.abs(loss.args[6] - 210 * .25) < 1e-8);
+  hit(cart, 500, 1.1);
+  assert.equal(cart.hp, 0); assert.equal(trailingTroopHp(cart, 1.1), 75);
+  assert.equal(trailingTroopHp(cart, 1.1 + HP_LOSS_HOLD + HP_LOSS_DRAIN + .01), 0);
+});
+
+test('field retains fatal white bars for a hero and a recruit after the hit', () => {
+  const state = new BattleState(BATTLE_FORMATION); state.action('start');
+  state.combat = new CombatSimulation({ carts: BATTLE_FORMATION.carts, soldiers: [
+    { id: 'hero', troop: 'guard', team: 'ally', hero: 'hero-guan-yu', x: 220, y: 800, maxHp: 100 },
+    { id: 'troop', troop: 'guard', team: 'enemy', x: 450, y: 800, maxHp: 100 },
+  ] });
+  const [hero, troop] = state.combat.soldiers;
+  applyDamage([hero, troop].map(target => ({ target, amount: 10000, team: target.team === 'ally' ? 'enemy' as const : 'ally' as const, kind: 'melee' as const })),
+    state.combat.impacts, state.combat.deaths, state.combat.shellMisses, state.debrisTime, () => .5);
+  const { draw, art, ctx } = recorder(), view = { width: 360, height: 800, dpr: 1 };
+  drawField(ctx, art, state, battleLayout(view), view);
+  assert.equal(draw.filter(x => x.key === 'troop-hp-loss').length, 2);
+  state.combat.result = 'won'; state.phase = 'won'; state.advance(.4); draw.length = 0;
+  drawField(ctx, art, state, battleLayout(view), view);
+  assert.equal(draw.filter(x => x.key === 'troop-hp-loss').length, 2, 'death bars survive hidden bodies and battle settlement');
+  state.advance(.2); draw.length = 0; drawField(ctx, art, state, battleLayout(view), view);
+  assert.equal(draw.filter(x => x.key === 'troop-hp-loss').length, 0);
 });

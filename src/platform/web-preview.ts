@@ -39,6 +39,19 @@ export function previewPauseControlStyle(rect: Rect) {
   return { left: x.start, top: y.start, width: x.length, height: y.length };
 }
 
+/** Enlarge the collection back button on short displays, stopping above the
+ * first hero card so a larger touch target never steals card interactions. */
+export function previewHeroBackControlStyle(rect: Rect, firstCardTop: number) {
+  const x = previewPauseControlStyle(rect);
+  const center = 100 * (rect.y + rect.h / 2) / PREVIEW_VIEW.height;
+  const height = 100 * rect.h / PREVIEW_VIEW.height;
+  const boundary = 100 * firstCardTop / PREVIEW_VIEW.height;
+  const inset = 'min(6px, 50%)';
+  const length = `min(max(44px, ${height}%), max(0px, calc(${boundary}% - 12px)))`;
+  const top = `clamp(${inset}, calc(${center}% - max(22px, ${height / 2}%)), max(${inset}, calc(${boundary}% - 6px - ${length})))`;
+  return { ...x, top, height: length };
+}
+
 export function setupWebPreview(resizeBattle: (dpr: number) => void) {
   const viewport = document.querySelector<HTMLElement>('#preview-viewport')!;
   const frame = document.querySelector<HTMLElement>('#preview-frame')!;

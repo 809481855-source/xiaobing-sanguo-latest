@@ -18,6 +18,13 @@ type EliteBody = typeof ELITE_BODY_IMAGES[number][0];
 type EliteAttack = typeof ELITE_ATTACK_SOURCES[number][0];
 export type Art = Partial<Record<Sprite, CanvasImageSource>> & {
   storyBodies?: Partial<Record<1 | 2, CanvasImageSource>>;
+  demonLubu?: Partial<Record<keyof typeof import('../story/demon-lubu-assets.ts').DEMON_LUBU_ART, CanvasImageSource>>;
+  storyZombies?: Partial<Record<'researcher' | 'technician', CanvasImageSource>>;
+  storyZombieWalks?: Partial<Record<'researcher' | 'technician', CanvasImageSource>>;
+  storyBrawlerMinions?: Partial<Record<'boxer' | 'guard', CanvasImageSource>>;
+  storyBrawlerMinionWalks?: Partial<Record<'boxer' | 'guard', CanvasImageSource>>;
+  storyDemonMinions?: Partial<Record<'shield' | 'halberd', CanvasImageSource>>;
+  storyDemonMinionWalks?: Partial<Record<'shield' | 'halberd', CanvasImageSource>>;
   brawlerStills?: CanvasImageSource;
   brawlerPunch?: CanvasImageSource;
   brawlerPunchFx?: CanvasImageSource;
@@ -34,7 +41,7 @@ export type Art = Partial<Record<Sprite, CanvasImageSource>> & {
   scientistRift?: ScientistRiftArt;
   eliteEnemies?: Partial<Record<EliteBody, CanvasImageSource> & Record<EliteAttack, AtlasImage>>;
   heroSkills?: HeroSkillArt;
-  heroUltimates?: Partial<Record<'guanSpin' | 'guanBody' | 'ready' | 'charge' | 'cao' | 'zhuge' | 'zhou', CanvasImageSource>>;
+  heroUltimates?: Partial<Record<'guanSpin' | 'guanBody' | 'guanOuter' | 'ready' | 'charge' | 'cao' | 'zhuge' | 'zhugeBodyClear' | 'zhugeRings' | 'zhugeRingsAir' | 'zhou', CanvasImageSource>>;
   heroAttacks?: Partial<Record<HeroSprite, HeroAttackArt>>;
   troopAttacks?: Partial<Record<TroopSprite, AtlasImage>>;
   newRecruits?: Partial<Record<NewRecruitKind, AtlasImage>>;

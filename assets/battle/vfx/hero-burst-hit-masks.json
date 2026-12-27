@@ -28,7 +28,7 @@
     },
     "shadow": {
       "file": "hero-skill-enhanced.png",
-      "sha256": "47fdacc686db0af3609f4e30167e8dfbac0825b68a47403ca4d92c4d5795ea26",
+      "sha256": "431757526fc505076b31a4c84c1a9758e612a2feff700202631ee1e44ace87f1",
       "sourceFrame": "row:10,column:0",
       "widthFactor": 2.652871733651678,
       "heightFactor": 5.3893829156561575,
@@ -36,7 +36,7 @@
     },
     "flame": {
       "file": "hero-skill-enhanced.png",
-      "sha256": "47fdacc686db0af3609f4e30167e8dfbac0825b68a47403ca4d92c4d5795ea26",
+      "sha256": "431757526fc505076b31a4c84c1a9758e612a2feff700202631ee1e44ace87f1",
       "sourceFrame": "row:14,column:1",
       "widthFactor": 2.737850787132101,
       "heightFactor": 2.942474621156393,

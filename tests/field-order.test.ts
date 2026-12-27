@@ -8,7 +8,7 @@ import { drawField } from '../src/battle/field.ts';
 import { battleLayout } from '../src/battle/layout.ts';
 import { BattleState } from '../src/battle/state.ts';
 
-test('shadows stay on the ground and carts with lords sort with all units by rendered feet', () => {
+test('shadows and ordinary troops retain ground depth while heroes render above troops', () => {
   const state = new BattleState({ ...BATTLE_FORMATION, deploymentTime: 0, generalInterval: undefined, command: undefined, soldiers: [
     { id: 'back', team: 'enemy', troop: 'guard', x: 300, y: 300 },
     { id: 'front', team: 'ally', troop: 'lancer', x: 300, y: 430 },
@@ -36,7 +36,8 @@ test('shadows stay on the ground and carts with lords sort with all units by ren
   before('enemy-guard', 'cart-enemy-floor');
   before('cart-enemy-floor', `lord:${LORDS.enemy.x}`);
   before(`lord:${LORDS.enemy.x}`, 'hero-guan-yu');
-  before('hero-guan-yu', 'ally-lancer');
+  before('ally-lancer', 'hero-guan-yu');
+  before('ally-archer', 'hero-guan-yu');
   assert.ok(battleLayout(view).entryRenderY('ally', entry.y, entry.entry.startY, entry.entry.mergeY) > CART_BOUNDS.enemy.y + CART_BOUNDS.enemy.h);
   before('ally-lancer', 'ally-archer');
   before('ally-archer', 'cart-ally-chassis');
@@ -44,7 +45,7 @@ test('shadows stay on the ground and carts with lords sort with all units by ren
 });
 
 
-test('only the allied portrait shrinks; both shadows retain their size and foot anchors', () => {
+test('both portrait scales and shadow foot anchors survive the larger Lord art canvas', () => {
   const state = new BattleState(BATTLE_FORMATION);
   const view = { width: 720, height: 1600, dpr: 1 };
   const { sprite, shadow } = LORDS.ally;
@@ -72,14 +73,14 @@ test('only the allied portrait shrinks; both shadows retain their size and foot 
       const { x, y } = LORDS[team];
       const projection = draws[index * 3 + 1], portrait = draws[index * 3 + 2];
       const foot = y + LORDS[team].renderYOffset + Math.sin(time * CART_BOUNCE.bodyAngularSpeed) * CART_BOUNCE.bodyAmplitude;
-      const scale = height / SPRITES[sprite].h;
+      const scale = height / 202; // Original sprite height defines the existing world scale.
       const shadowScale = 149 / 201 * 1.3 * shadowFactor;
       const w = SPRITES[shadow].w * shadowScale, h = SPRITES[shadow].h * shadowScale;
       const expectedShadow = [x - w / 2, foot - h / 2, w, h];
       assert.ok(projection.rect.every((value, i) => Math.abs(value - expectedShadow[i]) < 1e-9));
       assert.deepEqual(portrait.translation, [x, foot]);
-      const portraitWidth = SPRITES[sprite].w * scale;
-      const expected = [-portraitWidth / 2, -height, portraitWidth, height];
+      const frame = LORD_PORTRAITS[sprite];
+      const expected = [-frame.footX * scale, -frame.footY * scale, frame.w * scale, frame.h * scale];
       assert.ok(portrait.rect.every((value, i) => Math.abs(value - expected[i]) < 1e-9));
     }
   }

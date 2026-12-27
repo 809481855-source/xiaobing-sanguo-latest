@@ -62,7 +62,7 @@ test('settings save only on commit and never become controls of deployment, batt
   assert.deepEqual(controls.map(control => control.action), ['start', 'back-modes']);
   game.act('start');
   assert.equal(phase, 'running');
-  assert.deepEqual(controls.map(control => control.action), ['pause', 'upgrade-lord', 'refresh-heroes']);
+  assert.deepEqual(controls.map(control => control.action), ['pause', 'upgrade-lord', 'refresh-heroes', 'toggle-auto-battle']);
   game.act('open-settings');
   game.setVolume('volume-effects', 0, true);
   assert.equal(audio.settings.effects.volume, 100);

@@ -35,7 +35,7 @@ function scene(episode: StoryEpisode, overrides?: StoryBossHpOverrides) {
 }
 
 test('story forms start at the configured real HP integers, with no ratio or percentage scaling', () => {
-  assert.deepEqual(STORY_BOSS_HP, { scientistFirst: 2200, scientistSecond: 3000, brawler: 5500 });
+  assert.deepEqual(STORY_BOSS_HP, { scientistFirst: 2200, scientistSecond: 3000, brawler: 5500, demonLubu: 8500 });
   const overrides = { scientistFirst: 827, scientistSecond: 1777, brawler: 2399 };
   for (const values of [undefined, overrides]) {
     const lab = scene(LAB_EPISODE, values).combat;
@@ -90,10 +90,11 @@ test('both bosses use a fixed 2.5× troop bar under progress, with the shared wh
     assert.equal(boss.hp, before - 137);
     assert.equal(trailingTroopHp(boss, at), before);
     const marks = drawHud();
-    assert.deepEqual(marks.map(call => call.key), ['troop-hp-base', 'troop-hp-loss', 'troop-hp-enemy']);
-    const [, loss, fill] = marks.map(call => call.args.slice(-4));
-    assert.deepEqual(loss.slice(2), [111 * layout.scale, 8 * layout.scale]);
-    assert.ok(Math.abs(fill[2] - loss[2] * (boss.hp / boss.maxHp)) < 1e-8);
+    assert.deepEqual(marks.map(call => call.key), ['troop-hp-base', 'troop-hp-enemy', 'troop-hp-loss']);
+    const [, fill, loss] = marks.map(call => call.args.slice(-4));
+    assert.ok(Math.abs(fill[2] - 111 * layout.scale * boss.hp / boss.maxHp) < 1e-8);
+    assert.ok(Math.abs(loss[2] - 111 * layout.scale * 137 / boss.maxHp) < 1e-8);
+    assert.ok(Math.abs(loss[0] - (fill[0] + fill[2])) < 1e-8);
     calls.length = 0;
     drawField(ctx, art, state, layout, view);
     assert.equal(troopBars().length, 0, 'no duplicate bar over the boss');
@@ -122,4 +123,22 @@ test('both bosses use a fixed 2.5× troop bar under progress, with the shared wh
     assert.equal(c.stage, 'rescue');
     assert.deepEqual(drawHud(), [], 'final defeat removes the bar for the rescue scene');
   }
+});
+
+test('the fatal boss hit remains visible during treatment and its white bar freezes on pause', () => {
+  const state = scene(BRAWLER_EPISODE), c = state.combat, boss = c.boss!;
+  const art = { hud: Object.fromEntries(Object.keys(HUD_SPRITES).map(key => [key, { key }])) } as unknown as Art;
+  const calls: { key: string; args: number[] }[] = [];
+  const ctx = new Proxy({ drawImage(image: { key: string }, ...args: number[]) { if (image.key) calls.push({ key: image.key, args }); },
+    createLinearGradient: () => ({ addColorStop() {} }) },
+    { get: (target, key) => key in target ? Reflect.get(target, key) : () => {} }) as unknown as CanvasRenderingContext2D;
+  applyDamage([{ target: boss, team: 'ally', kind: 'arrow', amount: boss.hp }], c.impacts, c.deaths, c.shellMisses, c.elapsed, () => .3);
+  state.advance(COMBAT_STEP);
+  assert.equal(c.stage, 'rescue');
+  const view = { width: 360, height: 800, dpr: 1 };
+  const loss = () => { calls.length = 0; drawChallengeHud(ctx, art, view, state); return calls.filter(c => c.key === 'troop-hp-loss').map(c => c.args); };
+  const before = loss(); assert.equal(before.length, 1);
+  assert.equal(state.action('pause'), true); state.advance(.25); assert.deepEqual(loss(), before);
+  assert.equal(state.action('resume'), true); state.advance(.2); assert.equal(loss().length, 1);
+  state.advance(.25); state.advance(.2); assert.equal(loss().length, 0);
 });

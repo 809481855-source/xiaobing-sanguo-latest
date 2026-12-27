@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import test from 'node:test';
 import { GENERAL_SLOTS } from '../src/battle/catalog.ts';
 import { drawField } from '../src/battle/field.ts';
@@ -37,7 +37,7 @@ function prepare(c:Versus|Challenge){
   stepTo(c,.75);
   const hero=c.soldiers.find(u=>u.hero==='hero-zhou-yu')!;
   assert(!c.actHeroUltimate(hero.id),'cannot cast while empty');
-  hero.heroUltimate!.hits=z.hitsToReady;return hero;
+  hero.heroUltimate!.cooldownReadyAt=c.elapsed;return hero;
 }
 function hp(c:Versus|Challenge,num:number){const f=foes[num];return c.soldiers.find(u=>u.x===f.x&&u.y===f.y)!.hp;}
 for(const mode of ['versus','challenge'] as const)test(`${mode}: Zhou shoots a locked point, deals one timed ground AoE, and does not damage the beam path`,()=>{

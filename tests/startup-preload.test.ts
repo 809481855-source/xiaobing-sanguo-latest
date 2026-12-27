@@ -124,7 +124,7 @@ test('web entry loads only login artwork and reports completion before battle me
   const loaded: string[] = [], progress: number[] = [];
   await preloadWebEntry(async path => { loaded.push(path); return {} as CanvasImageSource; }, done => progress.push(done));
   assert.deepEqual(loaded, [...LOGIN_IMAGES]);
-  assert.deepEqual(progress, [0, 1, 2]);
+  assert.deepEqual(progress, Array.from({ length: LOGIN_IMAGES.length + 1 }, (_, i) => i));
 });
 
 test('battle background preparation is single-flight and can recover after a failed attempt', async () => {
@@ -150,7 +150,7 @@ test('web startup drains in-flight workers before exposing a retryable failure',
   const gate = new Promise<void>(resolve => { release = resolve; });
   const startup = preloadRuntime(async path => {
     if (path.includes('mode-background')) throw Error('offline');
-    if (path.includes('login-psd')) await gate;
+    if (path.includes('login-screen')) await gate;
     return {} as CanvasImageSource;
   }, async () => {}, () => {}, { prioritizeEntry: true, parallel: 2 });
   void startup.catch(() => { settled = true; });

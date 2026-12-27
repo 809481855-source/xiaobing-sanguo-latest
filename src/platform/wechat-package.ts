@@ -8,7 +8,7 @@ export const WECHAT_ASSET_PACKAGES = [BATTLE_PACKAGE, ...BACKGROUND_PACKAGES, ST
 const backgroundPackages = new Map<string, string>(BATTLE_BACKGROUNDS.map(({ path }, i) => [path, BACKGROUND_PACKAGES[i]]));
 
 export const wechatAssetPackage = (source: string) => source.startsWith('assets/story/') ? STORY_PACKAGE : backgroundPackages.get(source) ??
-  (source.startsWith('assets/battle/') || source === 'assets/login/login-psd.jpg' || source === 'assets/login/mode-background.png' ? BATTLE_PACKAGE : undefined);
+  (source.startsWith('assets/battle/') || source.startsWith('assets/login/') ? BATTLE_PACKAGE : undefined);
 export const wechatAssetPath = (source: string) => {
   const name = wechatAssetPackage(source);
   // Variant paths use a real WebP extension; logical game paths remain unchanged.

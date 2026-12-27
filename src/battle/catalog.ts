@@ -19,18 +19,23 @@ export const GENERAL_SLOTS = TEAMS.flatMap(team => HERO_SLOT_RECTS[team].map((re
   x: rect.x + rect.w / 2, y: rect.y + rect.h / 2,
 })));
 export type Troop = typeof SOLDIERS[number];
-// Directional lord exports use a shared canvas; footX is measured on that canvas.
-const lordFrame = (name: string, footX: number) => ({ file: `characters/lord/${name}.png`, x: 0, y: 0, w: 200, h: 202, footX });
+// The larger canvas is only sword clearance; retain the old world body scale.
+export const LORD_SCALE_BASE = 202;
+export const LORD_FRAME = { w: 272, h: 254, footX: 136, footY: 222 } as const;
+export const LORD_ATTACK_ATLAS = 'lord-player-attacks';
+// The atlas uses half-resolution cells, drawn in the exact same logical rectangle as the portraits.
+export const LORD_ATTACK_CELL = { w: LORD_FRAME.w / 2, h: LORD_FRAME.h / 2 } as const;
+const lordFrame = (name: string) => ({ file: `characters/lord/${name}.png`, x: 0, y: 0, ...LORD_FRAME });
 export const LORD_PORTRAITS = {
-  'lord-player': lordFrame('lord-player', 100),
-  'lord-player-north': lordFrame('lord-player-north', 100),
-  'lord-player-north-east': lordFrame('lord-player-north-east', 101),
-  'lord-player-north-west': lordFrame('lord-player-north-west', 98),
-  'lord-player-east': lordFrame('lord-player-east', 103),
-  'lord-player-east-aim': lordFrame('lord-player-east-aim', 109),
-  'lord-player-west': lordFrame('lord-player-west', 98),
-  'lord-player-south-east': lordFrame('lord-player-south-east', 105),
-  'lord-player-south-west': lordFrame('lord-player-south-west', 95),
+  'lord-player': lordFrame('lord-player'),
+  'lord-player-north': lordFrame('lord-player-north'),
+  'lord-player-north-east': lordFrame('lord-player-north-east'),
+  'lord-player-north-west': lordFrame('lord-player-north-west'),
+  'lord-player-east': lordFrame('lord-player-east'),
+  'lord-player-east-aim': lordFrame('lord-player-east-aim'),
+  'lord-player-west': lordFrame('lord-player-west'),
+  'lord-player-south-east': lordFrame('lord-player-south-east'),
+  'lord-player-south-west': lordFrame('lord-player-south-west'),
 };
 export type LordPortrait = keyof typeof LORD_PORTRAITS;
 export const HERO_DIRECTION_FRAMES = guanYuAngles.frames;
@@ -38,6 +43,7 @@ export type HeroDirectionSprite = keyof typeof HERO_DIRECTION_FRAMES;
 export const SPRITES = {
   ...manifest.sprites,
   ...LORD_PORTRAITS,
+  [LORD_ATTACK_ATLAS]: { file: `characters/lord/${LORD_ATTACK_ATLAS}.png`, x: 0, y: 0, w: LORD_ATTACK_CELL.w * 4, h: LORD_ATTACK_CELL.h * 8 },
   ...HERO_DIRECTION_FRAMES,
   'hero-scientist': { file: '../story/scientist-portrait.png', x: 0, y: 0, w: 100, h: 160 },
   'hero-brawler': { file: '../story/brawler-portrait.png', x: 0, y: 0, w: 144, h: 160 },

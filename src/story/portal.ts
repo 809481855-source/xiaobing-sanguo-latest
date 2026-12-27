@@ -1,5 +1,6 @@
 import { drawModes, modeLayout } from '../app/modes.ts';
-import { button, fill, text } from '../battle/hud.ts';
+import { modeSceneFrame } from '../app/mode-stage.ts';
+import { button, fill, modal, text } from '../battle/hud.ts';
 import { NO_INSETS } from '../battle/layout.ts';
 import type { Control, Viewport } from '../battle/layout.ts';
 import type { StoryEpisode } from './episode.ts';
@@ -68,17 +69,17 @@ export function portalCamera(elapsed: number) {
 export function drawPortalScene(ctx: CanvasRenderingContext2D, view: Viewport, portal: PortalSession, background?: CanvasImageSource) {
   if (portal.revisits) {
     drawModes(ctx, view, background, modeLayout(view), 0);
-    ctx.save(); ctx.fillStyle = '#161323c4'; ctx.fillRect(0, 0, view.width, view.height); ctx.restore();
     const controls = portalControls(view, false, portal.revisits);
     const first = controls[0].rect, last = controls[controls.length - 1].rect;
-    fill(ctx, { x: first.x - 14, y: first.y - 49, w: first.w + 28, h: last.y + last.h - first.y + 63 }, 14, '#3c2929');
-    text(ctx, '选择穿越目的地', first.x + first.w / 2, first.y - 24, 19, '#fff1cb', true);
+    // Reuse the same light wood and parchment dialog used by settings and pause.
+    modal(ctx, view, { x: first.x - 14, y: first.y - 49, w: first.w + 28, h: last.y + last.h - first.y + 63 });
+    text(ctx, '选择穿越目的地', first.x + first.w / 2, first.y - 24, 19, '#603721', true);
     for (const control of controls) button(ctx, control);
     return;
   }
   const zoom = portal.failed ? 1 : portalCamera(portal.seconds);
-  const artworkScale = Math.max(view.width / 720, view.height / 1600);
-  const focusX = view.width / 2, focusY = (view.height - 1600 * artworkScale) / 2 + 835 * artworkScale;
+  const artwork = modeSceneFrame(view);
+  const focusX = view.width / 2, focusY = artwork.y + 835 * artwork.scale;
   ctx.save();
   ctx.translate(focusX, focusY); ctx.scale(zoom, zoom); ctx.translate(-focusX, -focusY);
   drawModes(ctx, view, background, modeLayout(view), Math.max(0, 1 - portal.seconds / .38));
@@ -98,8 +99,7 @@ export function drawPortal(ctx: CanvasRenderingContext2D, view: Viewport, portal
   const { episode, failed, seconds: t } = portal;
   const pose = portalPose(t);
   // Same crop/scale as drawModeBackground: coordinates below are artwork pixels.
-  const scale = Math.max(view.width / 720, view.height / 1600);
-  const x = (view.width - 900 * scale) / 2, y = (view.height - 1600 * scale) / 2;
+  const { x, y, scale } = modeSceneFrame(view);
   ctx.save();
   ctx.translate(x, y); ctx.scale(scale, scale);
   if (background && t >= .65 && !failed) {

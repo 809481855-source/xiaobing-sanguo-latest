@@ -62,7 +62,7 @@ test('troop health bars persist for one second after each hit, independently of 
   assert.deepEqual(recruitBars.map(({ key }) => key).sort(), ['troop-hp-ally', 'troop-hp-enemy']);
   assert.ok(recruitBars.every(({ args }) => args[5] < ally.y));
   assert.ok(painted.filter(({ key }) => key === 'troop-hp-loss').every(({ args }) => args[2] === 42));
-  assert.equal(painted.filter(({ key }) => key === 'troop-hp-loss').length, 2);
+  assert.equal(painted.filter(({ key }) => key === 'troop-hp-loss').length, 3, 'both recruits and the hit general show loss segments');
   assert.deepEqual(healthLabels, [], 'neither soldiers nor generals print health or ultimate progress labels');
   for (const { args } of painted.filter(({ key }) => key === 'troop-hp-base')) {
     const nearby = popups.find(({ x }) => Math.abs(x - args[4]) < 30);

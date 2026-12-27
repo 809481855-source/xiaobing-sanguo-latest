@@ -1,15 +1,23 @@
-﻿import assert from 'node:assert/strict';
+import { DEMON_LUBU_ART } from '../src/story/demon-lubu-assets.ts';
+import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import test from 'node:test';
 import { loadBattleArt } from '../src/battle/art.ts';
 import { BATTLE_BACKGROUNDS } from '../src/battle/background-catalog.ts';
-import { BRAWLER_ART, PORTAL_ART, STORY_TERRAIN } from '../src/story/assets.ts';
+import { BRAWLER_ART, BRAWLER_MINIONS, BRAWLER_MINION_WALKS, DEMON_MINIONS, DEMON_MINION_WALKS, PORTAL_ART, STORY_TERRAIN, STORY_ZOMBIES, STORY_ZOMBIE_WALKS } from '../src/story/assets.ts';
 import { wechatAssetPackage, wechatAssetPath, WECHAT_ASSET_PACKAGES } from '../src/platform/wechat-package.ts';
 import { LOGIN_IMAGES, RUNTIME_RESOURCES, audioBank, audioPath } from '../src/resources.ts';
 import nativeVariants from '../src/platform/wechat-image-variants.json' with { type: 'json' };
 import { copyRuntimeAssets, inspectAssets, packRuntimeAssets, projectRoot, pruneWebBuildArtifacts, validateWechatPackages } from '../tools/assets.mjs';
+
+const SCIENTIST_MINION_IMAGES = [
+  'assets/story/zombie-researcher-attacks.png',
+  'assets/story/zombie-technician-attacks.png',
+  'assets/story/zombie-researcher-walk.png',
+  'assets/story/zombie-technician-walk.png',
+] as const;
 
 test('battle images, login images and all audio are shipped with matching MIME types', async () => {
   const loaded: string[] = [];
@@ -20,11 +28,23 @@ test('battle images, login images and all audio are shipped with matching MIME t
   const expected = new Map<string, string>([
     ...loaded.map(path => [path, path.endsWith('.webp') ? 'image/webp' : 'image/png'] as const),
     ...[...Object.values(PORTAL_ART), ...Object.values(BRAWLER_ART)].map(path => [path, path.endsWith('.webp') ? 'image/webp' : 'image/png'] as const),
+    ...SCIENTIST_MINION_IMAGES.map(path => [path, 'image/png'] as const),
+    ...[...Object.values(BRAWLER_MINIONS), ...Object.values(BRAWLER_MINION_WALKS)].map(path => [path, 'image/png'] as const),
+    ...[...Object.values(DEMON_MINIONS), ...Object.values(DEMON_MINION_WALKS)].map(path => [path, 'image/png'] as const),
+    ...Object.values(DEMON_LUBU_ART).map(path => [path, 'image/webp'] as const),
     ...Object.values(STORY_TERRAIN).map(path => [path, 'image/jpeg'] as const),
     ...BATTLE_BACKGROUNDS.map(({ path }) => [path, path.endsWith('.webp') ? 'image/webp' : 'image/jpeg'] as const),
-    ...LOGIN_IMAGES.map(path => [path, path.endsWith('.png') ? 'image/png' : 'image/jpeg'] as const),
+    ...LOGIN_IMAGES.map(path => [path, path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'image/jpeg'] as const),
     ...(Object.keys(audioBank) as (keyof typeof audioBank)[]).map(key => [audioPath(key), 'audio/wav'] as const),
   ]);
+  assert.deepEqual([...Object.values(STORY_ZOMBIES), ...Object.values(STORY_ZOMBIE_WALKS)], SCIENTIST_MINION_IMAGES);
+  for (const path of SCIENTIST_MINION_IMAGES) {
+    const entries = RUNTIME_RESOURCES.filter(entry => entry.path === path);
+    assert.equal(entries.length, 1, `${path} must be registered exactly once`);
+    assert.equal(entries[0].mime, 'image/png');
+    assert.equal(entries[0].group, 'story');
+    assert.equal(wechatAssetPackage(path), 'story-assets');
+  }
   const { runtime } = await inspectAssets();
   assert.deepEqual(new Map(runtime.map(({ path, mime }) => [path, mime])), expected);
   assert.ok(!expected.has('assets/battle/cart-ally.png'));

@@ -1,5 +1,5 @@
 import { airborneLift, aboveGround } from './airborne.ts';
-import { BRAWLER_BODY, brawlerPunchOrigin } from './brawler-punch.ts';
+import { BRAWLER_BODY, BRAWLER_BOSS_TROOP_DAMAGE, brawlerPunchOrigin } from './brawler-punch.ts';
 import { hitY } from './damage.ts';
 import { GENERAL_SCALE, HERO_BODY_HEIGHT } from '../hero-attack-atlas.ts';
 import type { CombatBoard, Damage, Direction, HeroSkillInterceptor, Pos, Soldier, Target } from './model.ts';
@@ -26,7 +26,8 @@ export function releaseBrawlerFist(unit: Soldier, target: Target, at: number, ai
   const travels = length > EPS && dx * aim.dirX + dy * aim.dirY >= 0;
   const direction = travels ? { dirX: dx / length, dirY: dy / length } : aim;
   // If the foe is already inside the extended fist, contact is immediate. Do not fly backwards through the actor.
-  return { origin: travels ? origin : contact, contact, aim: direction, targetId: target.id, team: unit.team, amount: unit.stats.damage,
+  return { origin: travels ? origin : contact, contact, aim: direction, targetId: target.id, team: unit.team, amount: boss && target.kind === 'soldier' && !target.hero
+      ? Math.max(unit.stats.damage, BRAWLER_BOSS_TROOP_DAMAGE) : unit.stats.damage,
     at, arrivesAt: travels ? at + BRAWLER_FIST_FLIGHT : at, boss };
 }
 

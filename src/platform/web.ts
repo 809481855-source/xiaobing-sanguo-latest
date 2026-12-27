@@ -3,7 +3,7 @@ import { STORY_SAVE_KEY } from '../story/episode.ts';
 import { BattleGame } from '../battle/game.ts';
 import { setupLocalStoryBossHp } from './local-story-boss-hp.ts';
 import { createWebAudio } from './web-audio.ts';
-import { PREVIEW_VIEW, previewControlStyle, previewPauseControlStyle, setupWebPreview } from './web-preview.ts';
+import { PREVIEW_VIEW, previewControlStyle, previewHeroBackControlStyle, previewPauseControlStyle, setupWebPreview } from './web-preview.ts';
 import { webResources } from './web-images.ts';
 import { createImageLoader } from '../battle/image-loader.ts';
 import { preloadWebAudio, preloadWebBackgroundImages, preloadWebEntry, retryStartup } from './startup-preload.ts';
@@ -34,11 +34,18 @@ async function start() {
     track.setAttribute('aria-valuenow', String(percent));
     overlay.dataset.progressAt = String(Date.now());
   };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sound = artOnly ? undefined : createWebAudio(undefined, { requireTrustedGesture: true });
   const input = <T>(event: Event, action: () => T) => sound ? sound.withGesture(event, action) : action();
+  const controlRects = new Map<string, { x: number; y: number; w: number; h: number }>();
+  const previewButton = (action: string) => {
+    const r = controlRects.get(action);
+    if (r) game.previewPress(r.x + r.w / 2, r.y + r.h / 2);
+  };
   const game = new BattleGame({
     surface: canvas, context, artOnly, progressiveArt: !artOnly, requireLoginArt: true, audio: sound?.audio,
     storyBossHp: storyBossHp?.current,
+    reduceMenuMotion: () => reducedMotion.matches,
     storySave: { load: () => window.localStorage.getItem(STORY_SAVE_KEY) === '1', unlock: () => window.localStorage.setItem(STORY_SAVE_KEY, '1') },
     heroSave: {
       load: () => JSON.parse(window.localStorage.getItem(HERO_COLLECTION_SAVE_KEY) ?? 'null'),
@@ -51,6 +58,8 @@ async function start() {
       const hasFocus = buttons.contains(document.activeElement) && document.activeElement?.matches(':focus-visible');
       root.dataset.phase = phase;
       storyBossHp?.showInMenu(phase === 'menu');
+      controlRects.clear();
+      for (const ctl of controls) controlRects.set(ctl.action, ctl.rect);
       const keys = controls.map(ctl => ctl.action).join(',');
       if (buttons.dataset.keys !== keys) {
         buttons.replaceChildren(...controls.map(ctl => {
@@ -66,6 +75,12 @@ async function start() {
           const button = document.createElement('button');
           button.type = 'button';
           button.dataset.action = ctl.action;
+          button.addEventListener('pointerdown', () => previewButton(ctl.action));
+          button.addEventListener('pointerup', () => game.releasePress(true));
+          for (const event of ['pointercancel', 'pointerleave', 'blur'])
+            button.addEventListener(event, () => game.releasePress());
+          button.addEventListener('keydown', event => { if (!event.repeat && (event.key === ' ' || event.key === 'Enter')) previewButton(ctl.action); });
+          button.addEventListener('keyup', event => { if (event.key === ' ' || event.key === 'Enter') game.releasePress(true); });
           button.addEventListener('click', event => input(event, () => game.act(ctl.action, event.isTrusted)));
           return button;
         }));
@@ -83,9 +98,12 @@ async function start() {
           if (control.textContent !== label) control.textContent = label;
           if (pressed !== undefined) control.setAttribute('aria-pressed', String(pressed));
         }
-        Object.assign(control.style, action === 'pause' ? previewPauseControlStyle(rect) : previewControlStyle(rect));
-        // The transparent overlay must accept the full rectangular 44px target.
-        control.style.borderRadius = action === 'pause' ? '0' : '';
+        const firstHeroCard = action === 'close-heroes' ? controls.find(item => item.action.startsWith('lineup:')) : undefined;
+        const hitStyle = action === 'pause' ? previewPauseControlStyle(rect) : firstHeroCard
+          ? previewHeroBackControlStyle(rect, firstHeroCard.rect.y) : previewControlStyle(rect);
+        Object.assign(control.style, hitStyle);
+        // Expanded targets accept the full rectangular touch area.
+        control.style.borderRadius = action === 'pause' || firstHeroCard ? '0' : '';
       });
     },
   });

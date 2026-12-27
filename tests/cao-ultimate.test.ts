@@ -36,7 +36,7 @@ function prepare(combat: Versus|Challenge) {
   for (const u of combat.soldiers) u.readyAt=Infinity;
   tick(combat,45);
   const caster=combat.soldiers.find(u=>u.hero==='hero-cao-cao')!;
-  caster.heroUltimate!.hits=CAO_ULTIMATE.hitsToReady;
+  caster.heroUltimate!.cooldownReadyAt=combat.elapsed;
   return caster;
 }
 function find(combat:Versus|Challenge,u: SoldierSpawn){return combat.soldiers.find(v=>v.x===u.x&&v.y===u.y)!;}
@@ -112,12 +112,13 @@ function maskCount(sim: Versus) {
   drawField(ctx,{heroUltimates:{cao:{} as CanvasImageSource}}, {combat:sim,phase:'running',elapsed:sim.elapsed,debrisTime:sim.elapsed,compactEffects:true},battleLayout(view),view);
   return count;
 }
-test('opaque compositing uses exactly one 60% mask on charge and overlapping waves; canceled and finished battles restore',()=>{
+test('Cao mask fades in to a single 60% layer, overlapping waves share it and finished battles restore',()=>{
   const sim=new Versus(), caster=prepare(sim);
   assert.equal(maskCount(sim),0);
-  assert(sim.actHeroUltimate(caster.id));assert.equal(maskCount(sim),1);
+  assert(sim.actHeroUltimate(caster.id));assert.equal(maskCount(sim),0);
+  tick(sim,12); assert.equal(maskCount(sim),1); // Gradually reaches 60% by 0.2s.
   // Multiple active instances share the same single mask.
-  tick(sim,57); const [wave]=sim.caoWaves; assert(wave);
+  tick(sim,45); const [wave]=sim.caoWaves; assert(wave);
   sim.caoWaves.push({...wave,hit:new Set()});
   assert.equal(maskCount(sim),1);
   sim.caoWaves.pop();assert.equal(maskCount(sim),1);

@@ -179,7 +179,7 @@ test('story clock holds the teleport and keeps the normal boss attack suspended 
   assert.equal(canAutoTarget(boss), false);
   assert.equal(state.action('resume'), true);
 
-  // An arrow fired before departure can still impact the translucent doctor and award coins.
+  // An arrow fired before departure can still impact the translucent doctor and may award coins.
   c.projectiles.push({ x: boss.x, y: hitY(boss), dirX: 0, dirY: -1, kind: 'arrow', team: 'ally',
     targetId: boss.id, damage: 7, speed: 600, launchedAt: cast.at });
   const hpBeforeArrow = boss.hp;
@@ -187,8 +187,9 @@ test('story clock holds the teleport and keeps the normal boss attack suspended 
   assert.ok(boss.hp < hpBeforeArrow);
   assert.equal(c.impacts.filter(hit => hit.targetId === boss.id && hit.kind === 'arrow' && hit.at === c.elapsed).length, 1);
   const coins = c.bossHitCoins.filter(drop => drop.at === c.elapsed).map(drop => drop.coins);
-  assert.equal(coins.length, 1);
-  assert.ok(coins[0] >= 1 && coins[0] <= 4);
+  assert.ok(coins.length === 1 || coins.length === 2);
+  assert.ok(coins[0] === 1 || coins[0] === 2);
+  if (coins.length === 2) assert.ok(coins[1] >= 10 && coins[1] <= 15);
 
   while (c.elapsed + 1e-8 < unlockAt) {
     assert.notEqual(recruit.targetId, boss.id);

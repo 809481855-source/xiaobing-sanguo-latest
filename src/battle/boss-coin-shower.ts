@@ -14,7 +14,7 @@ export function bossCoinGoldFlash(drops: readonly BossHitCoinDrop[] | undefined,
     const drop = drops[i];
     if (drop.burst?.bossId !== id) continue;
     const age = time - bossCoinVisualAt(drop);
-    if (age >= 0 && age < POP_TIME) return { tone: 'gold', opacity: .84 * (1 - age / POP_TIME) ** 1.2 };
+    if (age >= 0 && age < POP_TIME) return { tone: 'gold', opacity: .36 * (1 - age / POP_TIME) ** 1.2 };
   }
 }
 
@@ -27,11 +27,11 @@ function showerPaths(drop: BossHitCoinDrop) {
   const rotation = random() * Math.PI * 2;
   paths = Array.from({ length: drop.coins }, (_, i) => {
     const angle = rotation + i * 2.39996323 + random() * .28;
-    const radius = 36 + 130 * Math.sqrt((i + .5) / drop.coins) + random() * 18;
+    const radius = 165 + 125 * Math.sqrt((i + .5) / drop.coins) + random() * 18;
     return { x: Math.max(19, Math.min(DESIGN.width - 19, drop.x + Math.cos(angle) * radius)),
-      y: Math.min(DESIGN.height - 20, drop.y + Math.sin(angle) * radius * .38 + 13),
+      y: Math.min(DESIGN.height - 20, drop.y + Math.sin(angle) * radius * .48 + 13),
       delay: .035 + random() * .17, flight: .58 + random() * .29, rise: 46 + random() * 78,
-      size: 16 + random() * 12, spin: random() * Math.PI * 2, roll: (i % 2 ? -1 : 1) * (1.5 + random() * 2) };
+      size: 12 + random() * 7, spin: random() * Math.PI * 2, roll: (i % 2 ? -1 : 1) * (1.5 + random() * 2) };
   }).sort((a, b) => a.y - b.y);
   PATHS.set(drop, paths);
   return paths;
@@ -45,8 +45,8 @@ export function drawBossCoinShower(ctx: CanvasRenderingContext2D, image: CanvasI
     const local = age - coin.delay;
     if (local < 0) continue;
     const p = Math.min(1, local / coin.flight), travel = 1 - (1 - p) ** 2;
-    const x = drop.x + (coin.x - drop.x) * travel;
-    const groundY = drop.y + (coin.y - drop.y) * travel;
+    const x = drop.x + (coin.x - drop.x) * (.55 + .45 * travel);
+    const groundY = drop.y + (coin.y - drop.y) * (.55 + .45 * travel);
     const settle = Math.min(1, Math.max(0, (local - coin.flight) / .34));
     const height = startHeight * (1 - p) + 4 * coin.rise * p * (1 - p)
       + 12 * Math.abs(Math.sin(settle * 2 * Math.PI)) * (1 - settle);
@@ -63,7 +63,7 @@ export function drawBossCoinShower(ctx: CanvasRenderingContext2D, image: CanvasI
 
 export function drawBossCoinReward(ctx: CanvasRenderingContext2D, drop: BossHitCoinDrop, age: number) {
   if (!drop.burst || age < .125 || age >= 1.46) return;
-  const x = Math.max(73, Math.min(DESIGN.width - 73, drop.x + (drop.x < DESIGN.width * .56 ? 114 : -114)));
+  const x = Math.max(73, Math.min(DESIGN.width - 73, drop.x + (drop.x < DESIGN.width * .56 ? 220 : -220)));
   const rise = 1 - (1 - Math.min(1, age / .58)) ** 2;
   const y = drop.y - drop.burst.lift - 84 - 30 * rise;
   ctx.save();
@@ -76,11 +76,11 @@ export function drawBossCoinReward(ctx: CanvasRenderingContext2D, drop: BossHitC
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#41230b';
   ctx.lineWidth = 4;
-  ctx.font = 'bold 19px sans-serif';
+  ctx.font = 'bold 15px sans-serif';
   ctx.fillStyle = '#fff4c4';
   ctx.strokeText('暴金币', 0, -25);
   ctx.fillText('暴金币', 0, -25);
-  ctx.font = 'bold 38px sans-serif';
+  ctx.font = 'bold 25px sans-serif';
   ctx.fillStyle = '#ffda58';
   ctx.lineWidth = 6;
   ctx.strokeText(`+${drop.coins}`, 0, 0);

@@ -202,9 +202,9 @@ test('mode navigation gates actions and carries no challenge deployment into ver
   assert.deepEqual(controls.map(ctl => ctl.action), ['mode-versus', 'mode-challenge', 'mode-story', 'mode-heroes']);
   tap('mode-challenge');
   tap('start');
-  assert.deepEqual(controls.map(ctl => ctl.action), ['pause', 'upgrade-lord', 'refresh-heroes']);
+  assert.deepEqual(controls.map(ctl => ctl.action), ['pause', 'upgrade-lord', 'refresh-heroes', 'toggle-auto-battle']);
   game.act('slot-1');
-  assert.deepEqual(controls.map(ctl => ctl.action), ['pause', 'upgrade-lord', 'refresh-heroes']);
+  assert.deepEqual(controls.map(ctl => ctl.action), ['pause', 'upgrade-lord', 'refresh-heroes', 'toggle-auto-battle']);
   tap('refresh-heroes');
   tap('hero-card-1');
   game.setVisible(false);

@@ -90,6 +90,7 @@ test('one complete cast keeps base damage on an isolated enemy, with the origina
       for (const shot of shots()) if (shot.launchedAt === sim.elapsed) releases.add(shot);
     };
     const jade = hero === 'hero-guan-yu';
+    const cooldownDeadline = unit.heroUltimate?.cooldownReadyAt;
     recordReleases();
     sim.step();
     assert.ok(first.traveled! > 0);
@@ -105,7 +106,7 @@ test('one complete cast keeps base damage on an isolated enemy, with the origina
       assert.equal(hit.skillMark, 'jade-big');
       assert.equal(hit.damage, base.damage - followDamage);
       assert.equal(victim.maxHp - victim.hp, hit.damage);
-      assert.equal(unit.heroUltimate?.hits, 1);
+      assert.equal(unit.heroUltimate?.cooldownReadyAt, cooldownDeadline, 'first hit does not shorten CD');
       const contacts = () => sim.impacts.filter(item => item.team === team && item.targetId === victim.id && item.style === first.style);
       until(sim, () => { recordReleases(); return contacts().length >= 2; });
       assert.deepEqual(contacts().map(item => [item.targetId, item.skillMark, item.damage]), [
@@ -114,7 +115,7 @@ test('one complete cast keeps base damage on an isolated enemy, with the origina
       assert.equal(contacts()[1].kind, 'wave');
       assert.equal(contacts()[1].at, sim.elapsed);
       assert.ok(contacts()[1].at > hit.at);
-      assert.equal(unit.heroUltimate?.hits, 2);
+      assert.equal(unit.heroUltimate?.cooldownReadyAt, cooldownDeadline, 'second hit does not shorten CD');
     }
     assert.equal(victim.maxHp - victim.hp, base.damage);
     for (let i = 0; i < 170; i++) { sim.step(); recordReleases(); }

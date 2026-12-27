@@ -89,7 +89,7 @@ function watchDuel(make: typeof makeVersus | typeof makeChallenge, hz: number) {
       }
     }
     for (const hit of combat.impacts) if (hit.targetId === target.id && hit.style === 'jade' && !hits.has(hit.at))
-      hits.set(hit.at, { damage: hit.damage, energy: caster.heroUltimate!.hits, small: hit.skillMark === 'jade-small' });
+      hits.set(hit.at, { damage: hit.damage, energy: caster.heroUltimate!.cooldownReadyAt!, small: hit.skillMark === 'jade-small' });
   }
   if (hz === 144) assert.ok(paused && sampled, 'exercise a fractional draw during pause and resume');
   assert.deepEqual([...releases.keys()], ['big', 'small']);
@@ -99,12 +99,12 @@ function watchDuel(make: typeof makeVersus | typeof makeChallenge, hz: number) {
   assert.ok(big.damage > small.damage && small.damage > 0);
   assert.equal(big.damage + small.damage, caster.stats.damage);
   assert.deepEqual([big.small, small.small], [false, true]);
-  assert.deepEqual([big.energy, small.energy], [1, 2]);
+  assert.equal(big.energy, small.energy, 'neither hit shortens the CD deadline');
   return { releases: [...releases], hits: [...hits] };
 }
 
 for (const [mode, make] of [['versus', makeVersus], ['challenge', makeChallenge], ['story', makeStory]] as const)
-  test(`${mode}: fractional paints and pause don't change either real hit, its energy or cast timing`, () => {
+  test(`${mode}: fractional paints and pause don't change either real hit, its cooldown or cast timing`, () => {
     assert.deepEqual(watchDuel(make, 144), watchDuel(make, 60));
   });
 

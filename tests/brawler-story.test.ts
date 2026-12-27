@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BRAWLER_EPISODE, LAB_EPISODE, StoryCombat, StoryState, STORY_EPISODES } from '../src/story/episode.ts';
-import { BRAWLER_HERO, BRAWLER_PUNCH } from '../src/battle/combat/brawler-punch.ts';
+import { BRAWLER_HERO, BRAWLER_PUNCH, BRAWLER_BOSS_TROOP_DAMAGE } from '../src/battle/combat/brawler-punch.ts';
 import { brawlerFistDirection, drawBrawlerLanding, drawBrawlerPunchFx, drawBrawlerWarning } from '../src/battle/brawler-fx.ts';
 import { battleShake } from '../src/battle/camera-shake.ts';
 import { BRAWLER_ENTRANCE, brawlerLeapPose } from '../src/story/brawler-entrance.ts';
 import { BRAWLER_SLAM, BrawlerSlam, brawlerSlamPose, insideBrawlerSlam } from '../src/story/brawler-slam.ts';
+import { releaseBrawlerFist, advanceBrawlerFists } from '../src/battle/combat/brawler-fist.ts';
 import { applyDamage } from '../src/battle/combat/damage.ts';
 import { BattleRoster } from '../src/battle/combat/roster.ts';
 import { SCIENTIST_RESCUE } from '../src/story/scientist-rescue.ts';
@@ -26,7 +27,7 @@ const stayOut = (c: StoryCombat) => {
 };
 
 test('the second story episode keeps waves, enemy elites, centered entrance, and a single untimed boss', () => {
-  assert.deepEqual(STORY_EPISODES.map(e => e.id), [LAB_EPISODE.id, BRAWLER_EPISODE.id]);
+  assert.deepEqual(STORY_EPISODES.map(e => e.id), [LAB_EPISODE.id, BRAWLER_EPISODE.id, 'demon-lubu']);
   const c = new StoryCombat([], rng, true, BRAWLER_EPISODE, []); stayOut(c);
   assert.equal(c.timeLimit, undefined);
   assert.equal(c.progression?.coins, 30);
@@ -38,7 +39,7 @@ test('the second story episode keeps waves, enemy elites, centered entrance, and
       unit.hp = 0; unit.fallAt = c.elapsed;
     }
   }
-  assert.equal(ordinary.size, 28); assert.equal(elite.size, 2);
+  assert.equal(ordinary.size, 28 + BRAWLER_EPISODE.elite.escorts); assert.equal(elite.size, 2);
   assert.deepEqual([...seen], ['soldiers', 'elites', 'arrival', 'form-one']);
   assert.equal(c.objectiveCount, ordinary.size + elite.size + 1);
   assert.equal(c.boss!.hero, BRAWLER_HERO);
@@ -167,37 +168,119 @@ test('fire-fist uses all directional flight cels and begins the contact flash on
   assert.deepEqual(points.at(-1),[contact.x,contact.y]);
 });
 
-test('slam jumps to the locked hero point, lands once, and damages only grounded allied heroes in the glow', () => {
+test('slam randomly selects troops or heroes, damages grounded enemies, punches three times and returns to center', () => {
   const board = new BattleRoster({ soldiers: [], carts: { ally: { x: 360, y: 1440, radius: 38, maxHp: 200 } } }, rng);
   const boss = board.spawnStoryBoss({ troop: 'guard', hero: BRAWLER_HERO, x: 360, y: 800, storyBossForm: 1 }, { damage: 44 });
-  const make = (x:number,y:number,hero=true,airborne=false,team:'ally'|'enemy'='ally') =>
-    board.spawnRecruit({ troop:'guard',hero:hero?'hero-guan-yu':undefined,x,y,team,airborne,anchored:true },0,undefined,{maxHp:500});
-  const troop=make(360,826,false), air=make(370,940,true,true), enemy=make(355,936,true,false,'enemy');
-  const slam = new BrawlerSlam(); slam.begin(0); slam.prepare(boss,BRAWLER_SLAM.first,board);
-  assert.equal(slam.cast,undefined,'small troops cannot trigger the hero leap');
-  const locked = make(360,1000);
-  slam.prepare(boss,BRAWLER_SLAM.first,board);
+  const make = (x:number,y:number,hero=false,airborne=false,team:'ally'|'enemy'='ally') =>
+    board.spawnRecruit({ troop:'guard',hero:hero?'hero-guan-yu':undefined,x,y,team,airborne,anchored:true },0,undefined,{maxHp:5000});
+  const troop=make(360,1000), hero=make(400,1000,true), air=make(370,940,true,true), enemy=make(355,936,true,false,'enemy');
+  const slam = new BrawlerSlam(); slam.begin(0); slam.prepare(boss,BRAWLER_SLAM.first,board,()=>0);
   const cast=slam.cast!;
   assert.deepEqual([cast.x,cast.y,cast.from],[360,930,{x:360,y:800}]);
   const pose=brawlerSlamPose(cast,cast.launchAt+BRAWLER_SLAM.flight/2)!;
   assert.ok(pose.lift > 131 && pose.y > 800 && pose.y < cast.y);
-  slam.prepare(boss,cast.launchAt+BRAWLER_SLAM.flight/2,board);
-  assert.equal(boss.y,pose.y);
-  locked.x=640; // The warning does not track a hero that moves away.
-  const hero=make(422,950), outside=make(360,1015);
   const hits: Damage[]=[];
-  slam.resolve(boss,cast.hitsAt-.01,board,hits);
-  assert.equal(hits.length,0); assert.equal(slam.landing,undefined);
   slam.resolve(boss,cast.hitsAt,board,hits); slam.resolve(boss,cast.hitsAt+.01,board,hits);
-  assert.deepEqual([boss.x,boss.y,slam.landing,brawlerSlamPose(cast,cast.hitsAt)?.cel],
-    [360,930,{x:360,y:930,at:cast.hitsAt},4]);
-  assert.deepEqual(hits.map(h=>h.target.id),[hero.id]);
+  assert.deepEqual(hits.map(h=>h.target.id),[troop.id,hero.id]);
   applyDamage(hits,[],[],[],cast.hitsAt,rng);
-  assert.equal(hero.hp,500-64);
-  for(const safe of [locked,troop,air,enemy,outside])assert.equal(safe.hp,500);
-  slam.prepare(boss,cast.hitsAt+BRAWLER_SLAM.recover,board);
-  assert.equal(slam.cast,undefined);assert.equal(boss.brawlerSlamming,undefined);assert.ok(slam.landing);
-  slam.clear(boss);assert.equal(slam.landing,undefined);
+  assert.equal(troop.hp,5000-1440); assert.equal(hero.hp,5000-BRAWLER_SLAM.damage);
+  assert.equal(air.hp,5000); assert.equal(enemy.hp,5000);
+  let time=cast.hitsAt+BRAWLER_SLAM.recover;
+  slam.prepare(boss,time,board,()=>0); assert.equal(boss.brawlerSlamming,undefined);
+  for(let i=0;i<3;i++) { time+=1; boss.brawlerPunchAt=time; boss.strikeUntil=time; slam.prepare(boss,time,board,()=>0); }
+  const back=slam.cast!; assert.equal(back.returning,true);
+  slam.prepare(boss,time+BRAWLER_SLAM.flight/2,board,()=>0);
+  assert.ok(boss.brawlerJumpLift! > 0);
+  slam.resolve(boss,time+BRAWLER_SLAM.flight,board,hits); assert.equal(hits.length,2,'return does not damage');
+  slam.prepare(boss,time+BRAWLER_SLAM.flight,board,()=>0);
+  assert.deepEqual([boss.x,boss.y],[360,800]);
+  slam.prepare(boss,time+BRAWLER_SLAM.flight+BRAWLER_SLAM.cooldown,board,()=>.99);
+  assert.ok(slam.cast && !slam.cast.returning);
+  assert.ok(slam.cast!.x > 360,'next leap can randomly select the hero');
+  slam.clear(boss); assert.equal(slam.landing,undefined);
+});
+
+test('boss slam covers the landing art and defeats a group of shielded troops, while heroes take normal boss damage', () => {
+  const board = new BattleRoster({ soldiers: [], carts: { ally: { x:360,y:1440,radius:38,maxHp:200 } } },rng);
+  const boss = board.spawnStoryBoss({ troop:'guard',hero:BRAWLER_HERO,x:360,y:800,storyBossForm:1 },{damage:BRAWLER_EPISODE.firstForm.damage});
+  // The landing sheet occupies 392 x 204; the damage ellipse covers its visible wings and corners.
+  const center={x:360,y:900};
+  for(const [x,y] of [[196,0],[-196,0],[0,102],[196,102],[-196,-102]])
+    assert.equal(insideBrawlerSlam(center,{x:center.x+x,y:center.y+y}),true);
+  const troops = (['guard','lancer','archer','cavalry'] as const).map((troop,i)=>
+    board.spawnRecruit({team:'ally',troop,x:280+i*50,y:1000,anchored:true},0));
+  for(const unit of troops) { unit.shieldUntil=100; unit.airborne=false; }
+  const slam=new BrawlerSlam(); slam.begin(0); slam.prepare(boss,BRAWLER_SLAM.first,board,()=>0);
+  const cast=slam.cast!; const hits:Damage[]=[]; slam.resolve(boss,cast.hitsAt,board,hits);
+  applyDamage(hits,[],[],[],cast.hitsAt,rng);
+  assert.ok(troops.every(unit=>unit.hp===0), JSON.stringify({ cast, troops: troops.map(u=>({x:u.x,y:u.y,hp:u.hp,max:u.maxHp})), hits: hits.map(h=>h.target.id) }));
+  assert.equal(BRAWLER_EPISODE.firstForm.damage,110);
+});
+
+test('boss fist defeats a shielded guard at real contact without increasing a recruited fighters damage', () => {
+  const board = new BattleRoster({ soldiers: [], carts: { ally: { x:360,y:1440,radius:38,maxHp:200 } } },rng);
+  const boss=board.spawnStoryBoss({troop:'guard',hero:BRAWLER_HERO,x:360,y:800,storyBossForm:1},{damage:BRAWLER_EPISODE.firstForm.damage});
+  const target=board.spawnRecruit({team:'ally',troop:'guard',x:360,y:925},0); target.shieldUntil=100;
+  const fist=releaseBrawlerFist(boss,target,0,{dirX:0,dirY:1}), hits:Damage[]=[];
+  advanceBrawlerFists([fist],board,fist.arrivesAt,hits);
+  assert.equal(hits[0].amount,BRAWLER_BOSS_TROOP_DAMAGE);
+  applyDamage(hits,[],[],[],fist.arrivesAt,rng); assert.equal(target.hp,0);
+});
+
+test('real story combat completes three punches then jumps back without extra attacks', () => {
+  const c = new StoryCombat([], rng, true, BRAWLER_EPISODE, []); stayOut(c);
+  tick(c, c.deploymentTime); c['spawnBoss'](1, c.elapsed);
+  const target = c['roster'].spawnRecruit({ troop:'guard', x:360, y:1000, team:'ally', anchored:true }, c.elapsed, undefined, {maxHp:5000});
+  target.readyAt=Infinity;
+  let last: number | undefined, punches=0, landed=false, returned=false;
+  for (let i=0;i<20/COMBAT_STEP;i++) {
+    c.step(); const boss=c.boss!;
+    if (boss.brawlerPunchAt !== undefined && boss.brawlerPunchAt !== last) { last=boss.brawlerPunchAt; punches++; }
+    if (c.brawlerSlam?.returning) { landed=true; assert.equal(punches,3); }
+    if (landed && !c.brawlerSlam) { returned=true; assert.deepEqual([boss.x,boss.y],[360,800]); break; }
+  }
+  assert.equal(returned,true); assert.equal(punches,3); assert.ok(target.hp < 5000);
+});
+
+test('five-second leap cooldown permits quick punches while waiting and marks both jumps at takeoff and landing', () => {
+  const c = new StoryCombat([], rng, true, BRAWLER_EPISODE, []); stayOut(c);
+  tick(c,c.deploymentTime); c['spawnBoss'](1,c.elapsed);
+  const target=c['roster'].spawnRecruit({troop:'guard',team:'ally',x:360,y:900,anchored:true},c.elapsed,undefined,{maxHp:50000});
+  target.readyAt=Infinity;
+  let firstLaunch:number|undefined, secondLaunch:number|undefined, returning=false, returned=false, lastPunch:number|undefined, punches=0, waitingPunches=0;
+  const marks=new Set<string>();
+  for(let i=0;i<12/COMBAT_STEP;i++){
+    c.step(); const boss=c.boss!, cast=c.brawlerSlam;
+    for(const effect of c.brawlerJumpEffects) marks.add(`${effect.x.toFixed(1)}:${effect.y.toFixed(1)}:${effect.at.toFixed(3)}`);
+    if(cast && !cast.returning && firstLaunch===undefined) firstLaunch=cast.launchAt;
+    else if(cast && !cast.returning && returned){secondLaunch=cast.launchAt;break;}
+    if(cast?.returning) { returning=true; assert.equal(punches,3); }
+    if(returning && !cast) returned=true;
+    if(boss.brawlerPunchAt!==undefined && boss.brawlerPunchAt!==lastPunch){
+      lastPunch=boss.brawlerPunchAt;
+      if(firstLaunch!==undefined && !returning && !cast) punches++;
+      if(returned) waitingPunches++;
+    }
+  }
+  assert.equal(returned,true); assert.ok(firstLaunch!==undefined && secondLaunch!==undefined);
+  assert.ok(secondLaunch-firstLaunch>=BRAWLER_SLAM.cooldown-1e-6);
+  assert.ok(secondLaunch-firstLaunch<BRAWLER_SLAM.cooldown+.1);
+  assert.ok(waitingPunches>0,'the boss keeps punching nearby enemies during cooldown');
+  assert.ok(marks.size>=4,'attack and return each have takeoff and landing effects');
+});
+
+test('slam returns if targets disappear before three punches', () => {
+  const board = new BattleRoster({ soldiers: [], carts: { ally: { x: 360, y: 1440, radius: 38, maxHp: 200 } } }, rng);
+  const boss = board.spawnStoryBoss({ troop:'guard', hero:BRAWLER_HERO, x:360, y:800, storyBossForm:1 }, { damage:44 });
+  const target = board.spawnRecruit({ troop:'guard', x:360, y:1000, team:'ally', anchored:true },0,undefined,{maxHp:500});
+  const distant = board.spawnRecruit({ troop:'guard', x:600, y:500, team:'ally', anchored:true },0,undefined,{maxHp:500});
+  const slam = new BrawlerSlam(); slam.begin(0); slam.prepare(boss,BRAWLER_SLAM.first,board,()=>0);
+  const cast=slam.cast!; slam.resolve(boss,cast.hitsAt,board,[]);
+  const time=cast.hitsAt+BRAWLER_SLAM.recover; slam.prepare(boss,time,board,()=>0);
+  target.hp=0; assert.ok(distant.hp>0); slam.prepare(boss,time+.1,board,()=>0);
+  assert.equal(slam.cast?.returning,true);
+  slam.prepare(boss,time+.1+BRAWLER_SLAM.flight,board,()=>0);
+  assert.deepEqual([boss.x,boss.y],[360,800]);
 });
 
 test('story-two treatment is pauseable, idempotent, and never awards a losing or already recruited run', () => {
@@ -259,7 +342,7 @@ test('a normal chapter-two battle plays both skills, pays hit coins, and recruit
   const { combat } = state, shop = combat.progression!;
   const seen = new Set<string>();
   let foundFist = false, foundSlam = false, foundPayout = false;
-  for (let i = 0; i < 140 / COMBAT_STEP && state.phase === 'running'; i++) {
+  for (let i = 0; i < 360 / COMBAT_STEP && state.phase === 'running'; i++) {
     if (shop.cards.length) state.action(HERO_CARD_ACTIONS[Math.max(0, shop.cards.findIndex(card => card.kind === 'recruit'))]);
     else if (shop.emptySlot && shop.coins >= 30) state.action('refresh-heroes');
     else if (shop.canUpgrade && shop.coins >= 50) state.action('upgrade-lord');
@@ -268,7 +351,7 @@ test('a normal chapter-two battle plays both skills, pays hit coins, and recruit
     seen.add(combat.stage);
     foundFist ||= combat.impacts.some(hit => hit.team === 'enemy' && hit.brawlerPunch);
     foundSlam ||= combat.impacts.some(hit => hit.team === 'enemy' && hit.groundShatter);
-    foundPayout ||= combat.bossHitCoins.some(drop => drop.coins >= 1 && drop.coins <= 4);
+    foundPayout ||= combat.bossHitCoins.some(drop => drop.coins >= 1 && drop.coins <= 2);
   }
   assert.deepEqual([...seen], ['soldiers', 'elites', 'arrival', 'form-one', 'rescue']);
   assert.ok(foundFist && foundSlam && foundPayout);

@@ -3,6 +3,7 @@ export const STORY_BOSS_HP = {
   scientistFirst: 2200,
   scientistSecond: 3000,
   brawler: 5500,
+  demonLubu: 8500,
 } as const;
 export const STORY_BOSS_HP_LIMIT = 1_000_000;
 export type StoryBossHpKey = keyof typeof STORY_BOSS_HP;

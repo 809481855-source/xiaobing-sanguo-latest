@@ -154,12 +154,12 @@ export class BattleRoster {
     return this.addSoldier({ ...spawn, team: 'enemy', id: `story-boss-${++this.recruitSerial}` }, undefined, undefined, tuning);
   }
 
-  spawnRecruit(spawn: Omit<SoldierSpawn, 'id' | 'hero'>, time: number, entry?: RecruitEntry, tuning?: RecruitTuning) {
+  spawnRecruit(spawn: Omit<SoldierSpawn, 'id' | 'hero'>, time: number, entry?: RecruitEntry, tuning?: RecruitTuning, excludeLantern = false) {
     // Only a scenario's scheduled enemy can be an elite. Commander waves always use normal recruits.
     const elite = this.allowEnemyEliteRecruits && spawn.team === 'enemy' && tuning?.elite === true;
     const index = this.recruitKinds[spawn.team][spawn.troop]++;
     const kind: NewRecruitKind = elite ? (spawn.troop === 'lancer' || spawn.troop === 'cavalry' ? 'elite2' : 'elite1')
-      : spawn.troop === 'cavalry' ? 'troop5' : spawn.troop === 'archer' ? (index % 2 ? 'troop4' : 'troop2')
+      : spawn.troop === 'cavalry' ? 'troop5' : spawn.troop === 'archer' ? (excludeLantern || index % 2 ? 'troop4' : 'troop2')
       : spawn.troop === 'lancer' ? 'troop1' : (index % 2 ? 'troop3' : 'troop1');
     const airborne = kind === 'troop2' ? true : spawn.airborne;
     const unit = this.addSoldier({ ...spawn, airborne, id: `recruit-${++this.recruitSerial}` }, time, entry, tuning);
@@ -182,12 +182,14 @@ export class BattleRoster {
 
   summon(team: Team, wave: readonly RecruitPosition[], cap: number, time: number) {
     const count = Math.max(0, Math.min(wave.length, cap - this.livingRecruits(team)));
+    // Only player-lord reinforcement waves exclude lantern soldiers.
+    const excludeLantern = team === 'ally';
     for (let index = 0; index < count; index++) {
       const point = wave[index];
       const body = { team, troop: point.troop, raidLane: point.raidLane, maxHp: point.maxHp,
         ...(point.airborne === undefined ? {} : { airborne: point.airborne }) };
       if (point.y !== undefined) {
-        this.spawnRecruit({ ...body, x: point.x, y: point.y }, time);
+        this.spawnRecruit({ ...body, x: point.x, y: point.y }, time, undefined, undefined, excludeLantern);
         continue;
       }
       const lane = point.x < DESIGN.width / 2 ? RECRUIT_ENTRY.left : RECRUIT_ENTRY.right;
@@ -198,7 +200,7 @@ export class BattleRoster {
       const x = lane.x + this.random() * lane.width;
       const destination = { x: point.x + (this.random() - .5) * 32, y: ranged ? rearY : frontY };
       this.spawnRecruit({ ...body, x, y: startY },
-        time, { startY, mergeY, destination, merged: false });
+        time, { startY, mergeY, destination, merged: false }, undefined, excludeLantern);
     }
     return count;
   }

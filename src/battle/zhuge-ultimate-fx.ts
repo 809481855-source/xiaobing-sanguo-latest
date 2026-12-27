@@ -1,3 +1,4 @@
+import { drawClearZhugeUltimate } from './zhuge-ultimate-clear-fx.ts';
 import atlas from '../../assets/battle/vfx/ultimate-zhuge.json' with { type:'json' };
 import { ZHUGE_ULTIMATE as z, zhugeFoot, zhugeOrb, zhugeProgress } from './combat/zhuge-liang-ultimate.ts';
 import type { ZhugeAim } from './combat/zhuge-liang-ultimate.ts';
@@ -16,7 +17,17 @@ function paint(ctx: CanvasRenderingContext2D, art: CanvasImageSource, key:keyof 
   ctx.restore();
 }
 
-export function drawZhugeUltimate(ctx: CanvasRenderingContext2D, art: CanvasImageSource, aim: ZhugeAim, t: number) {
+/** Calculate the overlay anchor before the later foreground paint, without drawing. */
+export function zhugeUltimatePose(aim: ZhugeAim, t: number) {
+  if (t < z.transform) return { foot: zhugeFoot(aim, t), visibleBody: true };
+  if (t < z.home) return { foot: zhugeOrb(aim, t), visibleBody: false };
+  const p = zhugeProgress(t, z.home, z.end);
+  return { foot: { x: aim.origin.x, y: aim.origin.y - (p < .55 ? (1-p/.55)*14 : 0) }, visibleBody: true };
+}
+
+export function drawZhugeUltimate(ctx: CanvasRenderingContext2D, art: CanvasImageSource, aim: ZhugeAim, t: number,
+  clear?: {body?: CanvasImageSource; rings?: CanvasImageSource; air?: CanvasImageSource}) {
+  if (clear?.body && clear.rings && clear.air) return drawClearZhugeUltimate(ctx, aim, t, {body: clear.body, rings: clear.rings, air: clear.air});
   const foot=zhugeFoot(aim,t), ball=zhugeOrb(aim,t);
   const angle=Math.atan2(aim.target.y-13-(aim.air.y-101),aim.target.x-aim.air.x);
   if(t<z.transform) {

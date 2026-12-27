@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BRAWLER_EPISODE, StoryCombat } from '../src/story/episode.ts';
-import { BRAWLER_HERO } from '../src/battle/combat/brawler-punch.ts';
+import { BRAWLER_HERO, BRAWLER_BOSS_TROOP_DAMAGE } from '../src/battle/combat/brawler-punch.ts';
 import { BRAWLER_FIST_FLIGHT, advanceBrawlerFists, brawlerFistPoint, releaseBrawlerFist } from '../src/battle/combat/brawler-fist.ts';
 import { BRAWLER_SLAM, BrawlerSlam } from '../src/story/brawler-slam.ts';
 import { airborneLift, canEngage } from '../src/battle/combat/airborne.ts';
@@ -39,7 +39,7 @@ test('a fire fist deals exactly one hit when the flight reaches the painted cont
   assert.deepEqual(brawlerFistPoint(fist, fist.arrivesAt), fist.contact);
   advanceBrawlerFists(fists, roster, fist.arrivesAt, hits);
   advanceBrawlerFists(fists, roster, .10, hits);
-  assert.deepEqual(hits.map(hit => [hit.target.id, hit.amount, hit.brawlerPunch]), [[target.id, 44, true]]);
+  assert.deepEqual(hits.map(hit => [hit.target.id, hit.amount, hit.brawlerPunch]), [[target.id, BRAWLER_BOSS_TROOP_DAMAGE, true]]);
   const dodged = fire(); target.x += 90;
   advanceBrawlerFists([dodged], roster, dodged.arrivesAt, hits);
   assert.equal(hits.length, 1);

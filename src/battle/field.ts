@@ -1,8 +1,11 @@
+import { trailingTroopHp } from './combat/damage.ts';
+import { drawDemonLubu, drawDemonLubuEffects, drawDemonLubuEntrance, drawDemonLubuHorse, drawDemonLubuImpact } from './demon-lubu-fx.ts';
+import { heroUltimateReady } from './combat/hero-ultimate.ts';
 import { drawAirdropBalloon } from './challenge-airdrop-fx.ts';
 import { airbornePose, airborneProjectile } from './airborne-presentation.ts';
 import type { AirbornePose } from './airborne-presentation.ts';
 import { NEW_RECRUITS, newRecruitFrame, recruitVisualScale } from './new-recruits.ts';
-import { CART_BOUNDS, CART_LAYERS, DESIGN, GENERAL_SLOTS, HERO_NAMES, LORD_PORTRAITS, HUD_SPRITES, LORDS, SPRITES, TEAMS } from './art.ts';
+import { CART_BOUNDS, CART_LAYERS, DESIGN, GENERAL_SLOTS, HERO_NAMES, LORD_ATTACK_ATLAS, LORD_ATTACK_CELL, LORD_SCALE_BASE, LORD_PORTRAITS, HUD_SPRITES, LORDS, SPRITES, TEAMS } from './art.ts';
 import type { Art, HeroSprite, Sprite, Team } from './art.ts';
 import { ARRIVAL_TIME, CART_DEBRIS_TIME, ELITE_RECRUIT, FALL_TIME, MUZZLE_FLASH_TIME, STRIKE_TIME } from './combat/config.ts';
 import { cartBodyBounce, cartPartBounce } from './combat/cart-motion.ts';
@@ -25,15 +28,16 @@ import { ATTACK_DIRECTIONS } from './directional-actor.ts';
 import { drawGuanUltimateBody, drawGuanUltimateSpin } from './guan-yu-ultimate-fx.ts';
 import { drawSkillGround, isSkillImpact, skillHitPose } from './skill-impact-fx.ts';
 import { drawTerrain } from './terrain.ts';
-import { caoWaveVisible, drawCaoCharge, drawCaoContact, drawCaoWave } from './cao-ultimate-fx.ts';
+import { caoWaveVisible, caoWindupColumn, caoUltimateMaskAlpha, drawCaoCharge, drawCaoContact, drawCaoWave } from './cao-ultimate-fx.ts';
 import { drawZhouAim, drawZhouStrike } from './zhou-ultimate-fx.ts';
 import { ZHOU_ULTIMATE } from './combat/zhou-yu-ultimate.ts';
-import { drawZhugeUltimate } from './zhuge-ultimate-fx.ts';
+import { drawZhugeUltimate, zhugeUltimatePose } from './zhuge-ultimate-fx.ts';
 import { CAO_ULTIMATE } from './combat/cao-cao-ultimate.ts';
 import { drawAtlasCell } from './trimmed-atlas.ts';
 import { bossCoinGoldFlash } from './boss-coin-shower.ts';
 import type { GoldHitStamp } from './hit-stamp.ts';
 import { drawHitStamp } from './hit-stamp.ts';
+import { readyFlashAge, readyFlashPose } from './ready-aura-fx.ts';
 import { drawCachedLayer } from './static-canvas-layer.ts';
 import { troopVisualFacing } from './combat/troop-presentation.ts';
 import { troopPose } from './troop-animation.ts';
@@ -41,13 +45,14 @@ import { drawTroopShadow, drawTroopTeamMarker } from './troop-shadow.ts';
 import { drawEliteEnemyAura } from './elite-enemy-fx.ts';
 import { TROOP_ATTACK_CELL, TROOP_BODY_HEIGHT, TROOP_LEGACY_BODY, TROOP_RENDER_SCALE, troopBattleFrame, troopLegacyScale } from './troop-attack-atlas.ts';
 import { drawBrawlerLanding, drawBrawlerPunchFx, drawBrawlerWarning } from './brawler-fx.ts';
+import { brawlerDamageFlash, brawlerIdleScale } from './brawler-presentation.ts';
 import { brawlerFistPoint } from './combat/brawler-fist.ts';
-import { RESCUE_LANDING_TIME } from '../story/scientist-rescue.ts';
+import { RESCUE_LANDING_TIME, SCIENTIST_RESCUE } from '../story/scientist-rescue.ts';
 import { brawlerSlamPose } from '../story/brawler-slam.ts';
 import { drawScientistRescue, lordRescueWeight } from './scientist-rescue-fx.ts';
 import { brawlerCombatFrame, brawlerLeapFrame, brawlerRescueFrame, clipHeroGroundShadow, drawHeroPlaceholder, heroCombatFrame, scientistCrushFrame, scientistEntranceFrame, scientistFacingFrame, scientistFrame, scientistRescueFrame } from './hero-sprite.ts';
 import type { HeroFrame } from './hero-sprite.ts';
-import { GENERAL_SCALE } from './hero-attack-atlas.ts';
+import { GENERAL_SCALE, HERO_BODY_HEIGHT } from './hero-attack-atlas.ts';
 import { heroWavePose } from './hero-cast-fx.ts';
 import { interpolateGuanYuFlight } from './guan-yu-normal-fx.ts';
 import { drawHeroSkillCue } from './hero-skill-fx.ts';
@@ -58,7 +63,7 @@ import { drawScientistBlink, drawScientistHit, drawScientistMuzzle, scientistBli
 import { drawScientistRift, drawScientistRiftHit } from './scientist-rift-fx.ts';
 import { drawScientistCrush, drawScientistCrushCharge } from './scientist-crush-fx.ts';
 import type { ScientistPose } from './scientist-blink-fx.ts';
-import { lordInCombat, lordPose, lordRestSprite } from './lord-pose.ts';
+import { lordAttackFrame, lordInCombat, lordPose, lordRestSprite } from './lord-pose.ts';
 
 const GENERAL_BAR_GAP = 6;
 const HERO_NAME_FOOT_OFFSET = 16;
@@ -168,6 +173,8 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   ctx.translate(layout.field.x + shake.x, layout.field.y + shake.y);
   ctx.scale(layout.scale, layout.scale);
   drawHeroRangePreview(ctx, state);
+  // Troops and their shadows remain in the ground layer; heroes, bosses and their skills share a higher depth-sorted layer.
+  const heroActors: { y: number; draw: () => void }[] = [];
   const slam = state.combat.brawlerSlam;
   const landing = state.combat.brawlerLanding;
   const rescue = state.combat.bossRescue;
@@ -175,15 +182,20 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   const dropTime = rescue?.airborneLift ? RESCUE_LANDING_TIME : 0;
   const cureAge = rescueAge - dropTime;
   let rescueSource: Point | undefined;
-  if (slam && !state.combat.result) drawBrawlerWarning(ctx, slam, state.elapsed);
-  if (landing && art.brawlerLanding) drawBrawlerLanding(ctx, art.brawlerLanding, landing, debrisTime);
+  if (slam && !slam.returning && !state.combat.result)
+    heroActors.push({ y: slam.y - .02, draw: () => drawBrawlerWarning(ctx, slam, state.elapsed) });
+  if (art.brawlerLanding) {
+    const effects = state.combat.brawlerJumpEffects ?? (landing ? [landing] : []);
+    const image = art.brawlerLanding;
+    for (const effect of effects) heroActors.push({ y: effect.y - .01, draw: () => drawBrawlerLanding(ctx, image, effect, debrisTime) });
+  }
   const sprite = (key: Sprite) => {
     const r = SPRITES[key];
     const image = art[key];
     if (image) ctx.drawImage(image, r.x, r.y, r.w, r.h);
   };
   const animatedHero = (key: HeroSprite, frame: HeroFrame, x: number, y: number, scale: number, team: Team, time: number,
-    attack: number, windup: boolean, hit: boolean | GoldHitStamp, hitTilt?: number) => {
+    attack: number, windup: boolean, hit: boolean | GoldHitStamp, hitTilt?: number, readyAge?: number) => {
     const { w, h, footX, footY } = frame;
     if (!frame.image) {
       if (key === 'hero-scientist') {
@@ -208,6 +220,20 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     else {
       ctx.drawImage(frame.image, left, top, w * scale, h * scale);
       if (hit) drawHitStamp(ctx, frame.image, left, top, w * scale, h * scale, undefined, hit === true ? undefined : hit);
+    }
+    // Clip the gold overlay to the sprite; red hit feedback takes precedence.
+    const gold = !hit && readyFlashPose(readyAge);
+    if (gold && gold.opacity > 0) {
+      ctx.save();
+      if (gold.sweep !== undefined) {
+        const bandHeight = h * scale * .24;
+        const bandY = top + (1 - gold.sweep) * h * scale;
+        ctx.beginPath(); ctx.rect(left, bandY - bandHeight / 2, w * scale, bandHeight); ctx.clip();
+      }
+      const tint = { tone: 'gold' as const, opacity: gold.opacity };
+      if (frame.source) drawAtlasCell(ctx, frame.image, frame.source.x, frame.source.y, w, h, left, top, w * scale, h * scale, tint);
+      else drawHitStamp(ctx, frame.image, left, top, w * scale, h * scale, undefined, tint);
+      ctx.restore();
     }
     ctx.restore();
   };
@@ -234,9 +260,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   const zhouFocus = new Set(zhouStrikes.map(w=>w.sourceHeroId));
   if(zhouArt && !preparing && !state.combat.result) for(const u of units) if(u.hp && u.heroUltimate?.cast?.zhou) zhouFocus.add(u.id);
   const foregroundActors: (()=>void)[] = [];
+  const zhugeTopActors: (()=>void)[] = [];
   const zhugeFocus = zhugeArt && !preparing && !state.combat.result && units.some(u => u.hp && u.heroUltimate?.cast?.zhuge);
   const contactPoses = new Map<string, NonNullable<ReturnType<typeof skillHitPose>>>();
   const popupAnchors = new Map<string, DamagePopupAnchor>();
+  // Reserve the visible Brawler body for both damage numbers and coin captions.
+  const bossBodyObstacles: Rect[] = [];
   for (const { team, cart } of present) {
     const bar = layout[team];
     // Cart HUD bars have a centered nickname above them; use the bar's right half.
@@ -277,17 +306,30 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     ctx.beginPath(); ctx.ellipse(x, y + 2, 42, 9, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   };
-  const drawBrawlerBoss = (frame: HeroFrame, x: number, footY: number, lift: number, hit: boolean | GoldHitStamp = false) => {
+  const drawBrawlerBoss = (frame: HeroFrame, x: number, footY: number, lift: number, hit: boolean | GoldHitStamp = false, idle = false) => {
+    ctx.save();
+    if (idle) { const scale = brawlerIdleScale(t); ctx.translate(x, footY - lift); ctx.scale(scale.x, scale.y); ctx.translate(-x, -(footY - lift)); }
     animatedHero('hero-brawler', frame, x, footY - lift, 2 * GENERAL_SCALE * frame.scale, 'enemy', t, 0, false, hit, 0);
+    ctx.restore();
   };
   const drawUnit = (unit: Soldier, footY: number, bodyScale: number, air?: AirbornePose) => {
+    if (unit.id === state.combat.demonLubuBossId) {
+      if (rescue || !unit.hp) return;
+      drawDemonLubu(ctx, art, state.combat.demonLubuSkills, unit.x, footY, t);
+      bossBodyObstacles.push({ x: unit.x - 85, y: footY - 180, w: 170, h: 190 });
+      popupAnchors.set(unit.id, { x: unit.x, y: footY - 190 });
+      return;
+    }
     if (unit.storyBossForm && unit.hero === 'hero-brawler') {
       if (rescue || !unit.hp) return;
       const frame = (slamPose && brawlerLeapFrame(art, slamPose.cel)) || brawlerCombatFrame(art, unit, t, slam);
       const lift = slamPose?.lift ?? 0;
       if (frame) drawBrawlerBoss(frame, unit.x, footY, lift,
-        bossCoinGoldFlash(state.combat.bossHitCoins, unit.id, hitTime) ?? hitTargets.has(unit.id));
-      popupAnchors.set(unit.id, { x: unit.x, y: footY - lift - 47 });
+        bossCoinGoldFlash(state.combat.bossHitCoins, unit.id, hitTime) ?? brawlerDamageFlash(impacts, unit.id, hitTime) ?? false,
+        !slam && unit.swingAt === undefined && t >= unit.strikeUntil);
+      const bodyHeight = 2 * GENERAL_SCALE * HERO_BODY_HEIGHT;
+      bossBodyObstacles.push({ x: unit.x - 85, y: footY - lift - bodyHeight - 12, w: 170, h: bodyHeight + 20 });
+      popupAnchors.set(unit.id, { x: unit.x, y: footY - lift - bodyHeight - 12 });
       return;
     }
     if (unit.storyBossForm) {
@@ -320,12 +362,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     const authoredPose = guanSpinning ? { facing: spinFacing, column: 0 }
       : zhouCast?.zhou ? { facing:zhouCast.zhou.facing,column:2 }
       : zhouRelease ? { facing:zhouRelease.facing,column:t<zhouRelease.impactAt?2:3 }
-      : caoCast?.cao ? { facing:caoCast.cao.facing, column:1 }
+      : caoCast?.cao ? { facing:caoCast.cao.facing, column:caoWindupColumn(t-caoCast.startedAt) }
       : caoReleased ? { facing:caoReleased.facing, column:t-caoReleased.startedAt<CAO_ULTIMATE.muzzleTime ? 2 : 3 } : undefined;
     const frame = hero ? heroCombatFrame(art, hero, unit, t, inBattle, authoredPose) : undefined;
     const newFrame = !hero ? newRecruitFrame(art, unit, t) : undefined;
     const troopFrame = newFrame ?? (!hero && !art.newRecruits && inBattle ? troopBattleFrame(art, unit, t) : undefined);
-    const spriteScale = frame ? GENERAL_SCALE * frame.scale : bodyScale * (troopFrame ? TROOP_RENDER_SCALE * (newFrame ? recruitVisualScale(newFrame.kind) : 1) : troopLegacyScale(unit.troop));
+    const spriteScale = frame ? GENERAL_SCALE * frame.scale : bodyScale * (troopFrame ? TROOP_RENDER_SCALE * (newFrame ? recruitVisualScale(newFrame.kind, unit.storyZombie, unit.storyBrawlerMinion, unit.storyDemonMinion) : 1) : troopLegacyScale(unit.troop));
     const heightAboveFeet = frame ? (frame.footY - frame.topY) * spriteScale
       : air && newFrame ? (newFrame.cell.footY - 16) * spriteScale : TROOP_BODY_HEIGHT * (troopFrame ? spriteScale : TROOP_RENDER_SCALE * bodyScale);
     if (hero && unit.entry && footY - heightAboveFeet - 3 > bottom) return;
@@ -334,6 +376,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     const legacyArrival = sweep ? 0 : arrival;
     const healing = unit.healedAt !== undefined && unit.hp ? Math.max(0, 1 - (t - unit.healedAt) / .65) : 0;
     const fall = unit.fallAt === undefined ? 0 : (t - unit.fallAt) / FALL_TIME;
+    // Keep the last real loss visible even after the fallen body is hidden.
+    if (!unit.hp && !unit.storyBossForm && trailingTroopHp(unit, hitTime) > 0) {
+      const barY = footY - heightAboveFeet - (hero ? GENERAL_BAR_GAP + GENERAL_BAR.base.h : 16);
+      popupAnchors.set(unit.id, { x: unit.x, y: barY, barTeam: unit.team });
+      overlayFor(unit.id, footY).bar = { unit, x: unit.x, y: barY };
+    }
     if (unit.hero && (fall >= 1 || (!unit.hp && state.combat.result))) return;
     if (!unit.hero && !unit.hp && unit.fallAt === undefined) return;
     const motion = unit.hero ? undefined : troopPose(unit, t, hitTime);
@@ -370,6 +418,8 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     const alpha = (motion ? motion.alpha : 1 - fall) * (sweep ? (sweep.tone === 'summon' ? heroSummonAlpha(sweep.age) : 1)
       : 1 - .32 * Math.max(arrival, pulse));
     const hit = hitTargets.has(unit.id);
+    const ultimate = unit.heroUltimate;
+    const readyAge = hero ? readyFlashAge(unit, !!(unit.hp && inBattle && heroUltimateReady(ultimate, t)), t) : undefined;
     if (hero && frame) {
       if (sweep?.tone === 'upgrade') drawHeroUpgradeSweep(ctx, art, sweep.slot, sweep.age, 'back');
       const guanBody = art.heroUltimates?.guanBody;
@@ -380,12 +430,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       if (guanSpinning && guanSpin && guanSpinArt) {
         // Character and blade are baked together in the accepted animation:
         // draw once so their phases and front/back ordering cannot drift.
-        drawGuanUltimateSpin(ctx, guanSpinArt, x, spriteY, t - guanSpin.startedAt, alpha);
+        drawGuanUltimateSpin(ctx, guanSpinArt, x, spriteY, t - guanSpin.startedAt, alpha, art.heroUltimates?.guanOuter);
       } else if (!guanSpinning && guanBody && guanCast?.guan) {
         drawGuanUltimateBody(ctx, guanBody, x, spriteY, 4, alpha);
       } else {
         animatedHero(hero, frame, doctorFeet.x, doctorFeet.y, spriteScale * (doctorPose?.scale ?? 1), unit.team, t, recoil,
-          unit.mode === 'windup', hit && unit.team === 'ally', doctorPose?.tilt ?? (authoredPose ? undefined : contact?.tilt));
+          unit.mode === 'windup', hit && unit.team === 'ally', doctorPose?.tilt ?? (authoredPose ? undefined : contact?.tilt), readyAge);
       }
       if (doctorPose && art.scientistBlink) drawScientistMuzzle(ctx, art.scientistBlink, unit, frame, doctorFeet,
         spriteScale * doctorPose.scale, doctorPose.tilt, t);
@@ -469,24 +519,15 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       if (!direct) ctx.restore();
     }
     ctx.globalAlpha = 1;
-    // Shared ready aura and the charge orb are deliberately in front of the hero body.
+    // Casting effects and the charge orb remain in front of the hero body.
     const energy = unit.heroUltimate;
     if (unit.hp && caoArt && caoCast?.cao && !state.combat.result) {
       drawCaoCharge(ctx,caoArt,{x,y:spriteY},caoCast.cao,(t-caoCast.startedAt)/CAO_ULTIMATE.charge);
     } else if (unit.hp && zhouArt && zhouCast?.zhou && !state.combat.result) {
       drawZhouAim(ctx,zhouArt,zhouCast.zhou,t-zhouCast.startedAt);
     } else if (unit.hp && energy && !state.combat.result) {
-      const aura = art.heroUltimates?.ready, orb = art.heroUltimates?.charge;
-      if (!energy.cast && energy.hits >= energy.required && aura) {
-        // Preserve the original simple shapes and their transparent centre.
-        const phase = t * 12, frame = Math.floor(phase) % 16, next = (frame + 1) % 16;
-        const height = 190 + 5 * Math.sin(t * Math.PI * 2 / 1.3);
-        ctx.drawImage(aura, frame % 4 * 128, Math.floor(frame / 4) * 128, 128, 128, x - 95, spriteY - height, 190, height);
-        ctx.save();
-        ctx.globalAlpha = phase - Math.floor(phase);
-        ctx.drawImage(aura, next % 4 * 128, Math.floor(next / 4) * 128, 128, 128, x - 95, spriteY - height, 190, height);
-        ctx.restore();
-      } else if (energy.cast && orb && !guanSpinning) {
+      const orb = art.heroUltimates?.charge;
+      if (energy.cast && orb && !guanSpinning) {
         const frame = Math.floor((t - energy.cast.startedAt) * 12) % 16;
         ctx.drawImage(orb, frame % 4 * 128, Math.floor(frame / 4) * 128, 128, 128, x - 56, spriteY - 126, 112, 112);
       }
@@ -543,7 +584,7 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       const bodyScale = unit.elite ? ELITE_RECRUIT.scale : 1;
       const air = airbornePose(unit, t);
       const bodyHeight = air && unit.recruitKind ? NEW_RECRUITS[unit.recruitKind].foot[1] : TROOP_BODY_HEIGHT;
-      const visibleHeight = bodyHeight * TROOP_RENDER_SCALE * bodyScale * recruitVisualScale(unit.recruitKind) + (air?.lift ?? 0);
+      const visibleHeight = bodyHeight * TROOP_RENDER_SCALE * bodyScale * recruitVisualScale(unit.recruitKind, unit.storyZombie, unit.storyBrawlerMinion, unit.storyDemonMinion) + (air?.lift ?? 0);
       if (entry && (y + 8 < top || (!unit.hero && y - visibleHeight - 3 > bottom))) return [];
       // Paint the fixed shadow on the ground before sorting or drawing the bodies.
       if (!unit.hero && !unit.storyBossForm) {
@@ -553,19 +594,18 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
       if (unit.hp && unit.storyBossForm && unit.hero === 'hero-brawler') {
         drawBrawlerShadow(unit.x, y, slamPose?.lift ?? 0);
         if (slamPose && slamPose.lift > 0) {
-          airActors.push({ y, draw: () => drawUnit(unit, y, bodyScale) });
+          heroActors.push({ y, draw: () => drawUnit(unit, y, bodyScale) });
           return [];
         }
       }
       const cast = unit.hp ? unit.heroUltimate?.cast : undefined;
       if (zhugeArt && zhugeFocus && cast?.zhuge) {
         const aim=cast.zhuge;
-        foregroundActors.push(() => {
-          const pose=drawZhugeUltimate(ctx,zhugeArt,aim,t-cast.startedAt);
-          const anchor={x:pose.foot.x,y:pose.foot.y-(pose.visibleBody?103:46)};
-          popupAnchors.set(unit.id,{...anchor,barTeam:unit.team});
-          overlayFor(unit.id,y).bar={...anchor,unit};
-        });
+        const age=t-cast.startedAt, pose=zhugeUltimatePose(aim,age);
+        const anchor={x:pose.foot.x,y:pose.foot.y-(pose.visibleBody?103:46)};
+        popupAnchors.set(unit.id,{...anchor,barTeam:unit.team});
+        overlayFor(unit.id,y).bar={...anchor,unit};
+        zhugeTopActors.push(() => drawZhugeUltimate(ctx,zhugeArt,aim,age, { body: art.heroUltimates?.zhugeBodyClear, rings: art.heroUltimates?.zhugeRings, air: art.heroUltimates?.zhugeRingsAir }));
         return [];
       }
       if (unit.hp && (caoFocus.has(unit.id) || zhouFocus.has(unit.id))) {
@@ -573,14 +613,16 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
         return [];
       }
       if (air) {
-        airActors.push({ y, draw: () => {
+        (unit.hero || unit.storyBossForm ? heroActors : airActors).push({ y, draw: () => {
           if (unit.airborne && !unit.hero && !unit.storyBossForm)
             drawTroopTeamMarker(ctx, unit, unit.x + air.sway, y - air.lift);
           drawUnit(unit, y, bodyScale, air);
         } });
         return [];
       }
-      return [{ y, draw: () => drawUnit(unit, y, bodyScale) }];
+      const actor = { y, draw: () => drawUnit(unit, y, bodyScale) };
+      if (unit.hero || unit.storyBossForm) { heroActors.push(actor); return []; }
+      return [actor];
     }),
     ...collectCoinDraws(ctx, art, state, debrisTime, coinCaptions.observe),
     ...present.map(({ team, cart }) => ({
@@ -617,20 +659,32 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
         }
         const key = art[pose.sprite] ? pose.sprite : lordRestSprite(team, state.phase);
         const image = art[key];
-        if (!image) return;
+        const attackAtlas = art[LORD_ATTACK_ATLAS];
+        const cel = attackAtlas ? lordAttackFrame(lord, state.phase, activeCannon, target?.hp ? target : undefined, t) : undefined;
+        if (!image && !cel) return;
         const frame = LORD_PORTRAITS[key];
-        const scale = lord.height / frame.h;
-        const idle = Math.sin(t * 3 + (team === 'ally' ? 0 : 1));
-        const attack = activeCannon?.flash ? Math.max(0, 1 - (t - activeCannon.flash.at) / MUZZLE_FLASH_TIME) : 0;
+        const scale = lord.height / LORD_SCALE_BASE;
+        const x = -frame.footX * scale, y = -frame.footY * scale;
+        const w = frame.w * scale, h = frame.h * scale;
         ctx.save();
         ctx.translate(footX, footY);
-        ctx.rotate((team === 'ally' ? -1 : 1) * (idle * .018 + (activeCannon?.aim ? -.045 : attack * .14)));
-        ctx.scale(1 + idle * .008, 1 - idle * .012);
-        ctx.drawImage(image, -frame.footX * scale, -lord.height, frame.w * scale, lord.height);
+        if (attackAtlas && cel) {
+          const cell = LORD_ATTACK_CELL;
+          ctx.drawImage(attackAtlas, cel.column * cell.w, cel.row * cell.h, cell.w, cell.h, x, y, w, h);
+        } else if (image) {
+          const idle = Math.sin(t * 3 + (team === 'ally' ? 0 : 1));
+          // Keep the legacy fallback motion if the atlas is unavailable.
+          const recoil = !attackAtlas && activeCannon?.flash ? Math.max(0, 1 - (t - activeCannon.flash.at) / MUZZLE_FLASH_TIME) : 0;
+          ctx.rotate((team === 'ally' ? -1 : 1) * (idle * .018 + (!attackAtlas && activeCannon?.aim ? -.045 : recoil * .14)));
+          if (!attackAtlas) ctx.scale(1 + idle * .008, 1 - idle * .012);
+          ctx.drawImage(image, x, y, w, h);
+        }
         ctx.restore();
       },
     })),
   ];
+  const demonEntrance = state.combat.demonLubuEntrance;
+  if (demonEntrance) heroActors.push({ y: demonEntrance.y, draw: () => drawDemonLubuEntrance(ctx, art, demonEntrance) });
   const leap = state.combat.brawlerLeap;
   if (leap) {
     const ground = layout.entryRenderY('enemy', leap.y, leap.startY, leap.centerY);
@@ -638,15 +692,32 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     if (frame && ground + 10 >= top) {
       actors.push({ y: ground - 1, draw: () => drawBrawlerShadow(leap.x, ground, leap.lift) });
       const actor = { y: ground, draw: () => drawBrawlerBoss(frame, leap.x, ground, leap.lift) };
-      (leap.lift > 0 ? airActors : actors).push(actor);
+      heroActors.push(actor);
     }
   }
-  if (rescue) {
+  if (state.combat.demonLubuSkills && !rescue && !state.combat.result) {
+    heroActors.push({ y: state.combat.demonLubuSkills.cast?.origin.y ?? 0,
+      draw: () => drawDemonLubuEffects(ctx, art, state.combat.demonLubuSkills!, t, false) });
+    for (const horse of state.combat.demonLubuSkills.horses) {
+      heroActors.push({ y: horse.origin.y + horse.dir.y * horse.previous,
+        draw: () => drawDemonLubuHorse(ctx, art, horse, t) });
+    }
+  }
+  if (rescue?.actor === 'demon-lubu') {
+    heroActors.push({ y: rescue.y, draw: () => {
+      const boss = rescue.bossId ? unitsById.get(rescue.bossId) : undefined;
+      if (cureAge < SCIENTIST_RESCUE.contact || !boss) drawDemonLubu(ctx, art, undefined, rescue.x, rescue.y, t);
+      else {
+        const frame = heroCombatFrame(art, 'hero-lu-bu', boss, t, false);
+        animatedHero('hero-lu-bu', frame, rescue.x, rescue.y, 2 * GENERAL_SCALE * frame.scale, 'enemy', t, 0, false, false);
+      }
+    } });
+  } else if (rescue) {
     const falling = cureAge < 0;
     const lift = falling ? (rescue.airborneLift ?? 0) * (1 - (rescueAge / RESCUE_LANDING_TIME) ** 2) : 0;
     const frame = rescue.actor === 'scientist' ? scientistRescueFrame(art, cureAge)
       : falling ? brawlerLeapFrame(art, 3) : brawlerRescueFrame(art, cureAge);
-    if (frame) actors.push({ y: rescue.y, draw: () => {
+    if (frame) heroActors.push({ y: rescue.y, draw: () => {
       const gold = bossCoinGoldFlash(state.combat.bossHitCoins, rescue.bossId, hitTime);
       if (rescue.actor === 'scientist') drawBoss(frame, rescue.x, rescue.y, 1, gold);
       else {
@@ -660,7 +731,7 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   if (approach) {
     const ground = layout.entryRenderY('enemy', approach.y, approach.startY, approach.centerY);
     const frame = scientistEntranceFrame(art, approach.centerY - approach.y);
-    if (frame) actors.push({ y: ground, draw: () => drawBoss(frame, approach.x, ground) });
+    if (frame) heroActors.push({ y: ground, draw: () => drawBoss(frame, approach.x, ground) });
   }
   for (const shot of projectiles) if (shot.heroCast) remainingWaves[shot.team]++;
   for (const shot of projectiles) {
@@ -669,12 +740,12 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     if (pose) {
       // Every projectile keeps its main silhouette and depth. Trails and secondary marks have a budget.
       const detailed = remainingWaves[projectile.team]-- <= MAX_DETAILED_WAVES_PER_TEAM;
-      actors.push({ y: pose.depthY, draw: () => drawProjectile(ctx, projectile, projectileAlpha, pose, detailed, art.heroSkills) });
+      heroActors.push({ y: pose.depthY, draw: () => drawProjectile(ctx, projectile, projectileAlpha, pose, detailed, art.heroSkills) });
     } else overlayProjectiles.push(projectile);
   }
   const heroCues = state.combat.heroSkillCues ?? [];
   for (const cue of heroCues) if (cue.kind === 'muzzle' || (cue.kind === 'chain' && !state.combat.result)) {
-    actors.push({ y: cue.depthY, draw: () => drawHeroSkillCue(ctx, art.heroSkills, cue, hitTime) });
+    heroActors.push({ y: cue.depthY, draw: () => drawHeroSkillCue(ctx, art.heroSkills, cue, hitTime) });
   }
   actors.sort((a, b) => a.y - b.y);
   const detail = detailForImpacts(impacts, shellMisses, hitTime);
@@ -684,13 +755,15 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     if (hitTime >= hit.at && hitTime - hit.at < HIT_FLASH_TIME) hitTargets.add(hit.targetId);
     if (hit.kind === 'shell' && !hit.visualLift) drawShellGround(ctx, hit, hitTime, compactEffects && hit.target !== 'cart' ? .65 : 1, detail.shell.has(hit));
     else if (isSkillImpact(hit)) {
-      if (!hit.caoUltimate && !hit.zhugeUltimate && !hit.zhouUltimate && detail.skill.has(hit)) drawSkillGround(ctx, hit, hitTime, art.heroSkills);
+      if (!hit.caoUltimate && !hit.zhugeUltimate && !hit.zhouUltimate && detail.skill.has(hit))
+        heroActors.push({ y: (hit.groundY ?? hit.y + 21) - .01, draw: () => drawSkillGround(ctx, hit, hitTime, art.heroSkills) });
       const pose = hit.target === 'soldier' ? skillHitPose(hit, hitTime) : undefined;
       if (pose) contactPoses.set(hit.targetId, pose);
     }
   }
   for (const actor of actors) actor.draw();
   for (const actor of airActors.sort((a, b) => a.y - b.y)) actor.draw();
+  for (const actor of heroActors.sort((a, b) => a.y - b.y)) actor.draw();
   if (art.scientistBlink && !state.combat.result) {
     for (const unit of units) if (unit.hp && unit.scientistCast) drawScientistBlink(ctx, art.scientistBlink, unit.scientistCast, t);
   }
@@ -724,14 +797,26 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     const point = brawlerFistPoint(fist, t);
     drawBrawlerPunchFx(ctx, art.brawlerPunchFx, fist.origin, fist.aim, t - fist.at, 'fist', fist.boss, fist.contact, point);
   }
+  // Cap only secondary visual stamps in crowds; damage and the primary skill remain untouched.
+  const demonContacts = new Set<string>();
+  for (const hit of impacts) if (hit.demonLubuImpact && hitTime >= hit.at && hitTime - hit.at < .36 && demonContacts.size < 12) {
+    const key = `${hit.targetId}:${hit.at}`;
+    if (!demonContacts.has(key)) { demonContacts.add(key); drawDemonLubuImpact(ctx, art, hit, hitTime); }
+  }
   if (rescue && rescueSource && cureAge >= 0) drawScientistRescue(ctx, art, rescue, rescueSource, debrisTime - dropTime);
   for (const cue of heroCues) if (cue.kind !== 'muzzle' && cue.kind !== 'chain') drawHeroSkillCue(ctx, art.heroSkills, cue, hitTime);
   for (const miss of shellMisses) drawShellImpact(ctx, miss, hitTime, detail.shell.has(miss));
   drawOrderImpact(ctx, state.combat.orderVolley, hitTime);
-  if (caoFocus.size || zhugeFocus || zhouFocus.size) {
-    ctx.save(); ctx.globalAlpha=.60; ctx.fillStyle='#000';
-    ctx.fillRect(minWorld.x,minWorld.y,maxWorld.x-minWorld.x,maxWorld.y-minWorld.y);
-    ctx.restore();
+  const caoStarts = caoArt && !preparing && !state.combat.result
+    ? units.flatMap(u => u.hp && u.heroUltimate?.cast?.cao ? [u.heroUltimate.cast.startedAt] : []) : [];
+  const caoMask = caoUltimateMaskAlpha(state.combat, t, caoStarts, caoWaves.length > 0, !!state.combat.result || preparing);
+  const ultimateMask = zhugeFocus || zhouFocus.size ? .60 : caoMask;
+  if (ultimateMask > 0 || caoFocus.size || zhugeFocus || zhouFocus.size) {
+    if (ultimateMask > 0) {
+      ctx.save(); ctx.globalAlpha=ultimateMask; ctx.fillStyle='#000';
+      ctx.fillRect(minWorld.x,minWorld.y,maxWorld.x-minWorld.x,maxWorld.y-minWorld.y);
+      ctx.restore();
+    }
     for (const paint of foregroundActors) paint();
     if (caoArt) for (const wave of caoWaves) drawCaoWave(ctx,caoArt,wave,t);
     if (zhouArt) for (const strike of zhouStrikes) drawZhouStrike(ctx,zhouArt,strike,t);
@@ -765,7 +850,7 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     return unit ? renderFootY(unit) : hit.groundY ?? hit.y;
   };
   const cartPopups: (() => void)[] = [];
-  const captionObstacles: Rect[] = [];
+  const captionObstacles: Rect[] = [...bossBodyObstacles];
   if (impacts.length) {
     const margin = Math.min(4, view.width / 4, view.height / 4);
     const min = layout.toWorld(margin - shake.x, margin - shake.y);
@@ -773,7 +858,7 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
     // Foreground units get first choice of nearby positions, without changing painter order.
     const frontFirst = [...impacts].sort((a, b) => popupDepth(b) - popupDepth(a));
     for (const { hit, bounds, paint } of layoutDamagePopups(ctx, art, frontFirst.map(presentHit), hitTime, popupAnchors,
-      { ...min, w: max.x - min.x, h: max.y - min.y })) {
+      { ...min, w: max.x - min.x, h: max.y - min.y }, bossBodyObstacles)) {
       if (coinCaptions.active) captionObstacles.push(bounds);
       if (hit.target === 'cart') cartPopups.push(paint);
       else overlayFor(hit.targetId, popupDepth(hit)).popups.push(paint);
@@ -781,7 +866,14 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   }
   const paintUnitBar = ({ unit, x, y }: NonNullable<UnitOverlay['bar']>) => {
     if (!unit.hero) { drawTroopHealth(ctx, art, unit, x, y, hitTime); return; }
-    drawGeneralHealth(ctx, art, unit.team, x, y, unit.hp, unit.maxHp);
+    drawGeneralHealth(ctx, art, unit.team, x, y, unit.hp, unit.maxHp, trailingTroopHp(unit, hitTime));
+    const ultimate = unit.team === 'ally' ? unit.heroUltimate : undefined;
+    if (ultimate && !ultimate.cast && !heroUltimateReady(ultimate, t) && ultimate.cooldownReadyAt !== undefined) {
+      const seconds = Math.max(0, Math.ceil(ultimate.cooldownReadyAt - t));
+      ctx.save(); ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3; ctx.strokeStyle = '#322016'; ctx.fillStyle = '#ffe6a6';
+      ctx.strokeText(`${seconds}s`, x - 39, y + 7); ctx.fillText(`${seconds}s`, x - 39, y + 7); ctx.restore();
+    }
     if (unit.hero && (state.combat.progressions?.[unit.team] ?? (unit.team === 'ally' ? state.combat.progression : undefined))) {
       ctx.save();
       ctx.font = 'bold 16px sans-serif';
@@ -815,6 +907,13 @@ export function drawField(ctx: CanvasRenderingContext2D, art: Art, state: FieldS
   for (const overlay of [...unitOverlays.values()].sort((a, b) => a.depth - b.depth)) {
     if (overlay.bar) paintUnitBar(overlay.bar);
     for (const paint of overlay.popups) paint();
+  }
+  // The ultimate cinematic is world-space but above units, names, health bars and
+  // damage/coin captions. Screen HUD remains on top and is still interactive.
+  if (zhugeTopActors.length) {
+    ctx.save(); ctx.globalAlpha = 1;
+    for (const paint of zhugeTopActors) paint();
+    ctx.restore();
   }
   ctx.restore();
 

@@ -20,6 +20,7 @@ test('ordinary and ultimate descriptors keep the public exports, ordered group, 
     ['guanBody', 'assets/battle/vfx/ultimate-guan-body-spin.webp'],
     ['guanSpin', 'assets/battle/vfx/ultimate-guan-approved-spin.webp'],
   ]);
+  assert(HERO_ULTIMATE_IMAGES.some(([key, path]) => key === 'guanOuter' && path === 'assets/battle/vfx/ultimate-guan-outer.webp'));
   const normalKeys = new Set<string>(HERO_SKILL_SOURCES.map(([key]) => key));
   assert(HERO_ULTIMATE_IMAGES.every(([key]) => !normalKeys.has(key)));
 

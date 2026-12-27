@@ -193,7 +193,7 @@ function overlapScore(box: Rect, placed: readonly Rect[], stopAt = Infinity) {
 }
 
 export function layoutDamagePopups(ctx: CanvasRenderingContext2D, art: Art, hits: readonly Impact[], time: number,
-  anchors: ReadonlyMap<string, DamagePopupAnchor>, view?: Rect) {
+  anchors: ReadonlyMap<string, DamagePopupAnchor>, view?: Rect, protectedBodies: readonly Rect[] = []) {
   const placed: Rect[] = [];
   const result: { hit: Impact; bounds: Rect; paint: () => void }[] = [];
   const leaderHit = new Map<string, Impact>();
@@ -225,8 +225,24 @@ export function layoutDamagePopups(ctx: CanvasRenderingContext2D, art: Art, hits
         }
       }
     }
-    // Even when the screen is crowded, each damage segment gets its own popup.
-    const position = popup.place(bestX, bestY);
+    // Keep an actual story Boss visible even when numbers from nearby units overlap it.
+    // Search farther only for a collision with a protected body; otherwise preserve the
+    // usual compact layout. If no safe location exists, omit the visual, not damage.
+    let position = popup.place(bestX, bestY);
+    if (protectedBodies.some(body => overlapArea(popup.bounds(position), body) > 0)) {
+      let found = false, score = Infinity;
+      for (const dy of [0, -48, 48, -96, 96, -160, 160, -240, 240, -320, 320]) {
+        for (const dx of [-100, 100, -180, 180, -260, 260, -360, 360, 0]) {
+          const trial = popup.place(lane + dx, dy);
+          const ink = popup.bounds(trial);
+          if (protectedBodies.some(body => overlapArea(ink, body) > 0)) continue;
+          const reserved = popup.reserve(lane + dx, dy);
+          const candidate = overlapScore(reserved, placed) * 1000 + Math.abs(dx) + Math.abs(dy);
+          if (candidate < score) { found = true; score = candidate; position = trial; best = reserved; }
+        }
+      }
+      if (!found) continue;
+    }
     result.push({ hit, bounds: popup.bounds(position), paint: () => popup.paint(position, leaderHit.get(hit.targetId) === hit) });
     placed.push(best);
   }
@@ -256,6 +272,15 @@ function paintBarLayer(ctx: CanvasRenderingContext2D, art: Art, key: HudSprite, 
   }, fallback, fraction);
 }
 
+/** A loss segment occupies only the part removed by the most recent hit. */
+function paintLossSegment(ctx: CanvasRenderingContext2D, art: Art, fill: Rect, life: number, trail: number) {
+  const start = clamp01(life), end = clamp01(trail);
+  if (end <= start) return;
+  if (!art.hud?.['troop-hp-loss']) ctx.save();
+  paintBarSprite(ctx, art, 'troop-hp-loss', { ...fill, x: fill.x + fill.w * start, w: fill.w * (end - start) }, '#fff');
+  if (!art.hud?.['troop-hp-loss']) ctx.restore();
+}
+
 // Troop bars are graphical only; damage popups render separately above them.
 export function drawTroopHealth(ctx: CanvasRenderingContext2D, art: Art, unit: Soldier, x: number, y: number, time: number,
   hud?: { width: number; scale: number }) {
@@ -274,8 +299,11 @@ export function drawTroopHealth(ctx: CanvasRenderingContext2D, art: Art, unit: S
   const fallback = !art.hud?.[base] || !art.hud[color] || (trail > life && !art.hud['troop-hp-loss']);
   if (fallback) ctx.save();
   paintBarSprite(ctx, art, base, dest, '#21130b');
-  if (trail > life) paintBarSprite(ctx, art, 'troop-hp-loss', fill, '#fff', trail);
   paintBarSprite(ctx, art, color, fill, unit.team === 'ally' ? '#90ee54' : '#ef4425', life);
+  if (trail > life) {
+    const start = clamp01(life), end = clamp01(trail);
+    paintBarSprite(ctx, art, 'troop-hp-loss', { ...fill, x: fill.x + fill.w * start, w: fill.w * (end - start) }, '#fff');
+  }
   if (fallback) ctx.restore();
   // Preserve HP colors and show team only around the existing transient troop bar.
   ctx.save();
@@ -286,13 +314,16 @@ export function drawTroopHealth(ctx: CanvasRenderingContext2D, art: Art, unit: S
   ctx.restore();
 }
 
-function paintCartHealthLayers(ctx: CanvasRenderingContext2D, art: Art, team: Team, dest: Rect, hp: number, maxHp: number) {
+function paintCartHealthLayers(ctx: CanvasRenderingContext2D, art: Art, team: Team, dest: Rect, hp: number, maxHp: number, trailHp: number) {
   const base = `cart-hp-${team}-base` as const;
   paintBarLayer(ctx, art, base, base, dest, '#1e120c');
   paintBarLayer(ctx, art, `cart-hp-${team}-fill`, base, dest, team === 'ally' ? '#90ee54' : '#ef4425', hp / maxHp);
+  const src = HUD_SPRITES[`cart-hp-${team}-fill`], frame = HUD_SPRITES[base];
+  const sx = dest.w / frame.w, sy = dest.h / frame.h;
+  paintLossSegment(ctx, art, { x: dest.x + (src.x - frame.x) * sx, y: dest.y + (src.y - frame.y) * sy, w: src.w * sx, h: src.h * sy }, hp / maxHp, trailHp / maxHp);
 }
 
-export function drawGeneralHealth(ctx: CanvasRenderingContext2D, art: Art, team: Team, x: number, y: number, hp: number, maxHp: number) {
+export function drawGeneralHealth(ctx: CanvasRenderingContext2D, art: Art, team: Team, x: number, y: number, hp: number, maxHp: number, trailHp = hp) {
   const { base, fill } = GENERAL_BAR;
   const baseKey = `cart-hp-${team}-base` as const, fillKey = `cart-hp-${team}-fill` as const;
   const fallback = !art.hud?.[baseKey] || !art.hud[fillKey];
@@ -300,11 +331,12 @@ export function drawGeneralHealth(ctx: CanvasRenderingContext2D, art: Art, team:
   paintBarSprite(ctx, art, baseKey, { ...base, x: x - base.w / 2, y }, '#1e120c');
   paintBarSprite(ctx, art, fillKey, { ...fill, x: x - fill.w / 2, y: y + (base.h - fill.h) / 2 },
     team === 'ally' ? '#90ee54' : '#ef4425', hp / maxHp);
+  paintLossSegment(ctx, art, { ...fill, x: x - fill.w / 2, y: y + (base.h - fill.h) / 2 }, hp / maxHp, trailHp / maxHp);
   if (fallback) ctx.restore();
 }
 
 export function drawCartHealth(ctx: CanvasRenderingContext2D, art: Art, team: Team, dest: Rect, hp: number, maxHp: number,
-  nickname = team === 'ally' ? '主公' : '敌方') {
+  nickname = team === 'ally' ? '主公' : '敌方', trailHp = hp) {
   const text = `${Math.ceil(Math.max(0, hp))}/${maxHp}`;
   const base = `cart-hp-${team}-base` as const, fill = `cart-hp-${team}-fill` as const;
   const scale = dest.w / HUD_SPRITES[base].w;
@@ -313,15 +345,15 @@ export function drawCartHealth(ctx: CanvasRenderingContext2D, art: Art, team: Te
   const half = Math.max(dest.w / 2 + 2, (nickname.length * 28 + 12) * scale / 2, (width / 2 + HUD_DIGITS.tileW) * scale);
   if (drawCachedLayer(ctx, `cart-${team}`, { x: dest.x + dest.w / 2 - half, y: dest.y - 48 * scale,
     w: half * 2, h: dest.h + 58 * scale },
-    [dest.x, dest.y, dest.w, dest.h, hp, maxHp, nickname, art.hud?.[base], art.hud?.[fill], art.hud?.['battle-digits']],
-    target => paintCartHealth(target, art, team, dest, hp, maxHp, nickname, text, width, scale))) return;
-  paintCartHealth(ctx, art, team, dest, hp, maxHp, nickname, text, width, scale);
+    [dest.x, dest.y, dest.w, dest.h, hp, maxHp, trailHp, nickname, art.hud?.[base], art.hud?.[fill], art.hud?.['troop-hp-loss'], art.hud?.['battle-digits']],
+    target => paintCartHealth(target, art, team, dest, hp, maxHp, nickname, text, width, scale, trailHp))) return;
+  paintCartHealth(ctx, art, team, dest, hp, maxHp, nickname, text, width, scale, trailHp);
 }
 
 function paintCartHealth(ctx: CanvasRenderingContext2D, art: Art, team: Team, dest: Rect, hp: number, maxHp: number,
-  nickname: string, text: string, width: number, scale: number) {
+  nickname: string, text: string, width: number, scale: number, trailHp: number) {
   ctx.save();
-  paintCartHealthLayers(ctx, art, team, dest, hp, maxHp);
+  paintCartHealthLayers(ctx, art, team, dest, hp, maxHp, trailHp);
   drawNumber(ctx, art, text, 6, dest.x + (dest.w - width * scale) / 2, dest.y + dest.h / 2, scale);
   const x = dest.x + dest.w / 2, y = dest.y - 24 * scale;
   ctx.font = `bold ${24 * scale}px sans-serif`;

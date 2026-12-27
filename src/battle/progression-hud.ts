@@ -51,6 +51,11 @@ export function progressionLayout(view: Viewport, layout: ReturnType<typeof batt
       rect: hit(faces[1]), disabled: !p.canRefresh || p.coins < HERO_REFRESH_COST },
   ];
 
+  const autoSize = Math.min(48, right - i.left, bottom - i.top);
+  const autoControl: Control = { action: 'toggle-auto-battle', label: '\u81ea\u52a8\u6218\u6597',
+    rect: { x: clamp(right - autoSize - 8, i.left, right - autoSize),
+      y: clamp(faces[1].y - autoSize - 38 * layout.scale, i.top, bottom - autoSize), w: autoSize, h: autoSize } };
+
   const card = HUD_SPRITES['progression-card-green'];
   const prompt = HUD_SPRITES['progression-card-prompt'];
   const badge = HUD_SPRITES['progression-card-recommended'];
@@ -78,7 +83,7 @@ export function progressionLayout(view: Viewport, layout: ReturnType<typeof batt
     x: cardsMid + (prompt.x - card.x - stride - card.w / 2) * scale,
     y: cardsY + (prompt.y - card.y) * scale, w: prompt.w * scale, h: prompt.h * scale,
   };
-  return { controls: n ? offerControls : buttons, buttons, faces, offerControls, scale, promptRect, recommended };
+  return { controls: n ? offerControls : [...buttons, autoControl], buttons, faces, offerControls, autoControl, scale, promptRect, recommended };
 }
 
 function sprite(ctx: CanvasRenderingContext2D, art: Art, key: HudSprite, r: Rect) {
@@ -86,8 +91,58 @@ function sprite(ctx: CanvasRenderingContext2D, art: Art, key: HudSprite, r: Rect
   if (image) ctx.drawImage(image, r.x, r.y, r.w, r.h);
 }
 
+/** Cream circular control matching the battle pause button, with a loop/A auto icon. */
+export function drawAutoBattleButton(ctx: CanvasRenderingContext2D, r: Rect, enabled: boolean, time = 0) {
+  const x = r.x + r.w / 2, y = r.y + r.h / 2, size = Math.min(r.w, r.h) * .7;
+  const radius = size * .38;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x, y + size * .045, radius, 0, Math.PI * 2);
+  ctx.fillStyle = '#70422c'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = enabled ? '#ffe1a0' : '#fff5dc'; ctx.fill();
+  ctx.lineWidth = size * .045; ctx.strokeStyle = '#70422c'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, radius * .84, 0, Math.PI * 2);
+  ctx.lineWidth = size * .025; ctx.strokeStyle = enabled ? '#d8943a' : '#ffffff'; ctx.stroke();
+  // Rotate only the two-arrow loop; the button rim and text stay upright.
+  ctx.save();
+  const angle = enabled ? (time % 2.4) * Math.PI * 2 / 2.4 : 0;
+  if (angle) { ctx.translate(x, y); ctx.rotate(angle); ctx.translate(-x, -y); }
+  ctx.strokeStyle = '#805033'; ctx.fillStyle = '#805033';
+  ctx.lineWidth = size * .045; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(x, y, size * .22, Math.PI * 1.08, Math.PI * 1.85);
+  ctx.moveTo(x + size * .21, y + size * .06);
+  ctx.arc(x, y, size * .22, Math.PI * .08, Math.PI * .85);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x + size * .22, y - size * .14); ctx.lineTo(x + size * .23, y - size * .01); ctx.lineTo(x + size * .10, y - size * .07); ctx.closePath();
+  ctx.moveTo(x - size * .22, y + size * .14); ctx.lineTo(x - size * .23, y + size * .01); ctx.lineTo(x - size * .10, y + size * .07); ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  text(ctx, 'A', x, y + size * .005, size * .25, '#805033', true);
+  ctx.font = `bold ${size * .36}px sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, size * .075);
+  ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff';
+  const labelY = y + radius + size * .25;
+  ctx.strokeText('\u81ea\u52a8', x, labelY);
+  ctx.fillText('\u81ea\u52a8', x, labelY);
+  ctx.restore();
+}
+
+/** Match the circular button face rather than tinting the larger touch target. */
+export function drawAutoBattlePressFeedback(ctx: CanvasRenderingContext2D, r: Rect) {
+  const size = Math.min(r.w, r.h) * .7;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(r.x + r.w / 2, r.y + r.h / 2, size * .38, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(47,25,13,.30)'; ctx.fill();
+  ctx.lineWidth = Math.max(1, size * .06); ctx.strokeStyle = 'rgba(255,242,199,.95)'; ctx.stroke();
+  ctx.restore();
+}
+
 export function drawProgressionHud(ctx: CanvasRenderingContext2D, art: Art, view: Viewport, p: PlayerProgression,
-  layout: NonNullable<ManagementLayout>) {
+  layout: NonNullable<ManagementLayout>, autoBattle = false, time = 0) {
   ctx.save();
   for (const [idx, [key, cost]] of BUTTON_ART.entries()) {
     const r = layout.faces[idx];
@@ -107,6 +162,9 @@ export function drawProgressionHud(ctx: CanvasRenderingContext2D, art: Art, view
       ctx.fillStyle = '#215715';
       ctx.fillText(`${p.lordLevel}级`, r.x + 147 * s, r.y + 40 * s, 39 * s);
     }
+  }
+  if (!layout.offerControls.length) {
+    drawAutoBattleButton(ctx, layout.autoControl.rect, autoBattle, time);
   }
   if (layout.offerControls.length) {
     sprite(ctx, art, 'progression-card-shade', { x: 0, y: 0, w: view.width, h: view.height });

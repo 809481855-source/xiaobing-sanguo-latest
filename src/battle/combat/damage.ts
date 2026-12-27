@@ -17,7 +17,7 @@ export function usesTroopHealthBar(unit: Pick<Soldier, 'hero' | 'storyBossForm'>
   return !unit.hero || !!unit.storyBossForm;
 }
 
-export function trailingTroopHp(unit: Pick<Soldier, 'hp' | 'hpLoss'>, time: number) {
+export function trailingTroopHp(unit: Pick<Target, 'hp' | 'hpLoss'>, time: number) {
   if (!unit.hpLoss) return unit.hp;
   const p = Math.max(0, Math.min(1, (time - unit.hpLoss.at - HP_LOSS_HOLD) / HP_LOSS_DRAIN));
   return unit.hp + Math.max(0, unit.hpLoss.from - unit.hp) * (1 - p);
@@ -59,7 +59,7 @@ export function damageAfterDefense({ target, amount, kind, canHitAir }: Damage, 
 export function applyDamage(damage: readonly Damage[], impacts: Impact[], deaths: SoldierDeath[], misses: ShellMiss[], time: number, random: () => number, onApplied?: (hit: Damage) => void) {
   // Resolve after both teams' actions so simultaneous lethal attacks can trade.
   for (const hit of damage) {
-    const { target, kind, team, style, direction, landing, knockback, knockup, shellTint, skillMark, sourceHeroId, caoUltimate, zhugeUltimate, zhouUltimate, brawlerPunch, groundShatter } = hit;
+    const { target, kind, team, style, direction, landing, knockback, knockup, shellTint, skillMark, sourceHeroId, caoUltimate, zhugeUltimate, zhouUltimate, brawlerPunch, groundShatter, demonLubuImpact } = hit;
     const applied = Math.min(target.hp, damageAfterDefense(hit, time));
     const visual = shellTint ? { shellTint } : undefined;
     if (applied <= 0) {
@@ -68,9 +68,7 @@ export function applyDamage(damage: readonly Damage[], impacts: Impact[], deaths
       continue;
     }
     const troopBar = target.kind === 'soldier' && usesTroopHealthBar(target);
-    if (troopBar) {
-      target.hpLoss = { from: trailingTroopHp(target, time), at: time };
-    }
+    target.hpLoss = { from: target.hp, at: time };
     target.hp -= applied;
     onApplied?.(hit);
     if (target.kind === 'cart') shedCartParts(target, time, random);
@@ -88,7 +86,7 @@ export function applyDamage(damage: readonly Damage[], impacts: Impact[], deaths
     const critical = (kind === 'melee' || kind === 'wave') && isHeroAttackStyle(style);
     const lift = target.kind === 'soldier' ? airborneLift(target, time) : 0;
     impacts.push({ x: target.x, y: hitY(target), kind, target: target.kind, targetId: target.id, team, damage: applied, at: time, numberLane: nextNumberLane(impacts, target.id, time), style,
-      ...(lift && { visualLift: lift }), ...(critical && { critical }), ...(knockup && { tornado: true }), ...(direction && { direction, groundY: target.y }), ...landing, ...visual, ...(caoUltimate && { caoUltimate }), ...(zhugeUltimate && { zhugeUltimate }), ...(zhouUltimate && { zhouUltimate }), ...(brawlerPunch && { brawlerPunch }), ...(groundShatter && { groundShatter }), ...(skillMark && { skillMark }) });
+      ...(lift && { visualLift: lift }), ...(critical && { critical }), ...(knockup && { tornado: true }), ...(direction && { direction, groundY: target.y }), ...landing, ...visual, ...(caoUltimate && { caoUltimate }), ...(zhugeUltimate && { zhugeUltimate }), ...(zhouUltimate && { zhouUltimate }), ...(brawlerPunch && { brawlerPunch }), ...(groundShatter && { groundShatter }), ...(demonLubuImpact && { demonLubuImpact }), ...(skillMark && { skillMark }) });
     if (!target.hp) {
       if (target.kind === 'soldier') {
         if (!target.hero || target.storyBossForm) deaths.push({ id: target.id, x: target.x, y: target.y, at: time, team: target.team, killer: team,

@@ -77,20 +77,8 @@ export class ChallengeCombat extends CombatCore {
     for (let i = 0; i < count; i++) {
       const { lane, troop } = group[i];
       const centeredLane = lane + (group.length - count) / 2;
-      const x = 106 + centeredLane * 126 + (this.random() - .5) * 24;
-      const y = -38 - (i % 2) * 34 - this.random() * 25;
-      const { hp, damage } = wave.troopStats[troop];
-      const elite = this.waveElites && this.isScheduledElite(this.spawnedEnemies + i);
-      // Vary landing depth without consuming extra scenario RNG.
-      const n = this.spawnedEnemies + i;
-      const landY = 185 + (n * 83 % 241);
-      const landX = Math.max(DEFENSE_ARENA.left + 16, Math.min(DEFENSE_ARENA.right - 16, x + (n % 3 - 1) * 24));
-      const entry = this.airdrop
-        ? { startY: y, mergeY: landY, destination: { x: landX, y: landY }, merged: false,
-            airdrop: { startX: x, startedAt: time, duration: 3.1 + (n % 4) * .22, sway: (n % 2 ? 1 : -1) * (8 + n % 3 * 4) } }
-        : { startY: y, mergeY: 108, destination: { x, y: 138 }, merged: false };
-      this.roster.spawnRecruit({ team: 'enemy', troop, x, y }, time, entry,
-        { maxHp: hp, damage, moveSpeed: this.waves.moveSpeedByTroop[troop], elite });
+      this.spawnDefenseRecruit(troop, centeredLane, i, this.spawnedEnemies + i, time, wave.troopStats[troop],
+        () => this.waveElites && this.isScheduledElite(this.spawnedEnemies + i));
     }
     this.waveNumber = this.waveIndex + 1;
     this.spawnedEnemies += count;
@@ -104,6 +92,22 @@ export class ChallengeCombat extends CombatCore {
       this.batch = 0;
       this.spawnedInWave = 0;
     }
+  }
+
+  /** Shared entrance for scheduled enemies, including story elite escorts. */
+  protected spawnDefenseRecruit(troop: SoldierSpawn['troop'], lane: number, index: number, ordinal: number,
+    time: number, stats: { hp: number; damage: number }, elite: boolean | (() => boolean) = false) {
+    const x = 106 + lane * 126 + (this.random() - .5) * 24;
+    const y = -38 - (index % 2) * 34 - this.random() * 25;
+    const isElite = typeof elite === 'function' ? elite() : elite;
+    const landY = 185 + (ordinal * 83 % 241);
+    const landX = Math.max(DEFENSE_ARENA.left + 16, Math.min(DEFENSE_ARENA.right - 16, x + (ordinal % 3 - 1) * 24));
+    const entry = this.airdrop
+      ? { startY: y, mergeY: landY, destination: { x: landX, y: landY }, merged: false,
+          airdrop: { startX: x, startedAt: time, duration: 3.1 + (ordinal % 4) * .22, sway: (ordinal % 2 ? 1 : -1) * (8 + ordinal % 3 * 4) } }
+      : { startY: y, mergeY: 108, destination: { x, y: 138 }, merged: false };
+    return this.roster.spawnRecruit({ team: 'enemy', troop, x, y }, time, entry,
+      { maxHp: stats.hp, damage: stats.damage, moveSpeed: this.waves.moveSpeedByTroop[troop], elite: isElite });
   }
 
   protected get noEnemiesRemain() {

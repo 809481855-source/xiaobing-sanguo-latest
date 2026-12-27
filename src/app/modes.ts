@@ -1,27 +1,24 @@
 import { drawModeBackground } from '../battle/login.ts';
+import { modeDockFrame, modeSceneFrame } from './mode-stage.ts';
 import { fill, text } from '../battle/hud.ts';
-import { clamp, NO_INSETS } from '../battle/layout.ts';
 import type { Control, Viewport } from '../battle/layout.ts';
 
 const MODES = [
-  { action: 'mode-versus', name: '对战模式', caption: '两军交锋 · 击毁敌方战车', color: '#8e422c', dark: '#4e261e', light: '#ffd19b' },
-  { action: 'mode-challenge', name: '闯关', caption: '抵御来袭 · 守护我方战车', color: '#466148', dark: '#283d2a', light: '#dbe7b2' },
-  { action: 'mode-story', name: '剧情模式', caption: '穿越时空 · 治愈异界首领', color: '#766092', dark: '#473554', light: '#e6c7f4' },
-  { action: 'mode-heroes', name: '英雄图鉴', caption: '查看英雄 · 设置出阵名单', color: '#7e5735', dark: '#4d3625', light: '#ffe0a8' },
+  { action: 'mode-versus', name: '对战模式', caption: '击毁敌方战车', color: '#8e422c', dark: '#4e261e', light: '#ffd19b' },
+  { action: 'mode-challenge', name: '闯关', caption: '守住我方战车', color: '#466148', dark: '#283d2a', light: '#dbe7b2' },
+  { action: 'mode-story', name: '剧情模式', caption: '穿越时空 · 治愈首领', color: '#766092', dark: '#473554', light: '#e6c7f4' },
+  { action: 'mode-heroes', name: '英雄图鉴', caption: '设置出阵名单', color: '#7e5735', dark: '#4d3625', light: '#ffe0a8' },
 ] as const;
 
-export function modeLayout(view: Viewport): Control[] {
-  const i = view.insets ?? NO_INSETS;
-  const w = Math.min(280, Math.max(1, view.width - i.left - i.right - 48));
-  const safeH = view.height - i.top - i.bottom;
-  const h = clamp(safeH * .075, 48, 64);
-  const gap = 8;
-  const bottom = i.top + safeH - Math.max(16, safeH * .045);
-  const y = Math.max(i.top + 36, bottom - MODES.length * h - (MODES.length - 1) * gap);
-  return MODES.map(({ action, name }, index) => ({ action, label: name,
-    rect: { x: (view.width + i.left - i.right - w) / 2, y: y + index * (h + gap), w, h },
+export function modeMenuLayout(view: Viewport) {
+  const { x, y, w, columns, cellW, cellH, gap } = modeDockFrame(view);
+  const controls: Control[] = MODES.map(({ action, name }, index) => ({ action, label: name,
+    rect: { x: x + index % columns * (cellW + gap), y: y + Math.floor(index / columns) * (cellH + gap), w: cellW, h: cellH },
   }));
+  return { controls, statusX: x + w / 2, statusY: y - 11 };
 }
+
+export const modeLayout = (view: Viewport): Control[] => modeMenuLayout(view).controls;
 
 function crest(ctx: CanvasRenderingContext2D, x: number, y: number, index: number, color: string) {
   ctx.save();
@@ -53,25 +50,48 @@ function crest(ctx: CanvasRenderingContext2D, x: number, y: number, index: numbe
   ctx.restore();
 }
 
-export function drawModes(ctx: CanvasRenderingContext2D, view: Viewport, image: CanvasImageSource | undefined, controls: readonly Control[], opacity = 1) {
-  drawModeBackground(ctx, view, image);
-  const first = controls[0].rect;
+export function drawModes(ctx: CanvasRenderingContext2D, view: Viewport, image: CanvasImageSource | undefined,
+  controls: readonly Control[], opacity = 1, drawScene?: () => void) {
+  drawModeBackground(ctx, view, image, 0, modeSceneFrame(view));
+  drawScene?.();
+  if (opacity <= 0) return;
+  const fadeTop = modeDockFrame(view).y - 16;
   ctx.save();
-  ctx.globalAlpha = opacity;
-  text(ctx, '选择玩法', first.x + first.w / 2, first.y - 20, 16, '#ffe4af', true);
-  controls.forEach(({ rect: r }, index) => {
+  ctx.globalAlpha *= opacity;
+  // Keep the road clear; the backing only darkens the foreground under the buttons.
+  const backing = ctx.createLinearGradient(0, fadeTop, 0, view.height);
+  backing.addColorStop(0, '#21171300');
+  backing.addColorStop(.48, '#21171360');
+  backing.addColorStop(1, '#211713b8');
+  ctx.fillStyle = backing;
+  ctx.fillRect(0, fadeTop, view.width, view.height - fadeTop);
+  controls.forEach(({ rect: r, disabled }, index) => {
     const mode = MODES[index];
     const tint = ctx.createLinearGradient(r.x, r.y, r.x, r.y + r.h);
     tint.addColorStop(0, mode.color); tint.addColorStop(1, mode.dark);
-    fill(ctx, { ...r, y: r.y + 4 }, 13, '#221a16');
-    fill(ctx, r, 13, mode.light);
-    fill(ctx, { x: r.x + 2, y: r.y + 2, w: r.w - 4, h: r.h - 4 }, 11, tint);
+    ctx.save();
+    if (disabled) ctx.globalAlpha *= .7;
+    fill(ctx, { ...r, y: r.y + 2 }, 11, '#35241c75');
+    fill(ctx, r, 11, mode.light);
+    fill(ctx, { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 }, 10, tint);
     const mid = r.y + r.h / 2;
-    fill(ctx, { x: r.x + 11, y: mid - 16, w: 32, h: 32 }, 7, mode.dark);
-    crest(ctx, r.x + 27, mid, index, mode.light);
-    text(ctx, mode.name, r.x + 53, mid - 9, 20, '#fff1d3', true, 'left');
-    text(ctx, mode.caption, r.x + 53, mid + 12, Math.min(11, r.w * .041), mode.light, false, 'left');
-    text(ctx, '›', r.x + r.w - 19, mid - 1, 22, mode.light, true);
+    const showIcon = r.w >= 108;
+    if (showIcon) {
+      fill(ctx, { x: r.x + 8, y: mid - 13, w: 27, h: 26 }, 7, '#23160f38');
+      ctx.save(); ctx.translate(r.x + 21.5, mid); ctx.scale(.73, .73);
+      crest(ctx, 0, 0, index, mode.light); ctx.restore();
+    }
+    const start = r.x + (showIcon ? 43 : 9);
+    const showArrow = r.w >= 126;
+    const labelW = Math.max(1, r.x + r.w - start - (showArrow ? 23 : 7));
+    text(ctx, mode.name, start, mid - (r.w >= 108 ? 7 : 0), Math.min(17, labelW / mode.name.length), '#fff2da', true, 'left');
+    if (r.w >= 108) text(ctx, mode.caption, start, mid + 10, Math.min(11, labelW / mode.caption.length), mode.light, false, 'left');
+    if (showArrow) {
+      const x = r.x + r.w - 13;
+      ctx.beginPath(); ctx.moveTo(x - 2, mid - 4); ctx.lineTo(x + 2, mid); ctx.lineTo(x - 2, mid + 4);
+      ctx.strokeStyle = mode.light; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    ctx.restore();
   });
   ctx.restore();
 }

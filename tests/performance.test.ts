@@ -176,7 +176,7 @@ test('online image loading never waits for hidden WebView decode and falls back 
   Object.defineProperty(globalThis, 'Image', { value: ImageMock, configurable: true });
   const assets = webResources({ querySelector: () => null, querySelectorAll: () => [] } as unknown as Document);
   await assets.loadImage(LOGIN_IMAGES[1]);
-  assert.deepEqual(urls, [LOGIN_IMAGES[1]], 'request the JPEG directly');
+  assert.deepEqual(urls, [LOGIN_IMAGES[1]], 'request the standalone login background directly');
   const coin = BATTLE_IMAGES.find(([key]) => key === 'coin')![1];
   await assets.loadImage(coin);
   assert.match(urls[1], /^optimized\/coin-[a-f0-9]{16}\.webp$/);

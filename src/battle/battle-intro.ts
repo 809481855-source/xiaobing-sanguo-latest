@@ -1,4 +1,4 @@
-import { BATTLE_START_SHADE, CART_LAYERS, DESIGN, HUD_SPRITES, LORD_PORTRAITS, LORDS, SPRITES } from './catalog.ts';
+import { BATTLE_START_SHADE, CART_LAYERS, DESIGN, HUD_SPRITES, LORD_PORTRAITS, LORD_SCALE_BASE, LORDS, SPRITES } from './catalog.ts';
 import type { HudSprite, Sprite, Team } from './catalog.ts';
 import type { Art } from './art.ts';
 import type { battleLayout, Rect, Viewport } from './layout.ts';
@@ -122,8 +122,8 @@ function cartEntrance(ctx: CanvasRenderingContext2D, art: Art, team: Team, time:
     ctx.save(); ctx.globalAlpha = easeIn((time - drop.begins) / (drop.lands - drop.begins));
     ctx.drawImage(shadow, lord.x - w / 2, footY - h / 2, w, h); ctx.restore();
   }
-  const portrait = LORD_PORTRAITS[lord.sprite], scale = lord.height / portrait.h;
-  paintDrop(ctx, art[lord.sprite], { x: lord.x - portrait.footX * scale, y: footY - lord.height, w: portrait.w * scale, h: lord.height }, drop, time);
+  const portrait = LORD_PORTRAITS[lord.sprite], scale = lord.height / LORD_SCALE_BASE;
+  paintDrop(ctx, art[lord.sprite], { x: lord.x - portrait.footX * scale, y: footY - portrait.footY * scale, w: portrait.w * scale, h: portrait.h * scale }, drop, time);
   landingDust(ctx, lord.x, footY + 1, time - drop.lands, .58);
 }
 

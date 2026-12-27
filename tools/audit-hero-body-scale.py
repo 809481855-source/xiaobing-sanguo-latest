@@ -42,7 +42,7 @@ def audit(source_dir):
     allowance=float(re.search(r'const CARD_FALLBACK_SIDE_ALLOWANCE\s*=\s*([.\d]+)',hud_text)[1])
     output={}
     for key,mark in cal['heroes'].items():
-        source=source_dir/mark['referenceFile']; attack=BATTLE/'hero-attacks'/(key[5:]+'.png'); fallback=BATTLE/(key+'.png')
+        source=source_dir/mark['referenceFile']; attack=BATTLE/'hero-attacks'/(key[5:]+'.png'); fallback=BATTLE/'hero-portraits-current'/(key+'.png')
         for file,hash_key in ((source,'referenceSha256'),(attack,'attackSha256'),(fallback,'fallbackSha256')):
             if digest(file)!=mark[hash_key]:
                 raise ValueError(f'{key}: {file.name} changed; remeasure its front pose')

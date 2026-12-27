@@ -1,3 +1,4 @@
+import { chooseBotAction, VERSUS_BOTS } from './versus-bots.ts';
 import { TEAMS } from '../catalog.ts';
 import type { Team } from '../catalog.ts';
 import { ARENA, COIN_TIME, COMBAT_STEP, SHELL_IMPACT_TIME } from './config.ts';
@@ -13,7 +14,7 @@ import { BattleRoster } from './roster.ts';
 import { heroCueLife } from './hero-projectile.ts';
 import type { HeroAttackLines } from './hero-attack-range.ts';
 import type { HeroSkillCue, HeroSkillInterceptor } from './model.ts';
-import { collectHeroUltimateHit, HERO_ULTIMATE_RULES, initHeroUltimates, startHeroUltimate } from './hero-ultimate.ts';
+import { heroUltimateReady, HERO_ULTIMATE_RULES, initHeroUltimates, startHeroUltimate } from './hero-ultimate.ts';
 import type { HeroUltimateRules } from './hero-ultimate.ts';
 import { clearDetachedHeroUltimates, interceptDetachedHeroUltimates, resolveHeroUltimates } from './ultimate-runtime.ts';
 import type { DetachedHeroUltimates } from './ultimate-runtime.ts';
@@ -44,6 +45,8 @@ export abstract class CombatCore implements CombatVisuals {
   readonly #random: () => number;
   protected readonly arena: typeof ARENA = ARENA;
   protected readonly heroUltimateRules: HeroUltimateRules = HERO_ULTIMATE_RULES;
+  autoBattle = false;
+  private nextAutoThinkAt = 0;
   private tick = 0;
   private readonly scientistHeroes = new ScientistHeroSkills();
   get scientistHeroCrush() { return this.scientistHeroes.visuals; }
@@ -112,6 +115,11 @@ export abstract class CombatCore implements CombatVisuals {
     const time = this.elapsed;
     if (this.deploying) return;
 
+    if (this.autoBattle && this.progression && time >= this.nextAutoThinkAt) {
+      this.nextAutoThinkAt = time + .5;
+      const action = chooseBotAction(VERSUS_BOTS[0], this.progression);
+      if (action) this.actProgression('ally', action);
+    }
     this.roster.deploy(time);
     this.beforeAttacks(time);
     this.scientistHeroes.prepare(this.roster, time, this.arena);
@@ -119,7 +127,13 @@ export abstract class CombatCore implements CombatVisuals {
     if (intercept) this.consumeExistingHeroSkills(intercept, time);
     const ultimateRules = this.heroUltimateRules;
     const hasUltimates = Object.keys(ultimateRules).length > 0;
-    if (hasUltimates) initHeroUltimates(this.roster, ultimateRules);
+    if (hasUltimates) initHeroUltimates(this.roster, ultimateRules, time);
+    if (this.autoBattle && hasUltimates) {
+      for (const unit of this.roster.teams.ally) {
+        const energy = unit.heroUltimate;
+        if (heroUltimateReady(energy, time)) this.actHeroUltimate(unit.id);
+      }
+    }
     const { attacks, charges } = moveSoldiers(this.roster, time, this.arena);
     this.shellMisses = this.shellMisses.filter(miss => time - miss.at < SHELL_IMPACT_TIME);
     this.heroSkillCues = this.heroSkillCues.filter(cue => cue.kind !== 'chain' && time - cue.at < heroCueLife(cue));
@@ -131,9 +145,8 @@ export abstract class CombatCore implements CombatVisuals {
     this.impacts = this.impacts.filter(hit => time - hit.at < impactPresentationTime(hit));
     this.deaths = this.deaths.filter(death => time - death.at < COIN_TIME);
     const previousDeaths = this.deaths.length;
-    const chargeHit = hasUltimates ? (hit: Damage) => collectHeroUltimateHit(this.roster, hit) : undefined;
-    applyDamage(damage, this.impacts, this.deaths, this.shellMisses, time, this.random, chargeHit);
-    resolveHeroUltimates(this.roster, this, hasUltimates ? ultimateRules : undefined, time, this.arena, this.random, intercept, chargeHit);
+    applyDamage(damage, this.impacts, this.deaths, this.shellMisses, time, this.random);
+    resolveHeroUltimates(this.roster, this, hasUltimates ? ultimateRules : undefined, time, this.arena, this.random, intercept);
     for (const team of TEAMS) this.progressions[team]?.collect(this.deaths, previousDeaths);
     updateTroopDisplay(this.soldiers, time);
     this.settleStep(time, previousDeaths);

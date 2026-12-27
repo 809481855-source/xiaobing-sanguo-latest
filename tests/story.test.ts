@@ -373,7 +373,7 @@ test('chapter two waits for its own terrain and boss atlas; a missing map retrie
     requested.push(path);
     if (path === STORY_TERRAIN.brawler && fail) { fail = false; throw new Error('missing arena'); }
     return fakeImage(path);
-  }, true, true, () => (++requestedChapter === 1 ? .99 : 0));
+  }, true, true, () => (++requestedChapter === 1 ? .5 : 0));
   await game.load();
   game.act('enter'); game.act('mode-story'); await flush();
   assert.ok(controls().some(c => c.action === 'retry-portal'));
@@ -398,7 +398,7 @@ test('a completed portal visit unlocks direct replay, remembers it across restar
   let saved: import('../src/app/hero-collection.ts').HeroCollectionSave | undefined;
   const save = { load: () => saved, save: (data: typeof saved) => { saved = data; } };
   const launch = (rng: () => number) => preview(async path => fakeImage(path), true, false, rng, save);
-  const first = launch(() => .99);
+  const first = launch(() => .5);
   await first.game.load();
   first.game.act('enter'); first.game.act('mode-story'); await flush();
   assert.equal(first.game['portal']!.episode.id, 'shattered-arena');

@@ -1,3 +1,4 @@
+import { trailingTroopHp } from './combat/damage.ts';
 import { heroFrame } from './hero-sprite.ts';
 import { HERO_BODY_HEIGHT, HERO_ATTACK_CELL, HERO_ATTACK_DIRECTIONS, heroAtlasRenderScale, heroAttackAtlases } from './hero-attack-atlas.ts';
 import { drawAtlasCell } from './trimmed-atlas.ts';
@@ -41,7 +42,8 @@ export function text(ctx: CanvasRenderingContext2D, label: string, x: number, y:
 }
 export function button(ctx: CanvasRenderingContext2D, ctl: Control) {
   const { rect: r, label, action } = ctl;
-  const secondary = action === 'back-modes' || action === 'reset' || action === 'pause' || action === 'arrange' || action === 'open-settings' ||
+  const secondary = action === 'back-modes' || action === 'close-portal' || action === 'close-heroes' || action === 'close-settings' ||
+    action === 'reset' || action === 'pause' || action === 'arrange' || action === 'open-settings' ||
     ((action === 'toggle-music' || action === 'toggle-effects') && !ctl.pressed);
   const face = { ...r, h: r.h - 4 };
   fill(ctx, { ...face, y: face.y + 4 }, 11, '#7d3d25');
@@ -57,7 +59,10 @@ export function button(ctx: CanvasRenderingContext2D, ctl: Control) {
     fill(ctx, { x: x + 2, y, w: 5, h: 18 }, 2, '#64402a');
 
   } else {
-    text(ctx, label, r.x + r.w / 2, r.y + 22, 17, '#603721', true);
+    // The same button is used in full-size dialogs and compact headers.
+    // Fit its label to the actual face rather than assuming a 48px-high control.
+    const fontSize = Math.max(8, Math.min(17, face.h * .52, Math.max(1, r.w - 14) / Math.max(1, Array.from(label).length) * 1.04));
+    text(ctx, label, r.x + r.w / 2, face.y + face.h / 2, fontSize, '#603721', true);
   }
 }
 const seconds = (elapsed: number) => `${Math.floor(elapsed / 60).toString().padStart(2, '0')}:${(Math.floor(elapsed) % 60).toString().padStart(2, '0')}`;
@@ -160,8 +165,8 @@ export function drawHud(ctx: CanvasRenderingContext2D, art: Art, layout: ReturnT
   ctx.save();
   const timeLimit = state.combat.timeLimit;
   const { ally, enemy } = state.combat.carts;
-  drawCartHealth(ctx, art, 'enemy', layout.enemy, enemy.hp, enemy.maxHp, state.enemyNickname);
-  drawCartHealth(ctx, art, 'ally', layout.ally, ally.hp, ally.maxHp);
+  drawCartHealth(ctx, art, 'enemy', layout.enemy, enemy.hp, enemy.maxHp, state.enemyNickname, trailingTroopHp(enemy, state.debrisTime));
+  drawCartHealth(ctx, art, 'ally', layout.ally, ally.hp, ally.maxHp, undefined, trailingTroopHp(ally, state.debrisTime));
   drawPopups?.();
 
   levelHud(ctx, layout, state);

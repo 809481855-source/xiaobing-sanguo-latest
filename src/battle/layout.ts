@@ -17,7 +17,7 @@ export const SLOT_ACTIONS = ['slot-1', 'slot-2', 'slot-3', 'slot-4', 'slot-5'] a
 export type ToggleAudioAction = 'toggle-music' | 'toggle-effects';
 export type VolumeAction = 'volume-music' | 'volume-effects';
 export type OrderAction = `order-${FieldOrder}`;
-export type Action = ProgressionAction | OrderAction | 'enter' | 'mode-versus' | 'mode-challenge' | 'mode-story' | 'close-portal' | 'retry-portal' | 'back-modes' | 'start' | 'arrange' | 'confirm' | 'pause' | 'resume' | 'reset' | 'retry' |
+export type Action = ProgressionAction | OrderAction | 'toggle-auto-battle' | 'enter' | 'mode-versus' | 'mode-challenge' | 'mode-story' | 'close-portal' | 'retry-portal' | 'back-modes' | 'start' | 'arrange' | 'confirm' | 'pause' | 'resume' | 'reset' | 'retry' |
   'story-random' | `story-visit:${StoryChapterId}` | 'mode-heroes' | 'close-heroes' | 'retry-hero-portraits' | `lineup:${HeroSprite}` | 'open-settings' | 'close-settings' | ToggleAudioAction | VolumeAction | typeof SLOT_ACTIONS[number];
 export type Control = { action: Action; label: string; rect: Rect; pressed?: boolean; volume?: number; disabled?: boolean };
 type LineupControls = { names: readonly string[]; selected?: number };

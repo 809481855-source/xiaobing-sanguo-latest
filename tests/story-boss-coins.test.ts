@@ -5,8 +5,8 @@ import { collectCoinDraws } from '../src/battle/coin-fx.ts';
 import { bossCoinGoldFlash } from '../src/battle/boss-coin-shower.ts';
 import { COIN_TIME, COMBAT_STEP } from '../src/battle/combat/config.ts';
 import type { Damage } from '../src/battle/combat/model.ts';
-import { bossCoinVisualAt, hasActiveCoinDrops } from '../src/battle/combat/presentation.ts';
-import { BossCoinRewards, BOSS_COIN_BURST } from '../src/story/boss-coin-rewards.ts';
+import { hasActiveCoinDrops } from '../src/battle/combat/presentation.ts';
+import { bossHitCoinReward } from '../src/story/boss-coin-rewards.ts';
 import { BRAWLER_EPISODE, LAB_EPISODE, StoryCombat } from '../src/story/episode.ts';
 
 class CoinCombat extends StoryCombat {
@@ -42,157 +42,65 @@ class CoinCombat extends StoryCombat {
 
 const hit = (target: Damage['target'], amount: number, kind: Damage['kind'] = 'melee'): Damage =>
   ({ target, amount, kind, team: 'ally' });
-const checkRange = (coins: number) => assert.ok(Number.isInteger(coins) && coins >= 1 && coins <= 4, `out of range: ${coins}`);
-
-test('story mobs drop on defeat only; each actual Boss hit pays separately, including same-step hits', () => {
-  const combat = new CoinCombat();
-  const mob = combat.enemy();
-  assert.equal(combat.strike(hit(mob, 1)), 0);
-  checkRange(combat.strike(hit(mob, 300)));
-  assert.equal(combat.bossHitCoins.length, 0);
-  assert.equal(combat.defeatedEnemies, 1);
-
-  const boss = combat.enemy(1);
-  const paid = combat.strike(hit(boss, 2), hit(boss, 0), hit(boss, 2, 'arrow'), hit(boss, 2, 'shell'));
-  assert.equal(boss.hp, 294);
-  assert.equal(combat.defeatedEnemies, 1, 'hit rewards are not kill records');
-  const drops = combat.bossHitCoins;
-  assert.equal(drops.length, 3);
-  assert.equal(new Set(drops.map(drop => drop.id)).size, 3);
-  assert.equal(paid, drops.reduce((total, drop) => total + drop.coins, 0));
-  for (const drop of drops) {
-    checkRange(drop.coins);
-    assert.deepEqual({ x: drop.x, y: drop.y, at: drop.at }, { x: boss.x, y: boss.y, at: combat.elapsed });
+test('each hit pays one or two coins and independently has a three percent chance of a 10-15 burst', () => {
+  const amounts = new Set<number>(), bursts = new Set<number>(); let triggered=0;
+  for (let i=0;i<20000;i++) {
+    const reward=bossHitCoinReward(`hit:${i}`); amounts.add(reward.coins);
+    if (reward.burst) { triggered++; bursts.add(reward.burst); }
   }
-  assert.equal(combat.strike(), 0, 'a visible hit left over from the last tick cannot pay again');
-  assert.equal(drops.length, 3);
+  assert.deepEqual([...amounts].sort(),[1,2]);
+  assert.ok(triggered > 480 && triggered < 720, String(triggered));
+  assert.deepEqual([...bursts].sort((x,y)=>x-y),Array.from({length:6},(_,i)=>10+i));
+  assert.deepEqual(bossHitCoinReward('same-hit'), bossHitCoinReward('same-hit'));
 });
 
-test('both forms pay; a killing blow and following overkill never pay twice', () => {
-  const combat = new CoinCombat();
-  for (const form of [1, 2] as const) {
-    const boss = combat.enemy(form);
-    const paid = combat.strike(hit(boss, 1), hit(boss, 300), hit(boss, 999));
-    const liveHitDrops = combat.bossHitCoins.filter(drop => drop.at === combat.elapsed);
-    const death = combat.deaths.find(event => event.id === boss.id)!;
-    const ordinary = liveHitDrops.filter(drop => !drop.burst);
-    assert.ok(ordinary.length <= 1, 'there is never an ordinary payout for the lethal hit or overkill');
-    if (ordinary.length) checkRange(ordinary[0].coins);
-    checkRange(death.coins!);
-    assert.equal(paid, liveHitDrops.reduce((total, drop) => total + drop.coins, death.coins!));
-    assert.equal(combat.defeatedEnemies, form);
-    assert.equal(combat.impacts.filter(event => event.at === combat.elapsed && event.targetId === boss.id).length, 2);
-  }
-  assert.equal(combat.result, 'won');
-});
-
-test('all four amounts can occur and rendering uses the awarded count, then expires', () => {
-  const combat = new CoinCombat();
-  const boss = combat.enemy(1);
-  const payout = combat.strike(...Array.from({ length: 32 }, () => hit(boss, 1)));
-  assert.deepEqual(new Set(combat.bossHitCoins.map(drop => drop.coins)), new Set([1, 2, 3, 4]));
-  assert.equal(combat.bossHitCoins.length, 32);
-  const art = { 'coin-drop': {} } as Art;
-  let drawn = 0;
-  const noop = () => {};
-  const ctx = { save: noop, restore: noop, beginPath: noop, ellipse: noop, fill: noop, translate: noop,
-    rotate: noop, scale: noop, drawImage: () => { drawn++; } } as unknown as CanvasRenderingContext2D;
-  const state = { combat, phase: 'running' as const, elapsed: combat.elapsed, compactEffects: true, debrisTime: combat.elapsed + .25 };
-  assert.equal(hasActiveCoinDrops(state), true);
-  for (const actor of collectCoinDraws(ctx, art, state, state.debrisTime)) actor.draw();
-  assert.equal(drawn, payout);
-  state.debrisTime = combat.elapsed + COIN_TIME;
-  assert.equal(hasActiveCoinDrops(state), false);
-  assert.equal(collectCoinDraws(ctx, art, state, state.debrisTime).length, 0);
-  combat.stage = 'transform';
-  while (combat.elapsed < state.debrisTime) combat.step();
-  assert.equal(combat.bossHitCoins.length, 0);
-});
-
-
-test('rare payouts are two or three per completed fight, stay spaced, and use the entire 30–60 integer band', () => {
-  const n = new Set<number>(), amounts = new Set<number>();
-  for (let seed = 0; seed < 200; seed++) {
-    const schedule = new BossCoinRewards();
-    const at: number[] = [];
-    for (let i = 1; i <= 100; i++) {
-      assert.equal(schedule.hit(0, 1000, i, String(seed), false), undefined);
-      const paid = schedule.hit(10, 1000, i, String(seed), i === 100) ?? [];
-      for (const reward of paid) {
-        assert.equal(reward.delay, 0);
-        assert.ok(i - (at.at(-1) ?? -Infinity) >= BOSS_COIN_BURST.cooldown);
-        at.push(i);
-        amounts.add(reward.coins);
-      }
-    }
-    assert.ok(at[0] >= 21 && at[0] <= 33, 'no early jackpot; first trigger varies with the seed');
-    assert.ok(at[1] >= 56 && at[1] <= 72);
-    assert.equal(schedule.hit(1000, 1000, 101, String(seed), true), undefined, 'not repeatable after all rewards');
-    n.add(at.length);
-  }
-  assert.deepEqual([...n].sort(), [2, 3]);
-  assert.deepEqual([...amounts].sort((a, b) => a - b), Array.from({ length: 31 }, (_, i) => 30 + i));
-});
-
-test('actual boss contacts credit the wallet once, across forms, even on a very fast finish', () => {
+test('actual hits in both story episodes pay independently and bursts are additional', () => {
   for (const episode of [LAB_EPISODE, BRAWLER_EPISODE]) {
     const combat = new CoinCombat(episode);
-    const one = combat.enemy(1, episode.firstForm.maxHp);
-    const opening = combat.strike(hit(one, 1));
-    checkRange(opening);
-    if (episode.id === 'lost-laboratory') {
-      combat.strike(hit(one, one.hp));
-      const bursts = combat.bossHitCoins.filter(drop => drop.burst);
-      assert.equal(bursts.length, 1, 'the first guaranteed burst can be earned in form one');
+    for (const form of (episode.id === 'lost-laboratory' ? [1,2] : [1]) as (1|2)[]) {
+      const boss = combat.enemy(form, 10000);
+      const before = combat.progression!.coins;
+      const paid = combat.strike(...Array.from({length:1000},()=>hit(boss,1)));
+      const drops = combat.bossHitCoins.filter(drop => drop.id.startsWith(boss.id+':'));
+      const normal=drops.filter(drop=>!drop.burst), bursts=drops.filter(drop=>drop.burst);
+      assert.equal(normal.length,1000);
+      assert.ok(bursts.length > 15 && bursts.length < 50, String(bursts.length));
+      assert.ok(normal.every(drop => drop.coins === 1 || drop.coins === 2));
+      assert.ok(bursts.every(drop=>drop.coins>=10 && drop.coins<=15));
+      assert.equal(new Set(drops.map(drop => drop.id)).size, drops.length);
+      assert.equal(paid, drops.reduce((sum, drop) => sum + drop.coins, 0));
+      assert.equal(combat.progression!.coins, before + paid);
+      assert.equal(combat.strike(), 0, 'old impacts cannot pay again');
     }
-    const boss = episode.id === 'lost-laboratory' ? combat.enemy(2, episode.secondForm.maxHp) : one;
-    const total = combat.strike(hit(boss, boss.hp), hit(boss, 99));
-    const bonuses = combat.bossHitCoins.filter(drop => drop.burst);
-    assert.ok(bonuses.length === 2 || bonuses.length === 3);
-    assert.ok(bonuses.every(drop => drop.coins >= 30 && drop.coins <= 60));
-    const presentTick = bonuses.filter(drop => drop.at === combat.elapsed);
-    const defeat = combat.deaths.find(death => death.id === boss.id)!;
-    assert.equal(total, presentTick.reduce((sum, drop) => sum + drop.coins, defeat.coins!));
-    assert.equal(combat.result, 'won');
-    assert.equal(combat.strike(), 0);
-    assert.equal(combat.bossHitCoins.filter(drop => drop.burst).length, bonuses.length);
-    const live = bonuses.map(bossCoinVisualAt);
-    assert.ok(live.every((time, i) => i === 0 || time - live[i - 1] + 1e-8 >= BOSS_COIN_BURST.catchupGap));
   }
 });
 
-test('gold pulse is exclusive to the burst Boss, throws the real awarded count, and renders only one amount', () => {
-  const combat = new CoinCombat(BRAWLER_EPISODE);
-  const boss = combat.enemy(1, 5500);
-  combat.strike(hit(boss, 1900));
-  const burst = combat.bossHitCoins.find(drop => drop.burst)!;
-  assert.ok(burst);
-  const start = bossCoinVisualAt(burst);
-  assert.equal(bossCoinGoldFlash(combat.bossHitCoins, boss.id, start - COMBAT_STEP), undefined);
-  assert.equal(bossCoinGoldFlash(combat.bossHitCoins, 'another-boss', start), undefined);
-  assert.equal(bossCoinGoldFlash(combat.bossHitCoins, boss.id, start)?.tone, 'gold');
-  assert.equal(bossCoinGoldFlash(combat.bossHitCoins, boss.id, start + .34), undefined);
-  const image = {} as CanvasImageSource;
-  const art = { 'coin-drop': image } as Art;
-  const state = { combat, phase: 'running' as const, elapsed: combat.elapsed, compactEffects: true, debrisTime: start + .28 };
-  let thrown = 0, observed = 0;
-  const labels: string[] = [];
-  const ctx = new Proxy({ globalAlpha: 1,
-    drawImage(sprite: CanvasImageSource) { assert.equal(sprite, image); thrown++; },
-    fillText(text: string) { labels.push(text); },
-  }, { get: (target, key) => key in target ? Reflect.get(target, key) : () => {} }) as unknown as CanvasRenderingContext2D;
-  const render = (time: number) => {
-    state.debrisTime = time;
-    for (const actor of collectCoinDraws(ctx, art, state, time, () => { observed++; })) actor.draw();
-  };
-  render(state.debrisTime);
-  assert.equal(thrown, burst.coins);
-  assert.equal(observed, 0, 'the regular coin-caption channel is not double-fed');
-  assert.deepEqual(labels, ['暴金币', `+${burst.coins}`]);
-  assert.equal(combat.progression?.coins, 30 + burst.coins);
-  thrown = 0; labels.length = 0;
-  render(start + 2);
-  assert.equal(thrown, 0);
-  assert.deepEqual(labels, []);
-  assert.equal(hasActiveCoinDrops(state), false);
+test('zero damage, mobs and overkill do not generate boss-hit rewards; defeat reward remains separate', () => {
+  const combat = new CoinCombat(); const mob = combat.enemy();
+  assert.equal(combat.strike(hit(mob,1)),0); combat.strike(hit(mob,300));
+  assert.equal(combat.bossHitCoins.length,0);
+  const boss = combat.enemy(1, 10); const paid = combat.strike(hit(boss,0),hit(boss,10),hit(boss,100));
+  const drops = combat.bossHitCoins.filter(drop=>drop.id.startsWith(boss.id+':'));
+  const death = combat.deaths.find(event=>event.id===boss.id)!;
+  assert.equal(drops.filter(drop=>!drop.burst).length,1);
+  assert.ok(drops.filter(drop=>drop.burst).length<=1);
+  assert.equal(paid, (death.coins ?? 0) + drops.reduce((sum,drop)=>sum+drop.coins,0));
+  assert.equal(combat.impacts.filter(event=>event.at===combat.elapsed && event.targetId===boss.id).length,1);
+});
+
+test('crowded boss coin visuals are budgeted without changing the credited amount', () => {
+  const combat = new CoinCombat(); const boss = combat.enemy(1, 10000);
+  const payout = combat.strike(...Array.from({length:100},()=>hit(boss,1)));
+  assert.ok(payout > 0);
+  const art = { 'coin-drop': {} } as Art;
+  let drawn=0; const noop=()=>{};
+  const ctx = { save:noop, restore:noop, beginPath:noop, ellipse:noop, fill:noop, translate:noop,
+    rotate:noop, scale:noop, strokeText:noop, fillText:noop, drawImage:()=>{drawn++;} } as unknown as CanvasRenderingContext2D;
+  const state = { combat, phase:'running' as const, elapsed:combat.elapsed, compactEffects:true, debrisTime:combat.elapsed+.25 };
+  for (const actor of collectCoinDraws(ctx,art,state,state.debrisTime)) actor.draw();
+  assert.ok(drawn < payout, 'visual budget must not alter wallet credit');
+  assert.equal(combat.progression!.coins, 30 + payout);
+  state.debrisTime=combat.elapsed+COIN_TIME;
+  assert.equal(hasActiveCoinDrops(state),false);
+  assert.equal(collectCoinDraws(ctx,art,state,state.debrisTime).length,0);
 });

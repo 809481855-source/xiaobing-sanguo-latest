@@ -1,4 +1,4 @@
-/** A roll only controls position in each band and the optional third burst. No combat RNG is consumed. */
+/** Independent, deterministic cosmetic-reward rolls: do not consume combat or recruitment RNG. */
 function roll(key: string, salt: number) {
   let h = 2166136261 ^ salt;
   for (const char of key) h = Math.imul(h ^ char.charCodeAt(0), 16777619);
@@ -7,46 +7,12 @@ function roll(key: string, salt: number) {
   return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32;
 }
 
-export const BOSS_COIN_BURST = {
-  minCoins: 30, maxCoins: 60, optionalChance: .30, cooldown: 3.2, catchupGap: .77,
-} as const;
+export const BOSS_HIT_COINS = { min: 1, max: 2, burstChance: .03, burstMin: 10, burstMax: 15 } as const;
 
-type Reward = Readonly<{ coins: number; delay: number }>;
-type Plan = readonly Readonly<{ threshold: number; coins: number }>[];
-
-/** One instance per battle, not per form. Only applied damage can advance the plan. */
-export class BossCoinRewards {
-  private plan?: Plan;
-  private applied = 0;
-  private next = 0;
-  private lastBurst = -Infinity;
-  private lastVisual = -Infinity;
-
-  hit(amount: number, maxHealth: number, time: number, seed: string, finishing: boolean): readonly Reward[] | undefined {
-    if (amount <= 0) return;
-    const plan = this.plan ??= this.makePlan(seed);
-    this.applied += amount;
-    if (this.next >= plan.length) return;
-    if (!finishing && (this.applied < maxHealth * plan[this.next].threshold || time < this.lastBurst + BOSS_COIN_BURST.cooldown)) return;
-    // Even a finishing hit that skips multiple health bands pays every remaining planned bonus.
-    const end = finishing ? plan.length : this.next + 1;
-    const rewards: Reward[] = [];
-    for (; this.next < end; this.next++) {
-      const visual = Math.max(time, this.lastVisual + BOSS_COIN_BURST.catchupGap);
-      this.lastVisual = visual;
-      rewards.push({ coins: plan[this.next].coins, delay: visual - time });
-    }
-    this.lastBurst = time;
-    return rewards;
-  }
-
-  private makePlan(seed: string): Plan {
-    const { minCoins, maxCoins, optionalChance } = BOSS_COIN_BURST;
-    const bands = [[.21, .33], [.56, .72], [.84, .91]] as const;
-    const count = roll(seed, 73) < optionalChance ? 3 : 2;
-    return bands.slice(0, count).map(([from, to], index) => ({
-      threshold: from + (to - from) * roll(seed, 11 + index),
-      coins: minCoins + Math.floor(roll(seed, 101 + index) * (maxCoins - minCoins + 1)),
-    }));
-  }
+/** Every applied hit pays normally and independently rolls for an additional burst. */
+export function bossHitCoinReward(key: string): { coins: number; burst: number } {
+  const coins = BOSS_HIT_COINS.min + Math.floor(roll(key, 101) * (BOSS_HIT_COINS.max - BOSS_HIT_COINS.min + 1));
+  const burst = roll(key, 73) < BOSS_HIT_COINS.burstChance
+    ? BOSS_HIT_COINS.burstMin + Math.floor(roll(key, 211) * (BOSS_HIT_COINS.burstMax - BOSS_HIT_COINS.burstMin + 1)) : 0;
+  return { coins, burst };
 }

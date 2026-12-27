@@ -39,7 +39,7 @@ const modes = {
 };
 
 for (const [mode, makeCombat] of Object.entries(modes)) {
-  test(`${mode}: ordinary hits build charge; a Cao cast neither stalls Zhang's channel nor recharges from its detached wave`, () => {
+  test(`${mode}: ordinary hits leave CD unchanged; a Cao cast neither stalls Zhang's channel nor changes cooldown from its detached wave`, () => {
     const combat = makeCombat();
     const caster = combat.soldiers.find(unit => unit.hero === cao.hero)!;
     const channeler = combat.soldiers.find(unit => unit.hero === zhang.hero)!;
@@ -48,17 +48,20 @@ for (const [mode, makeCombat] of Object.entries(modes)) {
     for (const cart of Object.values(combat.carts)) if (cart?.cannon) cart.cannon.readyAt = Infinity;
 
     assert.equal(combat.actHeroUltimate(caster.id), false);
-    for (let i = 0; i < 300 && !caster.heroUltimate?.hits; i++) combat.step();
-    assert.equal(caster.heroUltimate?.hits, 1);
+    for (let i = 0; i < 120 && !caster.heroUltimate; i++) combat.step();
+    assert(caster.heroUltimate); const initialDeadline = caster.heroUltimate.cooldownReadyAt;
+    for (let i = 0; i < 300 && !combat.impacts.some(hit => hit.targetId === foe.id && !hit.caoUltimate); i++) combat.step();
     assert(combat.impacts.some(hit => hit.targetId === foe.id && !hit.caoUltimate));
+    assert.equal(caster.heroUltimate?.cooldownReadyAt, initialDeadline);
     assert.equal(combat.actHeroUltimate(caster.id), false);
 
-    // Seed the rest of the already-tested hit counter to isolate the release tick.
+    // Set readiness to isolate the separate release and channel timing checks.
     caster.readyAt = Infinity;
-    caster.heroUltimate!.hits = CAO_ULTIMATE.hitsToReady;
+    caster.heroUltimate!.cooldownReadyAt = combat.elapsed;
     channeler.readyAt = combat.elapsed;
     assert(combat.actHeroUltimate(caster.id));
     assert.equal(combat.actHeroUltimate(caster.id), false);
+    const deadline = caster.heroUltimate!.cooldownReadyAt;
     const due = caster.heroUltimate!.cast!.releaseAt;
     for (let i = 0; i < 120 && combat.elapsed + COMBAT_STEP < due - 1e-8; i++) combat.step();
     assert(channeler.thunderCast, 'an ordinary skill from a second hero starts during the ultimate windup');
@@ -72,7 +75,7 @@ for (const [mode, makeCombat] of Object.entries(modes)) {
 
     for (let i = 0; i < 120 && !combat.impacts.some(hit => hit.caoUltimate); i++) combat.step();
     assert.equal(combat.impacts.filter(hit => hit.targetId === foe.id && hit.caoUltimate).length, 1);
-    assert.equal(caster.heroUltimate?.hits, 0, 'the detached ultimate hit does not feed its own meter');
+    assert.equal(caster.heroUltimate?.cooldownReadyAt, deadline, 'the detached ultimate hit does not change CD');
     assert.equal(channeler.heroUltimate, undefined);
     assert.equal(combat.tornadoes.length, 0);
     assert.equal(combat.zhouStrikes.length, 0);

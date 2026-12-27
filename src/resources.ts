@@ -4,7 +4,7 @@ import { BATTLE_BACKGROUNDS } from './battle/background-catalog.ts';
 import { HERO_SKILL_IMAGES } from './battle/resources/normal-skills.ts';
 import { HERO_ULTIMATE_IMAGES } from './battle/resources/hero-ultimates.ts';
 import audioBank from '../assets/audio/manifest.json' with { type: 'json' };
-import { CART_LAYERS, HERO_DIRECTION_FRAMES, STANDARD_HERO_NAMES, HUD_SPRITES, LORD_PORTRAITS, LORDS, SOLDIERS, SPRITES, TEAMS } from './battle/catalog.ts';
+import { CART_LAYERS, HERO_DIRECTION_FRAMES, STANDARD_HERO_NAMES, HUD_SPRITES, LORD_ATTACK_ATLAS, LORD_PORTRAITS, LORDS, SOLDIERS, SPRITES, TEAMS } from './battle/catalog.ts';
 import { heroAttackAtlases } from './battle/hero-attack-atlas.ts';
 import { runtimeAtlas } from './battle/trimmed-atlas.ts';
 import { troopAttackAtlases } from './battle/troop-attack-atlas.ts';
@@ -16,11 +16,13 @@ export { HERO_ULTIMATE_IMAGES } from './battle/resources/hero-ultimates.ts';
 export { audioBank };
 export const audioPath = (key: keyof typeof audioBank) => `assets/audio/${audioBank[key].file}`;
 
-export const LOGIN_IMAGES = ['assets/login/mode-background.png', 'assets/login/login-psd.jpg'] as const;
+export const LOGIN_IMAGES = ['assets/login/mode-background.png', 'assets/login/login-screen.jpg',
+  'assets/login/login-start.png', 'assets/login/login-settings.png'] as const;
 
 const imageKeys = new Set<Sprite>([
   'coin', 'coin-drop', ...Object.keys(STANDARD_HERO_NAMES) as HeroSprite[],
   ...Object.keys(LORD_PORTRAITS) as LordPortrait[],
+  LORD_ATTACK_ATLAS,
   ...Object.keys(HERO_DIRECTION_FRAMES) as HeroDirectionSprite[],
   ...TEAMS.map(team => LORDS[team].shadow),
   ...TEAMS.flatMap(team => CART_LAYERS[team].map(layer => layer.sprite)),
@@ -63,7 +65,7 @@ export const RUNTIME_RESOURCES = [
   ...imageResources(resolvedAtlases([...NEW_RECRUIT_SOURCES, ...NEW_RECRUIT_WALK_SOURCES]), 'troop-attacks'),
   ...TROOP_IMAGES.map(([, path]) => ({ path, mime: 'image/png', group: 'troop-motion' })),
   ...imageResources(ELITE_ENEMY_IMAGES, 'elite-enemy'),
-  ...LOGIN_IMAGES.map(path => ({ path, mime: path.endsWith('.png') ? 'image/png' : 'image/jpeg', group: 'login' })),
+  ...LOGIN_IMAGES.map(path => ({ path, mime: path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'image/jpeg', group: 'login' })),
   ...(Object.keys(audioBank) as (keyof typeof audioBank)[]).map(key => ({
     path: audioPath(key), mime: 'audio/wav', group: 'audio',
   })),

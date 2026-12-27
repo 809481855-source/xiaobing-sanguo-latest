@@ -55,7 +55,7 @@ function troop(ctx: CanvasRenderingContext2D, art: Art, unit: NonNullable<RiftIn
   ctx.save(); ctx.globalAlpha *= opacity;
   if (f) {
     const a = recruit?.cell ?? TROOP_ATTACK_CELL;
-    const s = TROOP_RENDER_SCALE * bodyScale * (recruit ? recruitVisualScale(recruit.kind) : 1);
+    const s = TROOP_RENDER_SCALE * bodyScale * (recruit ? recruitVisualScale(recruit.kind, unit.storyZombie, unit.storyBrawlerMinion, unit.storyDemonMinion) : 1);
     drawAtlasCell(ctx, f.image, f.sourceX, f.sourceY, a.w, a.h, p.x - a.footX * s, p.y - (a.footY - 17) * s, a.w * s, a.h * s, false);
   } else {
     const key = `${unit.team}-${unit.troop}` as const;

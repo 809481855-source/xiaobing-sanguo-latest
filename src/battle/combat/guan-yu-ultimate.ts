@@ -4,8 +4,8 @@ import type { CombatBoard, Damage, Soldier } from './model.ts';
 import type { ARENA } from './config.ts';
 import { towerThreats } from './tower-defense.ts';
 
-// Timing and damage retain the prior provisional six-second Guan Yu tuning.
-export const GUAN_SPIN = { duration: 6, speed: 210, returnSpeed: 360, radius: 100, damage: 50, hitInterval: .5 } as const;
+// Six-second spin and per-contact damage are unchanged; contacts repeat twice as often.
+export const GUAN_SPIN = { duration: 6, speed: 210, returnSpeed: 360, radius: 100, damage: 50, hitInterval: .25 } as const;
 export type GuanSpin = {
   startedAt: number; updatedAt: number; homeX: number; homeY: number;
   nextSteerAt: number; vx: number; vy: number; hitAt: Map<string, number>;

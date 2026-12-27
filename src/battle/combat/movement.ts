@@ -134,7 +134,12 @@ export function moveSoldiers(roster: CombatBoard, time: number, arena = ARENA) {
       unit.targetId = assigned.id;
     }
     if (unit.hero) {
-      const next = generalTarget(roster, unit, arena, priority);
+      // Story boss punches the nearest opponent, regardless of troop/hero priority.
+      const brawlerBoss = unit.hero === 'hero-brawler' && !!unit.storyBossForm;
+      const held = brawlerBoss && unit.swingAt !== undefined && target?.kind === 'soldier' && target.hp && canEngage(unit, target) ? target : undefined;
+      const nearest = brawlerBoss ? roster.teams.ally.filter(candidate => candidate.hp > 0 && inArena(candidate, arena) && canEngage(unit, candidate))
+        .reduce<Soldier | undefined>((best, candidate) => !best || distance2(unit, candidate) < distance2(unit, best) ? candidate : best, undefined) : undefined;
+      const next = brawlerBoss ? held ?? nearest : generalTarget(roster, unit, arena, priority);
       if (next !== target && !(unit.hero === 'hero-diao-chan' && next)) unit.swingAt = undefined;
       target = next;
       unit.targetId = next?.id;

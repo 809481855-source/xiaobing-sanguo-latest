@@ -38,7 +38,7 @@ function initialized(sim:Versus|Challenge){
   for(const u of sim.soldiers)u.readyAt=Infinity;
   for(let n=0;n<45;n++)sim.step();
   const u=sim.soldiers.find(u=>u.hero===hero.hero)!;
-  u.heroUltimate!.hits=z.hitsToReady;
+  u.heroUltimate!.cooldownReadyAt=sim.elapsed;
   return u;
 }
 function stepTo(sim:Versus|Challenge,time:number){while(sim.elapsed+1e-8<time && !sim.result)sim.step();}
@@ -85,9 +85,35 @@ function maskCount(sim: Versus){
 
 test('Cao and Zhuge share one 60% mask; ending one does not clear the other, scene result clears immediately',()=>{
   const sim=new Versus(), u=initialized(sim), c=sim.soldiers.find(v=>v.hero===cao.hero)!;
-  c.heroUltimate!.hits=c.heroUltimate!.required;
+  c.heroUltimate!.cooldownReadyAt=sim.elapsed;
   assert.equal(maskCount(sim),0);assert(sim.actHeroUltimate(c.id));assert(sim.actHeroUltimate(u.id));assert.equal(maskCount(sim),1);
   c.heroUltimate!.cast=undefined;
   assert.equal(maskCount(sim),1);
   sim.result='won';assert.equal(maskCount(sim),0);
+});
+
+test('Zhuge cinematic paints after troop bars and damage digits but before screen HUD',()=>{
+  const sim=new Versus(), u=initialized(sim), start=sim.elapsed;
+  const enemy=sim.soldiers.find(unit=>unit.id==='center')!;
+  assert(sim.actHeroUltimate(u.id));
+  stepTo(sim,start+1.12);
+  sim.queue.push({target:enemy,kind:'melee',team:'ally',amount:13});sim.step();sim.step();
+  const events:string[]=[];
+  const old={} as CanvasImageSource, body={} as CanvasImageSource, rings={} as CanvasImageSource, air={} as CanvasImageSource;
+  const context={globalAlpha:1,fillStyle:'',
+    drawImage(img:CanvasImageSource){if(img===body||img===rings||img===air)events.push('cinematic')},
+    fillRect(){if(['#21130b','#ef4425','#90ee54'].includes(this.fillStyle))events.push('bar')},
+    fillText(text:string){if(text==='13')events.push('damage')},
+    measureText(){return {width:20,actualBoundingBoxLeft:0,actualBoundingBoxRight:20,actualBoundingBoxAscent:10,actualBoundingBoxDescent:3}},
+  };
+  const ctx=new Proxy(context,{get:(o,k)=>Reflect.get(o,k)??(()=>{})}) as unknown as CanvasRenderingContext2D;
+  const view={width:390,height:844,dpr:1};
+  drawField(ctx,{heroUltimates:{zhuge:old,zhugeBodyClear:body,zhugeRings:rings,zhugeRingsAir:air}},
+    {combat:sim,elapsed:sim.elapsed,debrisTime:sim.elapsed,phase:'running'},battleLayout(view),view,sim.elapsed,()=>events.push('hud'));
+  assert.ok(events.includes('bar'),`health bar should be drawn: ${events}`);
+  assert.ok(events.includes('damage'),`damage digits should be drawn: ${events}`);
+  assert.ok(events.includes('cinematic'),`clear ultimate should be drawn: ${events}`);
+  assert.ok(events.lastIndexOf('bar') < events.indexOf('cinematic'));
+  assert.ok(events.lastIndexOf('damage') < events.indexOf('cinematic'));
+  assert.ok(events.lastIndexOf('cinematic') < events.indexOf('hud'));
 });

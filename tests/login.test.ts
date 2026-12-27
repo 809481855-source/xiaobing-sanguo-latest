@@ -9,7 +9,8 @@ import { loginLayout } from '../src/battle/login-settings.ts';
 import { restoreAudioSettings } from '../src/battle/audio/settings.ts';
 
 test('PSD artwork and interactive regions share the same undistorted 720x1600 layout', () => {
-  assert.equal(LOGIN_IMAGES[1], 'assets/login/login-psd.jpg');
+  assert.equal(LOGIN_IMAGES[1], 'assets/login/login-screen.jpg');
+  assert.deepEqual(LOGIN_IMAGES.slice(2), ['assets/login/login-start.png', 'assets/login/login-settings.png']);
   const image = { path: LOGIN_IMAGES[1] } as unknown as CanvasImageSource;
   for (const [width, height] of [[390, 844], [720, 1600], [320, 568], [360, 800]]) {
     const drawn: { image: CanvasImageSource; x: number; y: number; w: number; h: number }[] = [];
@@ -34,6 +35,29 @@ test('PSD artwork and interactive regions share the same undistorted 720x1600 la
     assert.ok(Math.abs(touch.x + touch.w / 2 - settingsArt.x - settingsArt.w / 2) < 1e-9);
     assert.ok(Math.abs(touch.y + touch.h / 2 - settingsArt.y - settingsArt.h / 2) < 1e-9);
   }
+});
+
+test('PSD buttons are independent artwork and visibly press without moving the background', () => {
+  const background = { id: 'background' } as unknown as CanvasImageSource;
+  const start = { id: 'start' } as unknown as CanvasImageSource;
+  const settings = { id: 'settings' } as unknown as CanvasImageSource;
+  const view = { width: 720, height: 1600, dpr: 1 };
+  const draws: { image: CanvasImageSource; rect: number[] }[] = [];
+  const ctx = new Proxy({ globalAlpha: 1, drawImage: (image: CanvasImageSource, ...rect: number[]) => draws.push({ image, rect }) },
+    { get: (target, key) => Reflect.get(target, key) ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
+  drawLogin(ctx, view, background, [start, settings]);
+  assert.deepEqual(draws.map(draw => draw.image), [background, start, settings]);
+  assert.deepEqual(draws[1].rect, [168, 1213, 382, 156]);
+  assert.deepEqual(draws[2].rect, [62, 182, 56, 56]);
+  const normal = draws.splice(0);
+  drawLogin(ctx, view, background, [start, settings], 'enter');
+  assert.deepEqual(draws[0].rect, normal[0].rect);
+  assert.ok(draws[1].rect[2] < normal[1].rect[2] && draws[1].rect[1] > normal[1].rect[1]);
+  assert.deepEqual(draws[2].rect, normal[2].rect);
+  draws.length = 0;
+  drawLogin(ctx, view, background, [start, settings], 'open-settings');
+  assert.deepEqual(draws[1].rect, normal[1].rect);
+  assert.ok(draws[2].rect[2] < normal[2].rect[2] && draws[2].rect[1] > normal[2].rect[1]);
 });
 
 test('login settings gate battle entry and save music and effects independently', async () => {

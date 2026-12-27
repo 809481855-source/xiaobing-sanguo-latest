@@ -12,6 +12,7 @@ function feedbackGame() {
   const sounds: string[] = [];
   const pressed: number[][] = [];
   const highlights: number[][] = [];
+  const circularPresses: string[] = [];
   const frames: Array<(time: number) => void> = [];
   let now = 100;
   let controls: Control[] = [];
@@ -24,6 +25,7 @@ function feedbackGame() {
     strokeRect(x: number, y: number, w: number, h: number) {
       if (this.strokeStyle === 'rgba(255,220,151,.85)' || this.strokeStyle === 'rgba(255,213,102,.95)') highlights.push([x, y, w, h]);
     },
+    fill() { if (this.fillStyle === 'rgba(47,25,13,.30)') circularPresses.push(this.fillStyle); },
     fillStyle: '', strokeStyle: '',
   }, { get: (target, key) => Reflect.get(target, key) ?? noop }) as unknown as CanvasRenderingContext2D;
   const audio = new BattleAudio({
@@ -47,7 +49,7 @@ function feedbackGame() {
   const tap = (action: Action, fromInput = true) => { now += 100; game.act(action, fromInput); };
   const paint = () => { const next = frames.shift(); assert.ok(next); next(now); };
   const progress = () => (game as unknown as { activeState: { combat: { progression: PlayerProgression } } }).activeState.combat.progression;
-  return { game, audio, sounds, pressed, highlights, uiGains, stops: () => stops, find, tap, paint, progress };
+  return { game, audio, sounds, pressed, highlights, circularPresses, uiGains, stops: () => stops, find, tap, paint, progress };
 }
 
 const inset = ({ x, y, w, h }: Rect) => [x + 2, y + 2, w - 4, h - 4];
@@ -58,7 +60,7 @@ test('button feedback releases cleanly, and menu/panel tones obey mute, volume a
   const rect = find('open-settings')!.rect;
   game.previewPress(rect.x + rect.w / 2, rect.y + rect.h / 2);
   paint();
-  assert.deepEqual(pressed, [inset(rect)]);
+  assert.deepEqual(pressed, [], 'login uses the pressed PSD sprite instead of a rectangular overlay');
   assert.deepEqual(sounds, [], 'pressing should not play a success sound before release');
   pressed.length = 0;
   game.releasePress();
@@ -161,4 +163,75 @@ test('fast duplicate button sounds are dropped and new sounds replace the UI voi
   audio.playUi('ui-upgrade');
   assert.deepEqual(calls, ['create:hit', 'start:combat-hero-contact.wav', 'create:ui', 'stop:ui',
     'start:ui-refresh.wav', 'stop:ui', 'start:ui-upgrade.wav']);
+});
+
+test('all screens and modal buttons show a short tap even when release precedes the next frame', async () => {
+  const { game, find, tap, paint, pressed } = feedbackGame();
+  await game.load();
+  await game.preloadBattle();
+  const check = async (action: Action) => {
+    const control = find(action)!;
+    assert.ok(control && !control.disabled, `missing enabled control ${action}`);
+    const { x, y, w, h } = control.rect;
+    pressed.length = 0;
+    game.previewPress(x + w / 2, y + h / 2);
+    game.releasePress(true);
+    paint();
+    assert.ok(pressed.some(p => p[0] === x + 2 && p[1] === y + 2), `${action} has press feedback`);
+    await new Promise(resolve => setTimeout(resolve, 140));
+    pressed.length = 0;
+    paint();
+    assert.equal(pressed.length, 0, `${action} feedback clears`);
+  };
+  tap('open-settings');
+  await check('close-settings');
+  tap('close-settings');
+  tap('enter');
+  await check('mode-challenge');
+  tap('mode-challenge');
+  await check('start');
+  tap('start');
+  await check('pause');
+  tap('pause');
+  await check('resume');
+  game.setVisible(false);
+});
+
+test('press feedback is cancelled when the control disappears or interaction is cancelled', async () => {
+  const { game, find, tap, paint, pressed } = feedbackGame();
+  await game.load();
+  const settings = find('open-settings')!.rect;
+  game.previewPress(settings.x + settings.w / 2, settings.y + settings.h / 2);
+  game.releasePress(true);
+  tap('open-settings');
+  pressed.length = 0;
+  paint();
+  assert.deepEqual(pressed, [], 'old control must not shade a newly opened dialog');
+  const close = find('close-settings')!.rect;
+  game.previewPress(close.x + close.w / 2, close.y + close.h / 2);
+  game.releasePress();
+  pressed.length = 0;
+  paint();
+  assert.deepEqual(pressed, [], 'cancel clears immediately');
+  game.setVisible(false);
+});
+
+
+test('auto battle uses circular press feedback and still toggles on release', async () => {
+  const { game, find, tap, paint, pressed, circularPresses } = feedbackGame();
+  await game.load();
+  await game.preloadBattle();
+  tap('enter'); tap('mode-challenge'); tap('start');
+  const control = find('toggle-auto-battle')!;
+  assert.equal(control.pressed, false);
+  const { x, y, w, h } = control.rect;
+  game.previewPress(x + w / 2, y + h / 2);
+  pressed.length = 0; circularPresses.length = 0;
+  paint();
+  assert.ok(circularPresses.length > 0);
+  assert.deepEqual(pressed, [], 'round control must not display rectangular feedback');
+  game.releasePress(true);
+  game.press(x + w / 2, y + h / 2);
+  assert.equal(find('toggle-auto-battle')?.pressed, true);
+  game.setVisible(false);
 });

@@ -277,7 +277,8 @@ test('unaffordable prices turn red without fading the button, and show current c
   const alphas: number[] = [];
   const ctx = {
     globalAlpha: 1, fillStyle: '', save() {}, restore() {},
-    fillText(value: string) { labels.push([value, this.fillStyle]); },
+    beginPath() {}, arc() {}, fill() {}, stroke() {}, moveTo() {}, lineTo() {}, closePath() {}, strokeText() {},
+    fillText(value: string) { if (value !== 'A' && value !== '\u81ea\u52a8') labels.push([value, this.fillStyle]); },
     drawImage() { alphas.push(this.globalAlpha); },
   } as unknown as CanvasRenderingContext2D;
   for (const coins of [0, 30, 50]) {

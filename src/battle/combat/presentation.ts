@@ -1,3 +1,4 @@
+import type { DemonLubuSkills } from '../../story/demon-lubu-skills.ts';
 import type { BrawlerFist } from './brawler-fist.ts';
 import type { BrawlerLanding, BrawlerLeapPose } from '../../story/brawler-entrance.ts';
 import type { BrawlerSlamCast } from '../../story/brawler-slam.ts';
@@ -44,7 +45,11 @@ export type CombatVisuals = Pick<CombatBoard, 'carts' | 'soldiers' | 'commanders
   readonly brawlerSlam?: BrawlerSlamCast;
   readonly brawlerLeap?: BrawlerLeapPose;
   readonly brawlerLanding?: BrawlerLanding;
+  readonly brawlerJumpEffects?: readonly BrawlerLanding[];
   readonly bossRescue?: StoryRescue;
+  readonly demonLubuEntrance?: ReturnType<typeof import('../../story/demon-lubu-entrance.ts').demonLubuEntrancePose>;
+  readonly demonLubuSkills?: DemonLubuSkills;
+  readonly demonLubuBossId?: string;
   readonly bossApproach?: Pos & { age: number; startY: number; centerY: number };
   readonly orderVolley?: Pos & { at: number; fireAt: number; resolved: boolean };
 };

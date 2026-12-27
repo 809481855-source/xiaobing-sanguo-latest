@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Team } from '../src/battle/catalog.ts';
 import { COMBAT_STEP } from '../src/battle/combat/config.ts';
@@ -65,7 +65,7 @@ function observeCast(combat: CombatCore, caster: Soldier) {
       caster.readyAt = Infinity;
     }
     const contacts = combat.impacts.filter(h => h.at === combat.elapsed && (h.skillMark === 'jade-big' || h.skillMark === 'jade-small'));
-    if (contacts.length) { hits.push(...contacts); energy.push(caster.heroUltimate!.hits); }
+    if (contacts.length) { hits.push(...contacts); energy.push(caster.heroUltimate!.cooldownReadyAt!); }
   }
   assert.deepEqual(shots.map(s => s.stage), ['big', 'small']);
   near(shots[1].at - shots[0].at, 4 * COMBAT_STEP);
@@ -83,7 +83,7 @@ for (const [mode, make] of Object.entries(modes)) {
     assert.deepEqual(hits.map(h => [h.targetId, h.skillMark, h.damage]), [[front.id, 'jade-big', 12], [front.id, 'jade-small', 5]]);
     assert.equal(front.maxHp - front.hp, 17);
     assert.equal(behind.hp, behind.maxHp);
-    assert.deepEqual(energy, [1, 2]);
+    assert.equal(energy.length, 2); assert.equal(energy[0], energy[1], 'hits do not alter the CD deadline');
     const cast = { x: caster.x, y: caster.y, hero: 'hero-guan-yu', dirX: Math.SQRT1_2, dirY: -Math.SQRT1_2,
       targetDistance: Math.hypot(front.x - caster.x, front.y - caster.y) } as const;
     const socket = heroCastSocket(cast);
@@ -101,7 +101,7 @@ for (const [mode, make] of Object.entries(modes)) {
       const { hits, energy } = observeCast(combat, caster);
       assert.deepEqual(hits.map(h => [h.targetId, h.skillMark]), [[front.id, 'jade-big'], [front.id, 'jade-small']], `${distance} at bearing ${i}`);
       assert.equal(front.maxHp - front.hp, caster.stats.damage);
-      assert.deepEqual(energy, [1, 2]);
+      assert.equal(energy.length, 2); assert.equal(energy[0], energy[1], 'hits do not alter the CD deadline');
     }
   });
 
@@ -110,12 +110,12 @@ for (const [mode, make] of Object.entries(modes)) {
     const { caster, spawn, point } = fixture(combat);
     const friend = spawn({ x: point.x, y: point.y - 78 }, 'ally');
     const [locked, second, third] = [105, 137, 171].map(d => spawn({ x: point.x, y: point.y - d }));
-    const { hits } = observeCast(combat, caster);
+    const { hits, energy } = observeCast(combat, caster);
     for (const [stage, damage] of [['jade-big', [12, 6]], ['jade-small', [5, 2]]] as const) {
       assert.deepEqual(hits.filter(h => h.skillMark === stage).map(h => [h.targetId, h.damage]), [[locked.id, damage[0]], [second.id, damage[1]]]);
     }
     assert.deepEqual([locked, second, third, friend].map(u => u.maxHp - u.hp), [17, 8, 0, 0]);
-    assert.equal(caster.heroUltimate!.hits, 4);
+    assert.equal(energy.length, 4); assert.ok(energy.every(value => value === energy[0]), 'multi-target hits do not alter CD');
   });
 
   test(`${mode}: a lethal first blade does not spend the second hit on a corpse`, () => {
@@ -123,11 +123,11 @@ for (const [mode, make] of Object.entries(modes)) {
     const { caster, spawn, point } = fixture(combat);
     const locked = spawn({ x: point.x, y: point.y - 105 }, 'enemy', 12);
     const second = spawn({ x: point.x, y: point.y - 137 });
-    const { hits } = observeCast(combat, caster);
+    const { hits, energy } = observeCast(combat, caster);
     assert.deepEqual(hits.filter(h => h.targetId === locked.id).map(h => [h.skillMark, h.damage]), [['jade-big', 12]]);
     assert.deepEqual(hits.filter(h => h.targetId === second.id).map(h => [h.skillMark, h.damage]), [['jade-big', 6], ['jade-small', 2]]);
     assert.equal(locked.hp, 0);
     assert.equal(second.maxHp - second.hp, 8);
-    assert.equal(caster.heroUltimate!.hits, 3);
+    assert.equal(energy.length, 3); assert.ok(energy.every(value => value === energy[0]), 'lethal hits do not alter CD');
   });
 }

@@ -7,8 +7,12 @@ import type { Art } from './art.ts';
 
 export type NewRecruitKind = keyof typeof bank.units;
 export const NEW_RECRUITS = bank.units;
-/** Scale the mounted rider against infantry body size, preserving the horse-hoof pivot. */
-export const recruitVisualScale = (kind: NewRecruitKind | undefined) => kind === 'troop5' ? 1.35 : 1;
+/** Both story zombies use the prior eye-to-foot calibration, enlarged 15% at the user's request.
+ * One uniform factor per character applies to every walk/attack direction and pose. */
+export const recruitVisualScale = (kind: NewRecruitKind | undefined, storyZombie?: Soldier['storyZombie'],
+  storyBrawlerMinion?: Soldier['storyBrawlerMinion'], storyDemonMinion?: Soldier['storyDemonMinion']) =>
+  storyZombie === 'technician' ? 1.15 * 40 / 42 : storyZombie === 'researcher' ? 1.15
+    : storyBrawlerMinion ? 1.1 : storyDemonMinion ? 1 : kind === 'troop5' ? 1.35 : 1;
 export const NEW_RECRUIT_WALK_SOURCES = [
   ['troop1North', 'assets/battle/new-troops/troop1-walk-north.png'],
   ['troop1South', 'assets/battle/new-troops/troop1-walk-south.png'],
@@ -74,6 +78,24 @@ export const NEW_RECRUIT_SOURCES = (Object.keys(NEW_RECRUITS) as NewRecruitKind[
 
 /** Keep the same new soldier and pivot through entry, movement, attack and fall. */
 export function newRecruitFrame(art: Art, unit: Soldier, time: number) {
+  if (unit.storyZombie || unit.storyBrawlerMinion || unit.storyDemonMinion) {
+    const image = unit.storyZombie ? art.storyZombies?.[unit.storyZombie]
+      : unit.storyBrawlerMinion ? art.storyBrawlerMinions?.[unit.storyBrawlerMinion]
+      : unit.storyDemonMinion ? art.storyDemonMinions?.[unit.storyDemonMinion] : undefined;
+    if (!image) return;
+    const releasing = unit.hp > 0 && time < unit.strikeUntil;
+    const swingAt = unit.mode === 'windup' ? unit.swingAt : undefined;
+    const row = ATTACK_DIRECTIONS.indexOf(troopVisualFacing(unit, time));
+    const col = releasing ? unit.strikeUntil - time > STRIKE_TIME * .55 ? 2 : 3
+      : swingAt !== undefined && swingAt - time <= unit.stats.windup * .74 ? 1 : 0;
+    const walk = !releasing && unit.mode !== 'windup' && troopVisuallyWalking(unit, time)
+      ? unit.storyZombie ? art.storyZombieWalks?.[unit.storyZombie]
+        : unit.storyBrawlerMinion ? art.storyBrawlerMinionWalks?.[unit.storyBrawlerMinion]
+        : unit.storyDemonMinion ? art.storyDemonMinionWalks?.[unit.storyDemonMinion] : undefined
+      : undefined;
+    return { kind: 'troop1' as const, image: walk ?? image, cell: { w: 184, h: 152, footX: 92, footY: 126 },
+      sourceX: (walk ? Math.floor((unit.walkDistance ?? 0) / 8) % 4 : col) * 184, sourceY: row * 152 };
+  }
   const kind = unit.recruitKind ?? (unit.troop === 'cavalry' ? 'troop5' : unit.troop === 'archer' ? 'troop4'
     : unit.troop === 'lancer' ? 'troop1' : 'troop3');
   const image = art.newRecruits?.[kind];

@@ -55,16 +55,31 @@ export function drawHeroes(ctx: CanvasRenderingContext2D, view: Viewport, backgr
   const mid = f.x + f.w / 2;
   drawModeBackground(ctx, view, background);
   ctx.save();
-  fill(ctx, f, 16, '#a8814a');
-  fill(ctx, { x: f.x + 2, y: f.y + 2, w: f.w - 4, h: f.h - 4 }, 14, '#322628');
+  // The approved wood treatment is painted around the existing live controls.
+  // Thin warm borders keep the original colour palette without a heavy 3-D frame.
+  fill(ctx, f, 15, '#d59b54');
+  fill(ctx, { x: f.x + 2, y: f.y + 2, w: f.w - 4, h: f.h - 4 }, 13, '#713b29');
+  // Sparse, low-contrast grain adds a wooden feel without the bulky bevels.
+  ctx.strokeStyle = 'rgba(255, 213, 158, .07)';
+  ctx.lineWidth = 1;
+  for (let y = f.y + 20; y < f.y + f.h - 10; y += 36) {
+    ctx.beginPath();
+    ctx.moveTo(f.x + 8, y);
+    ctx.bezierCurveTo(f.x + f.w * .3, y - 3, f.x + f.w * .65, y + 3, f.x + f.w - 8, y);
+    ctx.stroke();
+  }
+  fill(ctx, { x: f.x + f.w * .23, y: f.y + bar * .12, w: f.w * .54, h: bar * .82 }, 10, '#bd7940');
+  fill(ctx, { x: f.x + f.w * .23 + 1, y: f.y + bar * .12 + 1, w: f.w * .54 - 2, h: bar * .82 - 2 }, 9, '#643322');
   button(ctx, back);
-  text(ctx, '英雄图鉴', mid, f.y + bar * .67, clamp(bar * .57, 13, 24), '#ffe5b3', true);
-  text(ctx, `出阵 ${collection.lineup.length}/${MAX_LINEUP_HEROES} · 局内仅从出阵英雄中召唤`, mid,
-    f.y + bar * 1.52, clamp(f.w * .041, 10, 15), '#e6c6aa');
+  text(ctx, '英雄图鉴', mid, f.y + bar * .53, clamp(bar * .57, 13, 24), '#ffe7b7', true);
+  const subtitle = { x: f.x + f.w * .06, y: f.y + bar * 1.12, w: f.w * .88, h: bar * .66 };
+  fill(ctx, subtitle, 9, '#92542f');
+  fill(ctx, { x: subtitle.x + 1, y: subtitle.y + 1, w: subtitle.w - 2, h: subtitle.h - 2 }, 8, '#713b29');
+  text(ctx, `出阵 ${collection.lineup.length}/${MAX_LINEUP_HEROES} · 局内仅从出阵英雄中召唤`, mid, f.y + bar * 1.45, clamp(f.w * .037, 9, 14), '#f5d8a7');
   for (const { hero, owned, selected, status, control: { rect: r } } of cards) {
-    fill(ctx, r, 10, selected ? '#dbc184' : owned ? '#876748' : '#615360');
+    fill(ctx, r, 10, selected ? '#edb95f' : owned ? '#cc9b67' : '#a98d9d');
     fill(ctx, { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 }, 9,
-      selected ? '#514131' : owned ? '#3e302e' : '#362e3a');
+      owned ? '#f8d398' : '#775e6d');
     const stacked = columns > 2;
     const portraitW = stacked ? r.w : r.w * .38;
     const portraitH = stacked ? r.h * .62 : r.h;
@@ -82,17 +97,24 @@ export function drawHeroes(ctx: CanvasRenderingContext2D, view: Viewport, backgr
       ctx.drawImage(image, ix - w * k / 2, iy - h * k / 2, w * k, h * k);
     } else drawHeroPlaceholder(ctx, ix, iy, Math.min(portraitW, portraitH) * .77);
     ctx.globalAlpha = 1;
+    if (selected || !owned) {
+      const badgeSize = Math.min(19, r.w * .14, r.h * .25);
+      const badge = { x: r.x + r.w - badgeSize - 3, y: r.y + 3, w: badgeSize, h: badgeSize };
+      fill(ctx, badge, 5, selected ? '#dc9b3c' : '#9c8391');
+      text(ctx, selected ? '★' : '锁', badge.x + badge.w / 2, badge.y + badge.h / 2,
+        Math.max(8, badgeSize * .7), '#fff7ea', true);
+    }
     const tx = stacked ? r.x + r.w / 2 : r.x + r.w * .39;
     const align = stacked ? 'center' : 'left';
     const nameSize = clamp(Math.min(r.h * (stacked ? .16 : .26), r.w * (stacked ? .15 : .112)), 9, 19);
     const statusSize = clamp(Math.min(nameSize * .81, r.w * (stacked ? .125 : .070)), 8, 14);
-    text(ctx, HERO_NAMES[hero], tx, r.y + r.h * (stacked ? .73 : .34), nameSize, owned ? '#fff2db' : '#d5c5db', true, align);
+    text(ctx, HERO_NAMES[hero], tx, r.y + r.h * (stacked ? .73 : .34), nameSize, owned ? '#5d301f' : '#f0dfe5', true, align);
     text(ctx, owned ? status : '未拥有 · 剧情收服', tx, r.y + r.h * (stacked ? .89 : .68), statusSize,
-      selected ? '#f8dc9b' : '#d6c1b1', false, align);
+      owned ? '#754529' : '#ead7de', false, align);
   }
   if (retry) button(ctx, retry);
   const note = message ?? (portraitStatus === 'loading' ? '正在读取头像…' : '点击已拥有英雄调整阵容');
   const noteEnd = retry?.rect.x ?? f.x + f.w;
-  text(ctx, note, (f.x + noteEnd) / 2, f.y + f.h - footer / 2, clamp((noteEnd - f.x) * .052, 8, 14), '#efd5b7');
+  text(ctx, note, (f.x + noteEnd) / 2, f.y + f.h - footer / 2, clamp((noteEnd - f.x) * .052, 8, 14), '#f3d4a8');
   ctx.restore();
 }

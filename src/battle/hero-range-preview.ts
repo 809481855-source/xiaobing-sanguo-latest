@@ -1,3 +1,4 @@
+import { heroUltimateReady } from './combat/hero-ultimate.ts';
 import { heroAttackRadius } from './combat/hero-attack-range.ts';
 import type { FieldState } from './combat/presentation.ts';
 import type { Soldier } from './combat/model.ts';
@@ -29,7 +30,7 @@ export function readyHeroUltimateAtPoint(units: readonly Soldier[], point: Point
   let nearestDistance = Infinity;
   for (const unit of units) {
     const energy = unit.heroUltimate;
-    if (!isSelectable(unit) || !unit.hero || !energy || energy.cast || energy.hits < energy.required) continue;
+    if (!isSelectable(unit) || !unit.hero || !heroUltimateReady(energy, time)) continue;
     const frame = heroCombatFrame(art, unit.hero, unit, time, true);
     const height = (frame.footY - frame.topY) * GENERAL_SCALE * frame.scale;
     // Covers the on-screen ready label, bar, and body without making the entire aura clickable.

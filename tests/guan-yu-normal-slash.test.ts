@@ -54,7 +54,7 @@ for (const mode of ['versus', 'challenge'] as const) test(`${mode}: Guan Yu emit
     }
     for (const hit of battle.impacts) {
       if (hit.kind !== 'wave' || hit.style !== 'jade' || hit.targetId !== target.id) continue;
-      if (!impacts.has(hit.at)) energyByImpact.push(shooter?.heroUltimate?.hits ?? 0);
+      if (!impacts.has(hit.at)) energyByImpact.push(shooter?.heroUltimate?.cooldownReadyAt ?? 0);
       impacts.set(hit.at, hit.damage);
       if (hit.skillMark === 'jade-small') smallImpacts.add(hit.at);
     }
@@ -68,7 +68,7 @@ for (const mode of ['versus', 'challenge'] as const) test(`${mode}: Guan Yu emit
   assert.equal(small, Math.floor(expected * JADE_DOUBLE_SLASH.smallDamageRatio));
   assert.equal(big + small, expected);
   assert.equal(target.maxHp - target.hp, expected);
-  assert.deepEqual(energyByImpact, [1, 2], 'each actual hit charges the ultimate once');
+  assert.equal(energyByImpact.length, 2); assert.equal(energyByImpact[0], energyByImpact[1], 'neither hit shortens CD');
   assert.deepEqual([...smallImpacts], [[...impacts.keys()][1]], 'select the small contact art only for its own actual hit');
 });
 
@@ -104,7 +104,8 @@ for (const mode of ['versus', 'challenge'] as const) for (const outcome of ['can
     const shooter = battle.soldiers.find(unit => unit.id === big.sourceHeroId)!;
     shooter.readyAt = Infinity;
     assert.equal(target.maxHp - target.hp, 0);
-    assert.equal(shooter.heroUltimate?.hits, 0, 'launch alone does not charge');
+    const cooldownDeadline = shooter.heroUltimate?.cooldownReadyAt;
+    assert.ok(cooldownDeadline !== undefined);
     if (outcome === 'canceled') {
       // Keep the caster alive; the incoming recoil cancels the armed release, not the flying blade.
       shooter.knockback = { at: battle.elapsed, duration: .2, distance: 0, dirX: 1, dirY: 0 };
@@ -133,7 +134,7 @@ for (const mode of ['versus', 'challenge'] as const) for (const outcome of ['can
     const firstDamage = shooter.stats.damage - Math.floor(shooter.stats.damage * JADE_DOUBLE_SLASH.smallDamageRatio);
     assert.deepEqual(marks, [{ stage: 'jade-big', damage: firstDamage }]);
     assert.equal(target.maxHp - target.hp, firstDamage);
-    assert.equal(shooter.heroUltimate?.hits, 1, 'only the real first hit charges');
+    assert.equal(shooter.heroUltimate?.cooldownReadyAt, cooldownDeadline, 'the real first hit does not shorten CD');
     assert.equal(smallShots.size, outcome === 'missed' ? 1 : 0);
     assert.equal(smallMuzzles.length, smallShots.size);
     assert.equal(smallEnds.length, smallShots.size);

@@ -17,9 +17,12 @@ export type RecruitEntry = { startY: number; mergeY: number; destination: Pos; m
   /** Challenge enemy-only drop. Its clock is simulation time, so pause freezes the descent. */
   airdrop?: { startX: number; startedAt: number; duration: number; sway: number };
 };
-export type Body = Pos & { id: string; team: Team; radius: number; hp: number; maxHp: number };
+export type Body = Pos & { id: string; team: Team; radius: number; hp: number; maxHp: number; hpLoss?: { from: number; at: number } };
 export type Soldier = Body & {
   kind: 'soldier'; troop: Troop; hero?: HeroSprite; storyBossForm?: 1 | 2; heroLevel?: number; stats: Readonly<TroopStats>;
+  storyZombie?: 'researcher' | 'technician'; // Story-laboratory appearance only.
+  storyBrawlerMinion?: 'boxer' | 'guard'; // Arena story appearance only.
+  storyDemonMinion?: 'shield' | 'halberd'; // Third-chapter enemy appearance only.
   targetId?: string;
   heroUltimate?: HeroUltimateState;
   scientistCrush?: ScientistCrushCast; // Story enemy windup/recovery.
@@ -55,7 +58,6 @@ export type Soldier = Body & {
   healedAt?: number;
   healthBarUntil?: number;
   shieldUntil?: number;
-  hpLoss?: { from: number; at: number };
   charge?: { targetId: string; until: number };
   chargeReadyAt?: number;
   knockback?: Direction & { at: number; duration?: number; distance?: number; lift?: number };
@@ -138,10 +140,10 @@ export type ProjectileKind = 'arrow' | 'shell' | 'wave';
 type HitKind = 'melee' | 'sword' | 'scientist-strike' | 'scientist-crush' | 'scientist-rift' | ProjectileKind;
 type ProjectileAirView = Readonly<{ from: number; to: number; distance: number }>;
 export type Projectile = Pos & Direction & { kind: ProjectileKind; team: Team; targetId: string; damage: number; speed: number; style?: AttackStyle; traveled?: number; launchedAt?: number; flight?: ShellFlight; shellTint?: ShellTint; heroCast?: HeroCast; sourceHeroId?: string; heroWave?: HeroWave; airView?: ProjectileAirView };
-export type Impact = Pos & { kind: HitKind; target: Target['kind']; targetId: string; team: Team; damage: number; at: number; numberLane?: number; critical?: boolean; tornado?: boolean; visualLift?: number; style?: AttackStyle; direction?: Direction; groundY?: number; shellTint?: ShellTint; caoUltimate?: true; zhugeUltimate?: true; zhouUltimate?: true; brawlerPunch?: true; groundShatter?: true; skillMark?: 'area' | 'split' | 'graze' | 'jade-big' | 'jade-small' };
+export type Impact = Pos & { demonLubuImpact?: true; kind: HitKind; target: Target['kind']; targetId: string; team: Team; damage: number; at: number; numberLane?: number; critical?: boolean; tornado?: boolean; visualLift?: number; style?: AttackStyle; direction?: Direction; groundY?: number; shellTint?: ShellTint; caoUltimate?: true; zhugeUltimate?: true; zhouUltimate?: true; brawlerPunch?: true; groundShatter?: true; skillMark?: 'area' | 'split' | 'graze' | 'jade-big' | 'jade-small' };
 export type ShellMiss = ShellLanding & { kind: 'shell'; team: Team; at: number; direction: Direction; shellTint?: ShellTint };
 export type Swing = Pos & Direction & { at: number; style: AttackStyle; general: boolean; team: Team };
 export type SoldierDeath = Pos & { id: string; at: number; team?: Team; killer?: Team; killerHeroId?: string; coins?: number };
 export type BattleResult = 'won' | 'lost' | 'draw';
 
-export type Damage = { target: Target; kind: HitKind; team: Team; amount: number; canHitAir?: boolean; sourceHeroId?: string; style?: AttackStyle; direction?: Direction; landing?: ShellLanding; shellTint?: ShellTint; knockback?: Direction; knockup?: boolean; caoUltimate?: true; zhugeUltimate?: true; zhouUltimate?: true; brawlerPunch?: true; groundShatter?: true; skillMark?: Impact['skillMark'] };
+export type Damage = { demonLubuImpact?: true; target: Target; kind: HitKind; team: Team; amount: number; canHitAir?: boolean; sourceHeroId?: string; style?: AttackStyle; direction?: Direction; landing?: ShellLanding; shellTint?: ShellTint; knockback?: Direction; knockup?: boolean; caoUltimate?: true; zhugeUltimate?: true; zhouUltimate?: true; brawlerPunch?: true; groundShatter?: true; skillMark?: Impact['skillMark'] };

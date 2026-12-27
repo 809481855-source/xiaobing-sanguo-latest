@@ -1,16 +1,20 @@
-import { drawModes, modeLayout } from '../app/modes.ts';
+import { DEMON_LUBU_ART } from '../story/demon-lubu-assets.ts';
+import { drawModes, modeLayout, modeMenuLayout } from '../app/modes.ts';
+import { drawMenuScene, MenuSceneClock } from '../app/menu-scene.ts';
+import type { MenuSceneArt } from '../app/menu-scene.ts';
 import { ALL_HEROES, HeroCollection } from '../app/hero-collection.ts';
 import type { HeroCollectionStorage } from '../app/hero-collection.ts';
 import { drawHeroes, heroesLayout } from '../app/heroes-screen.ts';
 import { challengeLayout, drawChallengeHud } from '../challenge/hud.ts';
 import { ChallengeState } from '../challenge/state.ts';
 import { SCIENTIST, STORY_EPISODES, StoryState } from '../story/episode.ts';
-import { BRAWLER_ART, PORTAL_ART } from '../story/assets.ts';
+import { BRAWLER_ART, BRAWLER_MINIONS, BRAWLER_MINION_WALKS, DEMON_MINIONS, DEMON_MINION_WALKS, PORTAL_ART, STORY_ZOMBIES, STORY_ZOMBIE_WALKS } from '../story/assets.ts';
 import type { StoryBossHpOverrides } from '../story/boss-health.ts';
 import type { StoryEpisode } from '../story/episode.ts';
 import { BRAWLER_HERO } from './combat/brawler-punch.ts';
 import { drawPortalFade, drawPortalScene, PORTAL_DEPARTURE, portalControls, portalHandoffOpacity, portalPose } from '../story/portal.ts';
 import type { PortalSession } from '../story/portal.ts';
+import { LORD_ATTACK_ATLAS } from './catalog.ts';
 import type { HeroSprite } from './catalog.ts';
 import { BATTLE_IMAGES, HERO_ATTACK_SOURCES } from '../resources.ts';
 import { heroAttackAtlases } from './hero-attack-atlas.ts';
@@ -38,7 +42,7 @@ import { drawLoginControls, isVolumeAction, loginLayout, toggleChannel, volumeCh
 import { backingSize, battleLayout, contains } from './layout.ts';
 import { drawLogin, LOGIN_IMAGES } from './login.ts';
 import type { Action, Control, Rect, Screen, ScreenPhase, Viewport, VolumeAction } from './layout.ts';
-import { drawProgressionHud, progressionLayout } from './progression-hud.ts';
+import { drawAutoBattlePressFeedback, drawProgressionHud, progressionLayout } from './progression-hud.ts';
 import { drawSlotUnlockOverlay } from './slot-unlock-fx.ts';
 import { BattleState } from './state.ts';
 
@@ -63,6 +67,7 @@ export type GameOptions = {
   heroSave?: HeroCollectionStorage;
   storyRandom?: () => number;
   storyBossHp?: () => StoryBossHpOverrides;
+  reduceMenuMotion?: () => boolean;
 };
 
 export class BattleGame {
@@ -84,6 +89,9 @@ export class BattleGame {
   private loginReady = false;
   private pendingMode?: 'versus' | 'challenge';
   private modeStatus?: string;
+  private readonly menuClock = new MenuSceneClock();
+  private readonly menuArt: MenuSceneArt = {};
+  private menuArtLoad?: Promise<void>;
   private frameQueued = false;
   private redrawRequested = false;
   private visible = true;
@@ -104,6 +112,8 @@ export class BattleGame {
   private introArtQueued = false;
   private entranceTime?: number;
   private pressedRect?: Rect;
+  private pressedAction?: Action;
+  private pressTimer?: ReturnType<typeof setTimeout>;
   private pulse?: { rects: readonly Rect[]; color: string };
   private pulseTimer?: ReturnType<typeof setTimeout>;
 
@@ -203,7 +213,7 @@ export class BattleGame {
       this.newBackgroundOnStart = false;
       this.art!.terrain = portal.terrain;
       this.story = new StoryState(portal.episode, this.collection.recruited,
-        portal.episode.reward === SCIENTIST ? this.unlockScientist : this.unlockBrawler,
+        portal.episode.reward === SCIENTIST ? this.unlockScientist : portal.episode.reward === BRAWLER_HERO ? this.unlockBrawler : () => { if (this.collection.unlock(portal.episode.reward)) this.saveCollection(); },
         undefined, undefined, this.collection.lineup, this.options.storyBossHp?.());
       this.portal = undefined;
     } else {
@@ -294,6 +304,25 @@ export class BattleGame {
     });
   }
 
+  private warmMenuArt() {
+    if (this.menuArtLoad || (this.art?.['lord-player'] && this.art[LORD_ATTACK_ATLAS] && this.art.heroAttacks?.['hero-guan-yu'] && this.art.heroAttacks['hero-zhang-fei'])) return;
+    const atlas = createAtlasLoader(this.loadImage);
+    const warmHero = async (id: 'guan' | 'zhang', hero: HeroSprite) => {
+      const source = HERO_ATTACK_SOURCES.find(([key]) => key === hero)?.[1];
+      if (source) this.menuArt[id] = (this.art?.heroAttacks?.[hero] ?? this.collectionAtlases[hero])?.image ?? await atlas(source);
+    };
+    const warmLord = async (id: 'lord' | 'lordPoses', sprite: 'lord-player' | typeof LORD_ATTACK_ATLAS) => {
+      const source = BATTLE_IMAGES.find(([key]) => key === sprite)?.[1];
+      if (source) this.menuArt[id] = this.art?.[sprite] ?? await this.loadImage(source);
+    };
+    this.menuArtLoad = Promise.allSettled([
+      warmLord('lord', 'lord-player'), warmHero('guan', 'hero-guan-yu'), warmHero('zhang', 'hero-zhang-fei'),
+      warmLord('lordPoses', LORD_ATTACK_ATLAS),
+    ]).then(() => {
+      if (this.screen === 'menu') this.schedule();
+    });
+  }
+
   private get portraitStatus() {
     if (this.collectionPortraitsLoading) return 'loading';
     return ALL_HEROES.some(hero => heroAttackAtlases[hero] ? !(this.art?.heroAttacks?.[hero] ?? this.collectionAtlases[hero]) : !this.portraitFor(hero)) ? 'failed' : 'ready';
@@ -320,7 +349,7 @@ export class BattleGame {
   }
 
   private openStory() {
-    const revisits = STORY_EPISODES.filter(episode => this.collection.visited(episode.id) || this.collection.owns(episode.reward));
+    const revisits = STORY_EPISODES.filter(episode => this.collection.visited(episode.id) || (episode.id !== 'demon-lubu' && this.collection.owns(episode.reward)));
     if (!revisits.length) { this.openPortal(); return; }
     this.portal = { episode: revisits[0], revisits, seconds: 0, failed: false };
     this.screen = 'portal';
@@ -344,8 +373,8 @@ export class BattleGame {
       this.previous = undefined;
       this.schedule();
     });
-    const battleAssets = episode.id === 'shattered-arena'
-      ? Promise.all([this.prepareBrawlerArt(true), this.collection.lineup.includes(SCIENTIST)
+    const battleAssets = episode.id === 'demon-lubu' ? this.prepareDemonLubuArt() : episode.id === 'shattered-arena'
+      ? Promise.all([this.prepareBrawlerArt(true), this.prepareBrawlerMinions(), this.collection.lineup.includes(SCIENTIST)
         ? this.preloadBattleArt().then(() => Promise.all([this.prepareScientistBody(this.loadImage), this.prepareScientistSkills(this.loadImage)])) : undefined])
       : this.prepareLabArt();
     void Promise.all([menuImage, this.loadImage(episode.background), battleAssets]).then(([, background]) => {
@@ -361,15 +390,45 @@ export class BattleGame {
     });
   }
 
+  private async prepareDemonLubuArt() {
+    await this.preloadBattleArt();
+    const entries = await Promise.all(Object.entries(DEMON_LUBU_ART).map(async ([key, path]) => [key, await this.loadImage(path)] as const));
+    const [wisp, , , shield, halberd, shieldWalk, halberdWalk] = await Promise.all([
+      this.loadImage(BRAWLER_ART.rescueWisp),
+      this.collection.lineup.includes(BRAWLER_HERO) ? this.prepareBrawlerArt() : undefined,
+      this.collection.lineup.includes(SCIENTIST) ? Promise.all([this.prepareScientistBody(this.loadImage), this.prepareScientistSkills(this.loadImage)]) : undefined,
+      this.loadImage(DEMON_MINIONS.shield), this.loadImage(DEMON_MINIONS.halberd),
+      this.loadImage(DEMON_MINION_WALKS.shield), this.loadImage(DEMON_MINION_WALKS.halberd),
+    ]);
+    this.art!.storyDemonMinions = { shield, halberd };
+    this.art!.storyDemonMinionWalks = { shield: shieldWalk, halberd: halberdWalk };
+    this.art!.demonLubu = Object.fromEntries(entries);
+    this.art!.scientistRescueWisp = wisp;
+  }
+
+  private async prepareBrawlerMinions() {
+    await this.preloadBattleArt();
+    const [boxer, guard, boxerWalk, guardWalk] = await Promise.all([
+      this.loadImage(BRAWLER_MINIONS.boxer), this.loadImage(BRAWLER_MINIONS.guard),
+      this.loadImage(BRAWLER_MINION_WALKS.boxer), this.loadImage(BRAWLER_MINION_WALKS.guard),
+    ]);
+    this.art!.storyBrawlerMinions = { boxer, guard };
+    this.art!.storyBrawlerMinionWalks = { boxer: boxerWalk, guard: guardWalk };
+  }
+
   private async prepareLabArt() {
     this.warmScientistArt();
-    const [, zombie, walk, kneel, wisp, riftCast, riftLoop] = await Promise.all([
+    const [, zombie, walk, kneel, wisp, riftCast, riftLoop, , , researcher, technician, researcherWalk, technicianWalk] = await Promise.all([
       this.preloadBattleArt(), this.loadImage(PORTAL_ART.second), this.loadImage(PORTAL_ART.doctorWalk),
       this.loadImage(PORTAL_ART.doctorKneel), this.loadImage(BRAWLER_ART.rescueWisp),
       this.loadImage(PORTAL_ART.riftCast), this.loadImage(PORTAL_ART.riftLoop),
       this.preloadBattleArt().then(() => Promise.all([this.prepareScientistBody(this.loadImage), this.prepareScientistSkills(this.loadImage)])),
       this.collection.lineup.includes(BRAWLER_HERO) ? this.prepareBrawlerArt() : undefined,
+      this.loadImage(STORY_ZOMBIES.researcher), this.loadImage(STORY_ZOMBIES.technician),
+      this.loadImage(STORY_ZOMBIE_WALKS.researcher), this.loadImage(STORY_ZOMBIE_WALKS.technician),
     ]);
+    this.art!.storyZombies = { researcher, technician };
+    this.art!.storyZombieWalks = { researcher: researcherWalk, technician: technicianWalk };
     (this.art!.storyBodies ??= {})[2] = zombie;
     Object.assign(this.art!, { scientistWalk: walk, scientistKneel: kneel, scientistRescueWisp: wisp,
       scientistRift: { cast: riftCast, loop: riftLoop } });
@@ -377,7 +436,7 @@ export class BattleGame {
 
   resize(view: Viewport) {
     if (view.width < 1 || view.height < 1) return;
-    this.pressedRect = undefined;
+    this.releasePress();
     this.clearPulse();
     this.view = view;
     this.layout = battleLayout(view);
@@ -391,13 +450,25 @@ export class BattleGame {
   previewPress(x: number, y: number) {
     const control = this.controls().find(item => contains(item.rect, { x, y }));
     if (!control || control.disabled || control.volume !== undefined) return;
+    if (this.pressTimer !== undefined) clearTimeout(this.pressTimer);
+    this.pressTimer = undefined;
     this.pressedRect = control.rect;
+    this.pressedAction = control.action;
     this.schedule();
   }
 
-  releasePress() {
+  releasePress(linger = false) {
+    if (this.pressTimer !== undefined) clearTimeout(this.pressTimer);
+    this.pressTimer = undefined;
     if (!this.pressedRect) return;
+    // Short taps can begin and end between frames; leave feedback visible briefly.
+    if (linger && this.visible) {
+      this.pressTimer = setTimeout(() => this.releasePress(), 110);
+      this.schedule();
+      return;
+    }
     this.pressedRect = undefined;
+    this.pressedAction = undefined;
     if (this.visible) this.schedule();
   }
 
@@ -424,9 +495,15 @@ export class BattleGame {
     if (!this.pressedRect && !this.pulse) return;
     ctx.save();
     const rect = this.pressedRect;
-    if (rect) {
-      ctx.fillStyle = 'rgba(47,25,13,.17)';
-      ctx.fillRect(rect.x + 2, rect.y + 2, Math.max(0, rect.w - 4), Math.max(0, rect.h - 4));
+    const stillVisible = rect && this.controls().some(control => control.action === this.pressedAction && !control.disabled &&
+      control.rect.x === rect.x && control.rect.y === rect.y && control.rect.w === rect.w && control.rect.h === rect.h);
+    if (rect && stillVisible && !(this.screen === 'login' && !this.settingsOpen && this.loginImages[1] &&
+      this.loginImages[2] && this.loginImages[3] && (this.pressedAction === 'enter' || this.pressedAction === 'open-settings'))) {
+      if (this.pressedAction === 'toggle-auto-battle') drawAutoBattlePressFeedback(ctx, rect);
+      else {
+        ctx.fillStyle = 'rgba(47,25,13,.17)';
+        ctx.fillRect(rect.x + 2, rect.y + 2, Math.max(0, rect.w - 4), Math.max(0, rect.h - 4));
+      }
     }
     if (this.pulse) {
       ctx.strokeStyle = this.pulse.color;
@@ -482,8 +559,9 @@ export class BattleGame {
     this.visible = visible;
     this.options.audio?.setVisible(visible);
     this.previous = undefined;
+    this.menuClock.pause();
     if (!visible) {
-      this.pressedRect = undefined;
+      this.releasePress();
       this.clearPulse();
       this.act('pause', false);
     }
@@ -512,6 +590,7 @@ export class BattleGame {
       } else if (action === 'enter' && !this.settingsOpen) {
         this.screen = 'menu';
         this.previous = undefined;
+        this.warmMenuArt();
         audio?.enter('menu');
         feedback('ui-click');
         if (!this.backgrounds.ready) void this.preloadBattle().catch(() => {});
@@ -626,7 +705,10 @@ export class BattleGame {
     const cardIndex = fromInput ? HERO_CARD_ACTIONS.findIndex(item => item === action) : -1;
     const card = cardIndex >= 0 ? state.combat.progression?.cards[cardIndex] : undefined;
     let changed: boolean;
-    if (state instanceof ChallengeState) changed = state.action(action);
+    if (action === 'toggle-auto-battle' && phase === 'running' && state.combat.progression) {
+      state.combat.autoBattle = !state.combat.autoBattle;
+      changed = true;
+    } else if (state instanceof ChallengeState) changed = state.action(action);
     else {
       const selected = state.selectedSlot;
       const applied = state.action(action);
@@ -662,7 +744,8 @@ export class BattleGame {
     if (this.screen === 'heroes') return heroesLayout(this.view, this.collection, this.portraitStatus).controls;
     const management = this.managementLayout();
     if (management?.offerControls.length) return management.controls;
-    return [...this.battleControls(), ...(management?.controls ?? [])];
+    return [...this.battleControls(), ...(management?.controls ?? []).map(control => control.action === 'toggle-auto-battle'
+      ? { ...control, pressed: this.activeState.combat.autoBattle } : control)];
   }
 
   private managementLayout() {
@@ -704,19 +787,38 @@ export class BattleGame {
     const now = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
     const began = now();
     const setViewTransform = () => ctx.setTransform(surface.width / this.view.width, 0, 0, surface.height / this.view.height, 0, 0);
+    if (this.screen !== 'menu') this.menuClock.pause();
     if (this.screen === 'login' && !artOnly) {
       setViewTransform();
-      drawLogin(ctx, this.view, this.loginImages[1]);
-      if (this.loginReady) drawLoginControls(ctx, this.view, loginLayout(this.view, audio?.settings, this.settingsOpen), !!this.loginImages[1]);
+      const loginPressed = !this.settingsOpen && (this.pressedAction === 'enter' || this.pressedAction === 'open-settings') ? this.pressedAction : undefined;
+      drawLogin(ctx, this.view, this.loginImages[1], [this.loginImages[2], this.loginImages[3]], loginPressed);
+      if (this.loginReady) drawLoginControls(ctx, this.view, loginLayout(this.view, audio?.settings, this.settingsOpen),
+        !!(this.loginImages[1] && this.loginImages[2] && this.loginImages[3]));
       this.drawInputFeedback(ctx);
       return;
     }
     if (this.screen === 'menu') {
-      setViewTransform();
-      const controls = this.controls();
-      drawModes(ctx, this.view, this.loginImages[0], controls);
-      if (this.modeStatus) text(ctx, this.modeStatus, this.view.width / 2, controls[0].rect.y - 43, 16, '#fff0d2', true);
-      this.drawInputFeedback(ctx);
+      const sceneArt: MenuSceneArt = {
+        lord: this.art?.['lord-player'] ?? this.menuArt.lord,
+        lordPoses: this.art?.[LORD_ATTACK_ATLAS] ?? this.menuArt.lordPoses,
+        guan: this.art?.heroAttacks?.['hero-guan-yu']?.image ?? this.menuArt.guan,
+        zhang: this.art?.heroAttacks?.['hero-zhang-fei']?.image ?? this.menuArt.zhang,
+      };
+      const background = this.loginImages[0];
+      const animate = this.visible && !!background && (!!sceneArt.lord || (!!sceneArt.guan && !!sceneArt.zhang)) && !this.options.reduceMenuMotion?.();
+      if (!animate) this.menuClock.pause();
+      if (!animate || this.menuClock.update(time, forced)) {
+        setViewTransform();
+        drawModes(ctx, this.view, background, this.controls(), 1, background ? () => {
+          drawMenuScene(ctx, this.view, sceneArt, this.menuClock.seconds, animate);
+        } : undefined);
+        if (this.modeStatus) {
+          const { statusX, statusY } = modeMenuLayout(this.view);
+          text(ctx, this.modeStatus, statusX, statusY, 13, '#fff0d2', true);
+        }
+        this.drawInputFeedback(ctx);
+      }
+      if (animate) this.schedule(false);
       return;
     }
     if (this.screen === 'heroes') {
@@ -803,7 +905,7 @@ export class BattleGame {
         const management = this.managementLayout();
         const progression = state.combat.progression;
         if (management && progression) {
-          drawProgressionHud(ctx, art, this.view, progression, management);
+          drawProgressionHud(ctx, art, this.view, progression, management, state.combat.autoBattle, state.elapsed);
           if (!management.offerControls.length && progression.slotUnlocks.length)
             drawSlotUnlockOverlay(ctx, art, progression.slotUnlocks, state.elapsed, this.layout, this.view, management.faces[0], fieldOffset);
         }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BATTLE_INTRO, drawBattleIntro } from '../src/battle/battle-intro.ts';
-import { CART_LAYERS, HUD_SPRITES, LORD_PORTRAITS, LORDS, SPRITES } from '../src/battle/catalog.ts';
+import { CART_LAYERS, HUD_SPRITES, LORD_PORTRAITS, LORD_SCALE_BASE, LORDS, SPRITES } from '../src/battle/catalog.ts';
 import type { Art } from '../src/battle/art.ts';
 import { CART_BOUNCE } from '../src/battle/combat/config.ts';
 import { BattleGame } from '../src/battle/game.ts';
@@ -68,8 +68,8 @@ test('assembled carts bounce before and during the banner and lords follow the p
   render(BATTLE_INTRO.lordReady);
   assert.deepEqual(lords().map(draw => draw.args), ['enemy', 'ally'].map(team => {
     const lord = LORDS[team as keyof typeof LORDS];
-    const portrait = LORD_PORTRAITS[lord.sprite], scale = lord.height / portrait.h;
-    return [lord.x - portrait.footX * scale, lord.y + lord.renderYOffset + bodyOffset(BATTLE_INTRO.lordReady) - lord.height, portrait.w * scale, lord.height];
+    const portrait = LORD_PORTRAITS[lord.sprite], scale = lord.height / LORD_SCALE_BASE;
+    return [lord.x - portrait.footX * scale, lord.y + lord.renderYOffset + bodyOffset(BATTLE_INTRO.lordReady) - portrait.footY * scale, portrait.w * scale, portrait.h * scale];
   }));
   const banners = (time: number) => render(time).filter(id => id.startsWith('battle-start-'));
   assert.equal(BATTLE_INTRO.cartReady, 1);

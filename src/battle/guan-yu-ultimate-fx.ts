@@ -22,9 +22,19 @@ export function guanUltimateSpinRect(x: number, y: number) {
   return { x:x-GUAN_SPIN_CELL.footX*scale, y:y-GUAN_SPIN_CELL.footY*scale,
     width:GUAN_SPIN_CELL.size*scale, height:GUAN_SPIN_CELL.size*scale, scale };
 }
-export function drawGuanUltimateSpin(ctx: CanvasRenderingContext2D, image: CanvasImageSource, x:number, y:number, age:number, opacity:number) {
+// Outer blade orientation measured from the approved combined atlas, indexed by the same spin frame.
+export const GUAN_OUTER_ANGLES = [1.2629492101527482, 0.5217371885452802, -0.7173207308026956, -1.4310889509719456, 3.8056280197078345, 2.9007340626209093, 1.8037483042389124, 1.2149027169416609, 0.19989813405775547, -0.8888549790472946, 3.8112435734152075, 3.045085097504364, 2.1931219172029746, 1.533515514361545, 0.4793908846103466, -0.17421607253314408, -1.4310889509719456, 3.8056280197078345, 2.9007340626209093, 1.8037483042389124, 1.2149027169416609, 0.19989813405775547, -0.8888549790472946, 3.8112435734152075, 3.045085097504364, 2.1931219172029746, 1.533515514361545] as const;
+export function drawGuanUltimateSpin(ctx: CanvasRenderingContext2D, image: CanvasImageSource, x:number, y:number, age:number, opacity:number, outer?: CanvasImageSource) {
   const cell=GUAN_SPIN_CELL, frame=Math.floor(Math.max(0,age)*1000/cell.frameMs)%cell.frames;
   const rect=guanUltimateSpinRect(x,y);
+  if (outer) {
+    ctx.save(); ctx.globalAlpha=opacity;
+    ctx.translate(rect.x + 160*rect.scale, rect.y + 160*rect.scale);
+    ctx.scale(520*rect.scale/256, 380*rect.scale/256);
+    ctx.rotate(GUAN_OUTER_ANGLES[frame]);
+    ctx.drawImage(outer,-128,-128,256,256);
+    ctx.restore();
+  }
   ctx.save();ctx.globalAlpha=opacity;
   ctx.drawImage(image,(frame%cell.columns)*cell.size,Math.floor(frame/cell.columns)*cell.size,cell.size,cell.size,rect.x,rect.y,rect.width,rect.height);
   ctx.restore();

@@ -70,8 +70,10 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
   assert.deepEqual(loadRequests.map(({ name }) => name), [BATTLE_PACKAGE]);
   assert.equal(mapLoads.length, 1, 'the loading screen prepares only the first battle map');
   assert.ok(drawnLabels.some(label => label.startsWith('正在加载游戏资源')));
-  assert.ok(drawnImages.includes('assets/login/login-psd.jpg'));
-  assert.ok(!drawnLabels.includes('开始游戏'), 'button text is baked into the PSD artwork');
+  assert.ok(drawnImages.includes('assets/login/login-screen.jpg'));
+  assert.ok(drawnImages.includes('assets/login/login-start.png'));
+  assert.ok(drawnImages.includes('assets/login/login-settings.png'));
+  assert.ok(!drawnLabels.includes('开始游戏'), 'button text is preserved in the standalone PSD button artwork');
   assert.equal(imagePaths.filter(path => mapPaths.has(path)).length, 1);
   const enterRect = loginLayout({ width, height, dpr: 2 }).controls[0].rect;
   const enter = { changedTouches: [{ identifier: 3, clientX: enterRect.x + enterRect.w / 2, clientY: enterRect.y + enterRect.h / 2 }] };
@@ -262,7 +264,7 @@ test('WeChat adapter creates the screen, loads local sprites, uses touch and pau
   touch({ x: panel.x + 17, y: panel.y + 178, w: panel.w - 34, h: 48 });
   touch(modeLayout(view())[2].rect);
   const randomTravel = portalControls(view(), false, [LAB_EPISODE]).find(control => control.action === 'story-random')!;
-  try { Math.random = () => .99; touch(randomTravel.rect); }
+  try { Math.random = () => .5; touch(randomTravel.rect); }
   finally { Math.random = storyRandom; }
   await new Promise(resolve => setImmediate(resolve));
   let brawlerBattleDrawn = false;

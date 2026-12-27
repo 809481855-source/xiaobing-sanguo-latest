@@ -1,7 +1,7 @@
 /** Paint hit overlays from small, reusable sprite cels, not a live battle-canvas filter. */
 const LEGACY_FILTER = 'brightness(0) saturate(100%) invert(19%) sepia(100%) saturate(7000%) hue-rotate(354deg)';
 const GOLD_FILTER = 'brightness(0) saturate(100%) invert(85%) sepia(85%) saturate(650%) hue-rotate(350deg) brightness(104%)';
-export type GoldHitStamp = Readonly<{ tone: 'gold'; opacity: number }>;
+export type GoldHitStamp = Readonly<{ tone: 'gold' | 'red'; opacity: number }>;
 const MAX_PIXELS = 768_000;
 const MAX_STAMPS = 96;
 type Crop = readonly [x: number, y: number, w: number, h: number];
@@ -71,7 +71,7 @@ export function drawHitStamp(ctx: CanvasRenderingContext2D, image: CanvasImageSo
     }
     // Native canvas/fake contexts may not have a document. Keep their existing fallback.
     if (typeof ctx.filter !== 'string') return;
-    const filter = effect ? GOLD_FILTER : LEGACY_FILTER;
+    const filter = effect?.tone === 'gold' ? GOLD_FILTER : LEGACY_FILTER;
     ctx.filter = filter;
     if (ctx.filter !== filter) return;
     if (crop) ctx.drawImage(image, ...crop, dx, dy, dw, dh);

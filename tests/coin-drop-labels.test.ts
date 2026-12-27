@@ -42,9 +42,9 @@ for (const [mode, create] of modes) test(`reward captions integrate into ${mode}
   const view={width:390,height:844,dpr:2};
   const wallet=state.combat.progression.coins;
   const render=(width,height,time)=>{const c=observe();const v={...view,width,height};const s={combat:state.combat,phase:state.phase,elapsed:state.elapsed,debrisTime:time,compactEffects:state.compactEffects};drawField(c.ctx,art,s,battleLayout(v),v);return c;};
-  const check=(c,alpha)=>{
+  const check=(c,alpha,bossVisible=true)=>{
     const drawn=c.text.filter(t=>t.pass==="fill");
-    assert.deepEqual(drawn.map(t=>t.s).sort(),mode === "story" ? ["+1","+2","+3","+4"]:["+1","+2","+4"]);
+    assert.deepEqual(drawn.map(t=>t.s).sort(),mode === "story" && bossVisible ? ["+1","+2","+3","+4"]:["+1","+2","+4"]);
     for(const t of drawn){
       assert.equal(t.c,"#f9d51c");
       assert.ok(c.text.some(o=>o.pass==="stroke"&&o.s===t.s&&o.x===t.x&&o.y===t.y&&o.c==="#000"&&o.width===2));
@@ -55,8 +55,8 @@ for (const [mode, create] of modes) test(`reward captions integrate into ${mode}
     }
   };
   check(render(390,844,at+.3),1);
-  check(render(270,600,at+1.8),1);
-  check(render(390,844,at+COIN_FADE_START+.15),.5);
+  check(render(270,600,at+1.8),1,false);
+  check(render(390,844,at+COIN_FADE_START+.15),.5,false);
   assert.equal(render(390,844,at+COIN_TIME).text.length,0);
   assert.equal(state.combat.progression.coins,wallet);
 });

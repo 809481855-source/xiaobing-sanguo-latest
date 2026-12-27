@@ -1,0 +1,47 @@
+{
+  "chibi": {
+    "source": "fd5a7cce7f514260a8cdf9fb2d65006c.png",
+    "sourceSha256": "68e85686d94ccc674072989441a524b9b695bb96cfe70ca0377219b7bc88ba8e",
+    "outputSha256": "8b0ec28bcc923903c8a66c783025c2b7dbb63b5ea43d834ec01af9001446abb3",
+    "width": 841,
+    "height": 1870,
+    "sourceBytes": 1882205,
+    "outputBytes": 1380156
+  },
+  "night": {
+    "source": "174d78cbcb10468dbab9a90acdf6e610.png",
+    "sourceSha256": "850b30ee38d0b7426f4c7eb0006f80d3c002940d7020e5bd4ce8549f7834ec24",
+    "outputSha256": "7da588ce9afb69d9ffb8ab0d0266ee8deb6d8ef63c7f5f40e0cfdff3b52e8da1",
+    "width": 720,
+    "height": 1600,
+    "sourceBytes": 1115382,
+    "outputBytes": 896454
+  },
+  "weicamp": {
+    "source": "548f683d63674d05b62c14a2458602a7.png",
+    "sourceSha256": "7a6ad21cdefb873800046d702567a349e0c50d78237abd152b6703305be50472",
+    "outputSha256": "d6299309b524e0d92899e6771e2ac9d0dbf3b3d7660632fce89e5e7ef726df50",
+    "width": 841,
+    "height": 1870,
+    "sourceBytes": 1807383,
+    "outputBytes": 1322302
+  },
+  "riverside": {
+    "source": "a8a40ec39c08459fbd2641775e9a29da.png",
+    "sourceSha256": "8d9e6fd7505b729563d8cfa3d4596f1e525d65ceef317dab9c747e1ef8508817",
+    "outputSha256": "8a3f2ff69368eaae5cc51c86761548c6119ecc14f6a7f53ead453f0f1d7c09d2",
+    "width": 841,
+    "height": 1870,
+    "sourceBytes": 1699639,
+    "outputBytes": 1195200
+  },
+  "winter": {
+    "source": "f33fb3b3906947b28148ee2d653ef6c6.png",
+    "sourceSha256": "8bbedaa9bec78c286cf49e74bddbe208e904b8e3ceea4122195eaefabad08934",
+    "outputSha256": "934b75a22310b50821b706309a01ea3bfe9be26b026e86a6daf94ebcd66f5590",
+    "width": 841,
+    "height": 1870,
+    "sourceBytes": 1628030,
+    "outputBytes": 1129830
+  }
+}
